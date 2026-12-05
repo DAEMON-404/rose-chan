@@ -1,0 +1,209 @@
+/*
+ * Palette for the Rose-chan themes, shared by the board stylesheet
+ * (rose-pine.css) and the 4chan.org site stylesheet (home.css). Six variants
+ * in three families: `rose-pine-dawn` / `rose-pine`, `gruvpine-light` /
+ * `gruvpine`, and the site's own `retro-yotsuba` / `retro-yotsuba-b` (cream
+ * and blue). Every variant sets the same --rp-* custom properties on <html>;
+ * the accent classes at the end pick which of them --rp-accent points at.
+ */
+/* ============================ Palette ============================ */
+
+:root.rose-pine {
+  --rp-base:            #191724;
+  --rp-surface:         #1f1d2e;
+  --rp-overlay:         #26233a;
+  --rp-muted:           #6e6a86;
+  --rp-subtle:          #908caa;
+  --rp-text:            #e0def4;
+  --rp-love:            #eb6f92;
+  --rp-gold:            #f6c177;
+  --rp-rose:            #ebbcba;
+  --rp-pine:            #31748f;
+  --rp-foam:            #9ccfd8;
+  --rp-iris:            #c4a7e7;
+  --rp-hl-low:          #21202e;
+  --rp-hl-med:          #403d52;
+  --rp-hl-high:         #524f67;
+  --rp-shadow:          rgba(0, 0, 0, .45);
+  --rp-shadow-strong:   rgba(0, 0, 0, .65);
+  --rp-scrim:           rgba(9, 8, 15, .72);
+  --rp-glass:           rgba(31, 29, 46, .82);
+  --rp-quote:           #a2c08a;
+  --rp-heading:         #f6c177;
+  /* Redaction bars and stamps. On the dark variant a black bar would vanish
+     into the page, so the ink is the text colour instead. */
+  --rp-ink:             #e0def4;
+  --rp-stamp:           #eb6f92;
+  --rp-grain:           .055;
+  color-scheme: dark;
+}
+
+:root.rose-pine-dawn {
+  --rp-base:            #faf4ed;
+  --rp-surface:         #fffaf3;
+  --rp-overlay:         #f2e9e1;
+  --rp-muted:           #9893a5;
+  --rp-subtle:          #797593;
+  --rp-text:            #575279;
+  --rp-love:            #b4637a;
+  --rp-gold:            #ea9d34;
+  --rp-rose:            #d7827e;
+  --rp-pine:            #286983;
+  --rp-foam:            #56949f;
+  --rp-iris:            #907aa9;
+  --rp-hl-low:          #f4ede8;
+  --rp-hl-med:          #dfdad9;
+  --rp-hl-high:         #cecacd;
+  --rp-shadow:          rgba(87, 82, 121, .16);
+  --rp-shadow-strong:   rgba(87, 82, 121, .28);
+  --rp-scrim:           rgba(87, 82, 121, .38);
+  --rp-glass:           rgba(255, 250, 243, .84);
+  --rp-quote:           #5c8a55;
+  /* Dawn's gold measures 2.05:1 on the cream background, unreadable as text, so
+     headings use a deepened gold (4.32:1 — better, though still under the 4.5:1
+     AA threshold) while --rp-gold keeps the spec value for borders and fills. */
+  --rp-heading:         #9a6a16;
+  --rp-ink:             #2a273f;
+  --rp-stamp:           #b4637a;
+  --rp-grain:           .045;
+  color-scheme: light;
+}
+
+:root.gruvpine {
+  --rp-base:            #25232b;
+  --rp-surface:         #302d37;
+  --rp-overlay:         #3a3642;
+  --rp-muted:           #958b97;
+  --rp-subtle:          #b1a4ac;
+  --rp-text:            #e4d6be;
+  --rp-love:            #eb6f92;
+  --rp-gold:            #e9b86b;
+  --rp-rose:            #ebbcba;
+  /* A mid-dark fill, never ink: sage for success toasts and the like. */
+  --rp-pine:            #427b58;
+  --rp-foam:            #9ccfd8;
+  --rp-iris:            #c4a7e7;
+  --rp-olive:           #a7b879;
+  --rp-orange:          #d99a6c;
+  --rp-hl-low:          #2b2932;
+  --rp-hl-med:          #48424f;
+  --rp-hl-high:         #514a56;
+  --rp-shadow:          rgba(0, 0, 0, .45);
+  --rp-shadow-strong:   rgba(0, 0, 0, .65);
+  --rp-scrim:           rgba(18, 16, 22, .74);
+  --rp-glass:           rgba(48, 45, 55, .84);
+  --rp-quote:           #a7b879;
+  --rp-heading:         #e9b86b;
+  --rp-ink:             #e4d6be;
+  --rp-stamp:           #eb6f92;
+  --rp-grain:           .05;
+  color-scheme: dark;
+}
+
+:root.gruvpine-light {
+  --rp-base:            #f6eedc;
+  --rp-surface:         #fbf5e8;
+  --rp-overlay:         #ece1c9;
+  --rp-muted:           #968b93;
+  --rp-subtle:          #6e6676;
+  --rp-text:            #3b3640;
+  --rp-love:            #b4637a;
+  /* Gruvbox gold: 4.6:1 on the cream page, so it reads as text too. */
+  --rp-gold:            #b57614;
+  --rp-rose:            #d7827e;
+  --rp-pine:            #286983;
+  --rp-foam:            #56949f;
+  --rp-iris:            #907aa9;
+  --rp-olive:           #6f7f2e;
+  --rp-orange:          #af3a03;
+  --rp-hl-low:          #f1e8d3;
+  --rp-hl-med:          #e0d3b6;
+  --rp-hl-high:         #d3c4a8;
+  --rp-shadow:          rgba(59, 54, 64, .14);
+  --rp-shadow-strong:   rgba(59, 54, 64, .26);
+  --rp-scrim:           rgba(59, 54, 64, .40);
+  --rp-glass:           rgba(251, 245, 232, .86);
+  --rp-quote:           #6f7f2e;
+  --rp-heading:         #b57614;
+  --rp-ink:             #3b3640;
+  --rp-stamp:           #b4637a;
+  --rp-grain:           .04;
+  color-scheme: light;
+}
+
+/* The site's own stylesheets, Yotsuba (cream) and Yotsuba B (blue), as
+   palettes: classic maroon ink and blue links on cream, black on periwinkle.
+   Both are light; they pair as a family so the toggle flips between them. */
+:root.retro-yotsuba {
+  --rp-base:            #ffffee;
+  --rp-surface:         #f0e0d6;
+  --rp-overlay:         #f5e8df;
+  --rp-muted:           #80685b;
+  --rp-subtle:          #70594c;
+  --rp-text:            #800000;
+  --rp-love:            #c00000;
+  --rp-gold:            #a46a16;
+  --rp-rose:            #b4637a;
+  --rp-pine:            #006340;
+  --rp-foam:            #117743;
+  --rp-iris:            #0000ee;
+  --rp-olive:           #789922;
+  --rp-orange:          #c0652a;
+  --rp-hl-low:          #f8efe5;
+  --rp-hl-med:          #d9bfb7;
+  --rp-hl-high:         #b89a8d;
+  --rp-shadow:          rgba(0, 0, 0, .12);
+  --rp-shadow-strong:   rgba(0, 0, 0, .12);
+  --rp-scrim:           rgba(0, 0, 0, .5);
+  --rp-glass:           #f0e0d6;
+  --rp-quote:           #789922;
+  --rp-heading:         #800000;
+  --rp-ink:             #800000;
+  --rp-stamp:           #c00000;
+  --rp-grain:           0;
+  color-scheme: light;
+}
+
+:root.retro-yotsuba-b {
+  --rp-base:            #eef2ff;
+  --rp-surface:         #d6daf0;
+  --rp-overlay:         #e4e8f7;
+  --rp-muted:           #626883;
+  --rp-subtle:          #535975;
+  --rp-text:            #000000;
+  --rp-love:            #c00000;
+  --rp-gold:            #8a6417;
+  --rp-rose:            #b4637a;
+  --rp-pine:            #286983;
+  --rp-foam:            #117743;
+  --rp-iris:            #34345c;
+  --rp-olive:           #789922;
+  --rp-orange:          #b5541c;
+  --rp-hl-low:          #e8ecfa;
+  --rp-hl-med:          #b7c5d9;
+  --rp-hl-high:         #8795ab;
+  --rp-shadow:          rgba(0, 0, 0, .12);
+  --rp-shadow-strong:   rgba(0, 0, 0, .12);
+  --rp-scrim:           rgba(0, 0, 0, .5);
+  --rp-glass:           #d6daf0;
+  --rp-quote:           #789922;
+  --rp-heading:         #0f0c5d;
+  --rp-ink:             #34345c;
+  --rp-stamp:           #c00000;
+  --rp-grain:           0;
+  color-scheme: light;
+}
+
+/* Rosé Pine has no olive; its greentext green stands in so the accent option
+   means something in every variant. */
+:root.rose-pine      { --rp-olive: #a2c08a; --rp-orange: #f6c177; }
+:root.rose-pine-dawn { --rp-olive: #5c8a55; --rp-orange: #ea9d34; }
+
+/* Accent is user-selectable; iris is the default. */
+:root.rp-theme                { --rp-accent: var(--rp-iris); }
+:root.rp-theme.rp-accent-foam { --rp-accent: var(--rp-foam); }
+:root.rp-theme.rp-accent-rose { --rp-accent: var(--rp-rose); }
+:root.rp-theme.rp-accent-pine { --rp-accent: var(--rp-pine); }
+:root.rp-theme.rp-accent-gold { --rp-accent: var(--rp-gold); }
+:root.rp-theme.rp-accent-love { --rp-accent: var(--rp-love); }
+:root.rp-theme.rp-accent-olive { --rp-accent: var(--rp-olive); }

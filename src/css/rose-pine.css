@@ -1,0 +1,1971 @@
+/*
+ * Themes for 4chan X: Rosé Pine and Gruvpine.
+ * Two families, two variants each: `rose-pine-dawn` / `rose-pine` and
+ * `gruvpine-light` / `gruvpine`. All four share the `rp-theme` class, which
+ * carries every structural rule; the variant classes only redefine the palette
+ * below. Rosé Pine values are the upstream specification. Gruvpine is the
+ * user's own blend of Gruvbox warmth and Rosé Pine accents (source of truth:
+ * ~/.config/kitty/themes/Gruvpine.conf for dark, the gruvpine-datasheet page
+ * palette for light). Contrast law for Gruvpine: light fills (gold, rose,
+ * olive) take base ink, never text; muted is for borders and disabled states.
+ *
+ * Three looks sit on top of the palette: `rp-retro` (the flat imageboard
+ * layout at the end of this file), `rp-classic` (plain cards) and
+ * `rp-dossier`, the Dossier Declassified layer at the end of this file: file
+ * cards with corner brackets, rubber stamps, redaction bars and DM Mono.
+ */
+
+/* The palette (variant colours and accent classes) lives in palette.css so
+   the 4chan.org site stylesheet can share it. */
+
+/* Geometry and density, both user-selectable. */
+:root.rp-theme {
+  --rp-radius:      10px;
+  --rp-radius-sm:   6px;
+  --rp-gap:         12px;
+  --rp-pad:         12px 14px;
+  --rp-post-gap:    8px;
+  --rp-font-ui:   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  /* DM Mono is bundled with the script (see src/css/fonts). */
+  --rp-mono:      "DM Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --rp-font:      var(--rp-font-ui);
+  --rp-font-size: 13.5px;
+}
+:root.rp-theme.rp-font-dm-mono {
+  --rp-font:      var(--rp-mono);
+  --rp-font-size: 13px;
+}
+:root.rp-theme.rp-square {
+  --rp-radius:      0px;
+  --rp-radius-sm:   0px;
+}
+:root.rp-theme.rp-compact {
+  --rp-gap:         6px;
+  --rp-pad:         6px 9px;
+  --rp-post-gap:    4px;
+}
+:root.rp-theme.rp-roomy {
+  --rp-gap:         18px;
+  --rp-pad:         16px 20px;
+  --rp-post-gap:    14px;
+}
+
+/* Page width. The site runs posts edge to edge; the column options centre the
+   page and leave margins either side. Only the horizontal box changes, so the
+   fixed header's body offset (padding-top from 4chan X) is untouched. */
+:root.rp-theme.rp-width-wide body,
+:root.rp-theme.rp-width-narrow body {
+  box-sizing: border-box;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(12px, 3vw, 48px);
+  padding-right: clamp(12px, 3vw, 48px);
+}
+:root.rp-theme.rp-width-wide body {
+  max-width: 1440px;
+}
+:root.rp-theme.rp-width-narrow body {
+  max-width: 1080px;
+}
+
+/* ============================ Page ============================ */
+
+:root.rp-theme,
+:root.rp-theme body {
+  background: var(--rp-base);
+  color: var(--rp-text);
+}
+:root.rp-theme body {
+  background-image: none;
+}
+:root.rp-theme:not(.rp-font-board) body,
+:root.rp-theme:not(.rp-font-board) .postMessage,
+:root.rp-theme:not(.rp-font-board) .post,
+:root.rp-theme:not(.rp-font-board) input,
+:root.rp-theme:not(.rp-font-board) textarea,
+:root.rp-theme:not(.rp-font-board) select,
+:root.rp-theme:not(.rp-font-board) button {
+  font-family: var(--rp-font);
+}
+:root.rp-theme:not(.rp-font-board) body {
+  font-size: var(--rp-font-size);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+:root.rp-theme pre,
+:root.rp-theme code,
+:root.rp-theme .prettyprint {
+  font-family: var(--rp-mono);
+}
+
+:root.rp-theme a,
+:root.rp-theme a:visited {
+  color: var(--rp-accent);
+  text-decoration: none;
+}
+:root.rp-theme a:hover {
+  color: var(--rp-love);
+}
+:root.rp-theme hr {
+  border: none;
+  border-top: 1px solid var(--rp-hl-med);
+  opacity: .6;
+}
+:root.rp-theme .board > hr {
+  margin: var(--rp-gap) 0;
+}
+
+::selection {
+  background: var(--rp-hl-med);
+}
+:root.rp-theme ::selection {
+  background: var(--rp-hl-med);
+  color: var(--rp-text);
+}
+
+/* Scrollbars */
+:root.rp-theme * {
+  scrollbar-color: var(--rp-hl-high) transparent;
+  scrollbar-width: thin;
+}
+:root.rp-theme ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+:root.rp-theme ::-webkit-scrollbar-track {
+  background: transparent;
+}
+:root.rp-theme ::-webkit-scrollbar-thumb {
+  background: var(--rp-hl-med);
+  border: 2px solid var(--rp-base);
+  border-radius: 8px;
+}
+:root.rp-theme ::-webkit-scrollbar-thumb:hover {
+  background: var(--rp-hl-high);
+}
+
+/* ============================ Board header ============================ */
+
+:root.rp-theme .boardBanner {
+  margin: 18px auto 10px;
+}
+:root.rp-theme .boardBanner .boardTitle {
+  color: var(--rp-text);
+  font-family: var(--rp-font);
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+:root.rp-theme .boardBanner .boardSubtitle {
+  color: var(--rp-subtle);
+}
+:root.rp-theme #bannerCnt {
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  overflow: hidden;
+  box-shadow: 0 2px 10px var(--rp-shadow);
+}
+
+:root.rp-theme #boardNavDesktop,
+:root.rp-theme #boardNavDesktopFoot,
+:root.rp-theme .boardList {
+  color: var(--rp-muted);
+}
+:root.rp-theme #boardNavDesktop a,
+:root.rp-theme #boardNavDesktopFoot a,
+:root.rp-theme .boardList a {
+  color: var(--rp-subtle);
+}
+:root.rp-theme #boardNavDesktop a:hover,
+:root.rp-theme #boardNavDesktopFoot a:hover,
+:root.rp-theme .boardList a:hover {
+  color: var(--rp-accent);
+}
+
+:root.rp-theme #globalMessage,
+:root.rp-theme .globalMessage {
+  display: block;
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-left: 3px solid var(--rp-gold);
+  border-radius: var(--rp-radius);
+  padding: var(--rp-pad);
+  color: var(--rp-text);
+  margin: var(--rp-gap) auto;
+  max-width: 68ch;
+}
+
+/* ============================ Posts ============================ */
+
+:root.rp-theme .board {
+  margin-top: var(--rp-gap);
+}
+:root.rp-theme .thread {
+  margin-bottom: var(--rp-gap);
+}
+:root.rp-theme .postContainer {
+  margin-bottom: var(--rp-post-gap);
+}
+
+/* The site draws the opening post as an inline box (div.op and div.opContainer
+   are display: inline), which cannot hold a floated thumbnail: the card would
+   wrap only the text and the image would hang out below it, pushing the first
+   reply sideways. A flow-root box contains the float without clipping. */
+:root.rp-theme .thread > .opContainer {
+  display: block;
+}
+:root.rp-theme .thread > .opContainer > .post.op {
+  display: flow-root;
+}
+:root.rp-theme .post {
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  padding: var(--rp-pad);
+  color: var(--rp-text);
+  box-shadow: 0 1px 2px var(--rp-shadow);
+}
+:root.rp-theme .post.op {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  padding-left: 0;
+  padding-right: 0;
+}
+:root.rp-theme.rp-card-op .post.op {
+  background: var(--rp-surface);
+  border-color: var(--rp-hl-med);
+  box-shadow: 0 1px 2px var(--rp-shadow);
+  padding: var(--rp-pad);
+}
+/* The site marks these with !important, so this has to as well. */
+:root.rp-theme .post.reply:target,
+:root.rp-theme .post.reply.highlight {
+  background: var(--rp-overlay) !important;
+  border: 1px solid var(--rp-accent) !important;
+  box-shadow: 0 0 0 1px var(--rp-accent);
+}
+
+/* Post metadata */
+:root.rp-theme .postInfo {
+  color: var(--rp-muted);
+}
+/* The site styles names as div.post div.postInfo span.nameBlock span.name;
+   these selectors carry one more class so they win without !important. */
+:root.rp-theme .post .postInfo .nameBlock .name {
+  color: var(--rp-foam);
+  font-weight: 600;
+}
+:root.rp-theme .postInfo .subject {
+  color: var(--rp-heading);
+  font-weight: 700;
+}
+:root.rp-theme .post .postInfo .nameBlock .postertrip {
+  color: var(--rp-iris);
+}
+:root.rp-theme .postInfo .posteruid,
+:root.rp-theme .postInfo .dateTime,
+:root.rp-theme .postInfo .postNum a {
+  color: var(--rp-muted);
+}
+:root.rp-theme .postInfo .postNum a:hover {
+  color: var(--rp-accent) !important;
+}
+:root.rp-theme .postInfo .capcode,
+:root.rp-theme .capcodeAdmin .name,
+:root.rp-theme .capcodeMod .name,
+:root.rp-theme .capcodeDeveloper .name,
+:root.rp-theme .capcodeManager .name,
+:root.rp-theme .capcodeFounder .name {
+  color: var(--rp-love);
+}
+:root.rp-theme .sideArrows {
+  color: var(--rp-muted);
+  opacity: .5;
+}
+
+/* Comment body */
+:root.rp-theme .postMessage {
+  color: var(--rp-text);
+}
+:root.rp-theme .postMessage .quote,
+:root.rp-theme blockquote .quote {
+  color: var(--rp-quote);
+}
+/* The site colours quotelinks with !important, hence the same here. */
+:root.rp-theme .quotelink,
+:root.rp-theme .backlink {
+  color: var(--rp-accent) !important;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+:root.rp-theme .quotelink:hover,
+:root.rp-theme .backlink:hover {
+  color: var(--rp-love) !important;
+  border-bottom-color: currentColor;
+}
+:root.rp-theme .deadlink,
+:root.rp-theme .quotelink.deadlink {
+  color: var(--rp-muted) !important;
+  text-decoration: line-through;
+}
+:root.rp-theme .backlink.deadlink {
+  color: var(--rp-muted) !important;
+}
+:root.rp-theme s,
+:root.rp-theme .spoiler {
+  background: var(--rp-hl-high);
+  color: transparent;
+  border-radius: 3px;
+}
+:root.rp-theme s:hover,
+:root.rp-theme .spoiler:hover {
+  color: var(--rp-text);
+}
+:root.rp-theme .abbr,
+:root.rp-theme .summary {
+  color: var(--rp-muted);
+}
+:root.rp-theme .postMessage pre,
+:root.rp-theme .postMessage code,
+:root.rp-theme .prettyprint {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  padding: 8px 10px;
+  color: var(--rp-text);
+  display: block;
+  overflow-x: auto;
+}
+
+/* Files */
+:root.rp-theme .fileText,
+:root.rp-theme .fileInfo {
+  color: var(--rp-muted);
+}
+:root.rp-theme .fileText a {
+  color: var(--rp-subtle);
+}
+:root.rp-theme .fileText a:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme .fileThumb,
+:root.rp-theme .fileThumb img {
+  border-radius: var(--rp-radius-sm);
+}
+
+/* Pagination and footer */
+:root.rp-theme .pagelist {
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  color: var(--rp-subtle);
+  padding: 6px 10px;
+}
+/* .pages nests inside .pagelist; only the outer element carries the frame. */
+:root.rp-theme .pagelist .pages {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+:root.rp-theme .pages strong {
+  color: var(--rp-accent);
+}
+:root.rp-theme #absbot,
+:root.rp-theme .absBotText {
+  color: var(--rp-muted);
+}
+
+/* ============================ 4chan X interface ============================ */
+
+/* Generic dialogs */
+:root.rp-theme .dialog {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  color: var(--rp-text);
+  box-shadow: 0 8px 24px var(--rp-shadow);
+}
+:root.rp-theme .dialog:not(#qr):not(#thread-watcher):not(#header-bar) {
+  box-shadow: 0 8px 24px var(--rp-shadow);
+}
+:root.rp-theme .move,
+:root.rp-theme .drag {
+  color: var(--rp-subtle);
+}
+
+/* Header bar */
+:root.rp-theme #header-bar.dialog {
+  background-color: var(--rp-glass);
+  border-width: 0 0 1px;
+  border-color: var(--rp-hl-med);
+  border-radius: 0;
+  box-shadow: 0 1px 12px var(--rp-shadow);
+}
+:root.rp-theme.rp-blur #header-bar.dialog {
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+:root.rp-theme #header-bar,
+:root.rp-theme #notifications {
+  color: var(--rp-subtle);
+}
+:root.rp-theme #header-bar a,
+:root.rp-theme #notifications a {
+  color: var(--rp-accent);
+}
+:root.rp-theme #header-bar a:hover {
+  color: var(--rp-love);
+}
+:root.rp-theme #shortcuts .shortcut {
+  color: var(--rp-subtle);
+}
+:root.rp-theme #shortcuts .shortcut:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme #board-list .current {
+  color: var(--rp-heading);
+  font-weight: 700;
+}
+
+/* Notifications */
+:root.rp-theme .notification {
+  border-radius: var(--rp-radius);
+  border: 1px solid var(--rp-hl-med);
+  box-shadow: 0 6px 18px var(--rp-shadow);
+  color: var(--rp-base);
+  /* The stock white-on-saturated look needs a shadow to stay legible; these
+     tints are picked for contrast, so the shadow only muddies them. */
+  text-shadow: none;
+}
+:root.rp-theme .notification.error   { background-color: var(--rp-love); }
+:root.rp-theme .notification.warning { background-color: var(--rp-gold); }
+:root.rp-theme .notification.info    { background-color: var(--rp-foam); }
+:root.rp-theme .notification.success { background-color: var(--rp-pine); color: var(--rp-text); }
+:root.rp-theme .notification a { color: inherit; text-decoration: underline; }
+
+/* Settings */
+:root.rp-theme #overlay {
+  background-color: var(--rp-scrim);
+}
+:root.rp-theme.rp-blur #overlay {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+:root.rp-theme #fourchanx-settings {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 20px 60px var(--rp-shadow-strong);
+  color: var(--rp-text);
+}
+/* Settings as a sidebar layout: tabs down the left with the search box on
+   top, the open tab filling the rest, the close button pinned top right. */
+:root.rp-theme #fourchanx-settings {
+  flex-direction: row;
+  padding: 0;
+  width: 980px;
+  height: 660px;
+  overflow: hidden;
+}
+:root.rp-theme #fourchanx-settings > nav {
+  flex-direction: column;
+  width: 208px;
+  flex: none;
+  padding: 16px 12px 12px;
+  gap: 10px;
+  border-right: 1px solid var(--rp-hl-med);
+  background: var(--rp-overlay);
+  border-radius: var(--rp-radius) 0 0 var(--rp-radius);
+}
+:root.rp-theme #fourchanx-settings > nav a {
+  text-decoration: none;
+}
+:root.rp-theme .settings-search {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 6px 9px;
+  font-family: var(--rp-font);
+  font-size: 12px;
+}
+:root.rp-theme .settings-search-count {
+  margin: -4px 0 0 2px;
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--rp-muted);
+  align-self: flex-start;
+}
+:root.rp-theme .sections-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  border-bottom: 0;
+}
+:root.rp-theme .sections-list a {
+  padding: 6px 10px;
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-subtle);
+  font-weight: 500;
+}
+:root.rp-theme .sections-list a + a::before {
+  content: none;
+}
+:root.rp-theme .sections-list a:hover {
+  background: var(--rp-hl-med);
+  color: var(--rp-text);
+}
+:root.rp-theme .sections-list a.tab-selected {
+  background: var(--rp-accent);
+  color: var(--rp-base) !important;
+  font-weight: 700;
+}
+:root.rp-theme .searching .sections-list a.tab-selected {
+  background: transparent;
+  color: var(--rp-subtle) !important;
+  font-weight: 500;
+}
+:root.rp-theme #fourchanx-settings .credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 6px;
+  font-size: 11px;
+  color: var(--rp-muted);
+  line-height: 1.6;
+}
+:root.rp-theme #fourchanx-settings .credits a {
+  color: var(--rp-subtle);
+}
+:root.rp-theme #fourchanx-settings .credits a:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme #fourchanx-settings > nav a.close {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 12px;
+  font-size: 16px;
+  color: var(--rp-muted);
+  padding: 4px 6px;
+  border-radius: var(--rp-radius-sm);
+}
+:root.rp-theme #fourchanx-settings > nav a.close:hover {
+  color: var(--rp-love);
+  background: var(--rp-hl-med);
+}
+:root.rp-theme #fourchanx-settings .imp-exp-result {
+  margin: 0;
+  font-size: 11px;
+}
+:root.rp-theme #fourchanx-settings .section-container {
+  padding: 18px 28px 18px 22px;
+}
+:root.rp-theme #fourchanx-settings .search-section-title {
+  color: var(--rp-heading);
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  letter-spacing: .14em;
+  margin: 18px 0 8px;
+}
+:root.rp-theme #fourchanx-settings .search-section-title:first-child {
+  margin-top: 0;
+}
+:root.rp-theme #fourchanx-settings fieldset,
+:root.rp-theme .section-main div::before {
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+}
+:root.rp-theme #fourchanx-settings legend {
+  color: var(--rp-heading);
+  font-weight: 600;
+}
+:root.rp-theme .sections-list {
+  border-bottom: 1px solid var(--rp-hl-med);
+}
+:root.rp-theme .tab-selected {
+  color: var(--rp-heading) !important;
+  font-weight: 700;
+}
+:root.rp-theme .suboption-list > div:last-of-type {
+  background-color: var(--rp-overlay);
+}
+:root.rp-theme .description,
+:root.rp-theme .note {
+  color: var(--rp-muted);
+}
+:root.rp-theme .warning {
+  color: var(--rp-love);
+}
+
+/* Form controls */
+:root.rp-theme .field,
+:root.rp-theme #fourchanx-settings input[type="text"],
+:root.rp-theme #fourchanx-settings input[type="number"],
+:root.rp-theme #fourchanx-settings textarea,
+:root.rp-theme #fourchanx-settings select,
+:root.rp-theme #qr .field,
+:root.rp-theme #qr select,
+:root.rp-theme #qr textarea {
+  background-color: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-text);
+}
+:root.rp-theme .field:focus,
+:root.rp-theme .field.focus,
+:root.rp-theme #fourchanx-settings input:focus,
+:root.rp-theme #fourchanx-settings textarea:focus,
+:root.rp-theme #fourchanx-settings select:focus,
+:root.rp-theme #qr .field:focus,
+:root.rp-theme #qr .field.focus {
+  border-color: var(--rp-accent) !important;
+  outline: none;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rp-accent) 30%, transparent);
+}
+:root.rp-theme input::placeholder,
+:root.rp-theme textarea::placeholder {
+  color: var(--rp-muted);
+}
+:root.rp-theme button,
+:root.rp-theme .persona button,
+:root.rp-theme #fourchanx-settings button {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-text);
+  padding: 3px 10px;
+  outline: none;
+}
+:root.rp-theme button:hover,
+:root.rp-theme .persona button:hover {
+  background: var(--rp-hl-med);
+  border-color: var(--rp-hl-high);
+}
+:root.rp-theme button:disabled {
+  opacity: .5;
+}
+:root.rp-theme .persona button::-moz-focus-inner {
+  border: none;
+}
+:root.rp-theme .persona button:focus {
+  border-color: var(--rp-accent);
+}
+:root.rp-theme input[type="checkbox"],
+:root.rp-theme input[type="radio"] {
+  accent-color: var(--rp-accent);
+}
+
+/* Native post form */
+:root.rp-theme #postForm,
+:root.rp-theme .postblock {
+  color: var(--rp-text);
+}
+:root.rp-theme .postblock {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+}
+:root.rp-theme .postarea input,
+:root.rp-theme .postarea textarea,
+:root.rp-theme .postarea select,
+:root.rp-theme #postForm input,
+:root.rp-theme #postForm textarea,
+:root.rp-theme #postForm select {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-text);
+}
+:root.rp-theme .rules {
+  color: var(--rp-muted);
+}
+
+/* Quick reply */
+:root.rp-theme #qr {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 12px 32px var(--rp-shadow-strong);
+}
+:root.rp-theme #qr .move {
+  color: var(--rp-subtle);
+}
+:root.rp-theme .qr-preview {
+  background-color: var(--rp-overlay);
+  color: var(--rp-text);
+}
+:root.rp-theme #qr-filename,
+:root.rp-theme #char-count {
+  color: var(--rp-muted);
+}
+:root.rp-theme #char-count.warning {
+  color: var(--rp-love);
+}
+:root.rp-theme .qr-link {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-text);
+}
+:root.rp-theme .qr-link:hover {
+  background: var(--rp-hl-med);
+}
+:root.rp-theme #dump-list::-webkit-scrollbar-thumb {
+  background-color: var(--rp-hl-med);
+  border-color: var(--rp-surface);
+}
+:root.rp-theme #qr.sjis-preview #sjis-toggle,
+:root.rp-theme #qr.tex-preview #tex-preview-button {
+  background: var(--rp-hl-med);
+}
+:root.rp-theme #file-n-submit > input,
+:root.rp-theme #qr-draw-button {
+  border-color: var(--rp-hl-med);
+}
+
+/* Menu */
+/* No overflow clipping here: .submenu is a child of .entry and flies out at
+   left:100%, so hiding overflow would swallow every submenu. The 4px padding
+   keeps focused entries clear of the rounded corners instead. */
+:root.rp-theme #menu,
+:root.rp-theme .submenu {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 10px 28px var(--rp-shadow-strong);
+  color: var(--rp-text);
+  padding: 4px;
+}
+:root.rp-theme .entry {
+  border-radius: var(--rp-radius-sm);
+  padding: 4px 8px;
+}
+:root.rp-theme .focused.entry {
+  background: var(--rp-overlay);
+  color: var(--rp-text);
+}
+:root.rp-theme .menu-button {
+  color: var(--rp-muted);
+}
+:root.rp-theme .menu-button:hover {
+  color: var(--rp-accent);
+}
+
+/* Quote preview and image hover */
+:root.rp-theme #qp,
+:root.rp-theme #ihover {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 12px 32px var(--rp-shadow-strong);
+}
+:root.rp-theme #qp .post {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+:root.rp-theme .inline {
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  background-color: var(--rp-overlay);
+}
+:root.rp-theme .qphl {
+  outline: 2px solid var(--rp-accent);
+  outline-offset: 1px;
+}
+
+/* Thread updater, stats, watcher */
+:root.rp-theme #updater,
+:root.rp-theme #thread-stats,
+:root.rp-theme #thread-watcher {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  color: var(--rp-text);
+  box-shadow: 0 6px 20px var(--rp-shadow);
+}
+:root.rp-theme #update-status.new  { color: var(--rp-foam); }
+:root.rp-theme #update-status.warning { color: var(--rp-heading); }
+:root.rp-theme #update-status.error   { color: var(--rp-love); }
+:root.rp-theme #thread-stats .warning { color: var(--rp-love); }
+:root.rp-theme .watcher-item > a,
+:root.rp-theme #watcher-link {
+  color: var(--rp-subtle);
+}
+:root.rp-theme .watcher-item:hover {
+  background: var(--rp-overlay);
+}
+:root.rp-theme .replies-quoting-you > a,
+:root.rp-theme #watcher-link.replies-quoting-you,
+:root.rp-theme .last-page > a > .watcher-page {
+  color: var(--rp-love) !important;
+}
+:root.rp-theme .unread-line {
+  border-color: var(--rp-love);
+}
+:root.rp-theme .unread-mark-read {
+  background-color: color-mix(in srgb, var(--rp-surface) 60%, transparent);
+}
+
+/* Index and catalog */
+:root.rp-theme #index-options,
+:root.rp-theme #index-search {
+  background-color: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-text);
+}
+:root.rp-theme .catalog-thread {
+  border-radius: var(--rp-radius);
+}
+:root.rp-theme .catalog-post,
+:root.rp-theme.catalog-hover-expand .catalog-container:hover > .post {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  color: var(--rp-text);
+}
+:root.rp-theme .catalog-thumb {
+  border-radius: var(--rp-radius-sm);
+}
+:root.rp-theme .catalog-stats {
+  color: var(--rp-muted);
+}
+:root.rp-theme.werkTyme .catalog-thread:not(:hover),
+:root.rp-theme.werkTyme:not(.catalog-hover-expand) .catalog-thread,
+:root.rp-theme.catalog-hover-expand .catalog-container:hover > .post,
+:root.rp-theme.catalog-hover-expand .catalog-container:hover .catalog-reply {
+  border-color: var(--rp-hl-med);
+}
+:root.rp-theme .indicator {
+  color: var(--rp-surface);
+}
+:root.rp-theme #arc-list span.quote {
+  color: var(--rp-quote);
+}
+
+/* Gallery */
+:root.rp-theme #a-gallery {
+  background-color: var(--rp-scrim);
+}
+:root.rp-theme .gal-buttons a,
+:root.rp-theme #gal-buttons a {
+  color: var(--rp-text);
+}
+:root.rp-theme .gal-thumbnails {
+  background-color: var(--rp-surface);
+  border-top: 1px solid var(--rp-hl-med);
+}
+
+/* ============================ Highlighting ============================ */
+
+:root.rp-theme.highlight-you .quotesYou$site$highlightable$op,
+:root.rp-theme.highlight-you .quotesYou$site$highlightable$reply {
+  border-left: 3px solid var(--rp-love) !important;
+}
+:root.rp-theme.highlight-own .yourPost$site$highlightable$op,
+:root.rp-theme.highlight-own .yourPost$site$highlightable$reply {
+  border-left: 3px dashed var(--rp-gold) !important;
+}
+:root.rp-theme .filter-highlight$site$highlightable$op,
+:root.rp-theme .filter-highlight$site$highlightable$reply {
+  box-shadow: inset 4px 0 var(--rp-iris);
+}
+:root.rp-theme.highlight-own .yourPost > $site$sideArrows,
+:root.rp-theme.highlight-you .quotesYou > $site$sideArrows,
+:root.rp-theme .filter-highlight > $site$sideArrows {
+  color: var(--rp-accent);
+  opacity: 1;
+}
+:root.rp-theme .catalog-thread.filter-highlight .catalog-thumb,
+:root.rp-theme.werkTyme .catalog-thread.filter-highlight:not(:hover),
+:root.rp-theme.werkTyme:not(.catalog-hover-expand) .catalog-thread.filter-highlight,
+:root.rp-theme.werkTyme.catalog-hover-expand .catalog-thread.filter-highlight > .catalog-container:hover > .catalog-post {
+  box-shadow: 0 0 0 2px var(--rp-iris);
+}
+:root.rp-theme .catalog-thread.watched .catalog-thumb,
+:root.rp-theme.werkTyme .catalog-thread.watched:not(:hover),
+:root.rp-theme.werkTyme:not(.catalog-hover-expand) .catalog-thread.watched,
+:root.rp-theme.werkTyme.catalog-hover-expand .catalog-thread.watched > .catalog-container:hover > .catalog-post {
+  border: 2px solid var(--rp-foam);
+}
+
+/* Watcher heart, tinted per variant. */
+:root.rose-pine .watch-thread-link {
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(224,222,244)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>");
+}
+:root.rose-pine-dawn .watch-thread-link {
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(87,82,121)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>");
+}
+:root.gruvpine .watch-thread-link {
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(228,214,190)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>");
+}
+:root.gruvpine-light .watch-thread-link {
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(59,54,64)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>");
+}
+:root.rp-theme .watch-thread-link.watched {
+  background-image: url("data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(235,111,146)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>");
+}
+
+/* Shortcut icon for the native settings link, matched to the variant. */
+:root.rp-theme.shortcut-icons .native-settings {
+  background-image: url('//s.4cdn.org/image/favicon-ws.ico');
+}
+:root.rose-pine-dawn.shortcut-icons .native-settings,
+:root.gruvpine-light.shortcut-icons .native-settings {
+  background-image: url('//s.4cdn.org/image/favicon.ico');
+}
+
+/* ============================ Miscellaneous ============================ */
+
+:root.rp-theme .hide-thread-button,
+:root.rp-theme .hide-reply-button,
+:root.rp-theme .stub {
+  color: var(--rp-muted);
+}
+:root.rp-theme .stub:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme #embedding {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+}
+:root.rp-theme .fa,
+:root.rp-theme .fourchanx-icon {
+  color: inherit;
+}
+:root.rp-theme table.flashListing,
+:root.rp-theme table.flashListing td {
+  border-color: var(--rp-hl-med);
+  color: var(--rp-text);
+}
+:root.rp-theme #arc-list td,
+:root.rp-theme #arc-list th {
+  border-color: var(--rp-hl-med);
+}
+:root.rp-theme #arc-list tr:nth-child(even) {
+  background-color: var(--rp-overlay);
+}
+
+/* Code block tools */
+:root.rp-theme .code-block {
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  background: var(--rp-overlay);
+  overflow: hidden;
+}
+:root.rp-theme .code-tools {
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--rp-muted);
+  background: var(--rp-surface);
+  border-bottom: 1px solid var(--rp-hl-med);
+  padding: 5px 9px;
+  opacity: 1;
+}
+:root.rp-theme .code-tools .code-copy {
+  color: var(--rp-subtle);
+}
+:root.rp-theme .code-tools .code-copy:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme .code-body > pre.prettyprint {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+:root.rp-theme .code-gutter {
+  font-family: var(--rp-mono);
+  color: var(--rp-muted);
+  background: var(--rp-surface);
+  border-right: 1px solid var(--rp-hl-med);
+  opacity: 1;
+  padding: 8px 8px;
+}
+/* Prettify syntax colours on the palette. */
+:root.rp-theme .prettyprint .kwd { color: var(--rp-iris); }
+:root.rp-theme .prettyprint .str { color: var(--rp-quote); }
+:root.rp-theme .prettyprint .com { color: var(--rp-muted); font-style: italic; }
+:root.rp-theme .prettyprint .typ { color: var(--rp-foam); }
+:root.rp-theme .prettyprint .lit { color: var(--rp-gold); }
+:root.rp-theme .prettyprint .pun { color: var(--rp-subtle); }
+:root.rp-theme .prettyprint .tag { color: var(--rp-rose); }
+:root.rp-theme .prettyprint .atn { color: var(--rp-gold); }
+:root.rp-theme .prettyprint .atv { color: var(--rp-quote); }
+
+/* Thread search bar */
+:root.rp-theme #thread-search {
+  background: var(--rp-glass);
+  border-color: var(--rp-hl-med);
+  border-radius: 0 0 var(--rp-radius) var(--rp-radius);
+  box-shadow: 0 8px 24px var(--rp-shadow);
+  color: var(--rp-subtle);
+}
+:root.rp-theme.rp-blur #thread-search {
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+:root.rp-theme #thread-search .ts-count {
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  color: var(--rp-muted);
+}
+:root.rp-theme #thread-search a {
+  color: var(--rp-subtle);
+}
+:root.rp-theme #thread-search a:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme .ts-current {
+  outline-color: var(--rp-accent);
+}
+:root.rp-theme ::highlight(thread-search) {
+  background-color: var(--rp-gold);
+  color: var(--rp-base);
+}
+
+/* Pinned posts */
+:root.rp-theme #pins-panel {
+  background-color: var(--rp-surface);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 12px 32px var(--rp-shadow-strong);
+  color: var(--rp-text);
+}
+:root.rp-theme #pins-panel .move {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--rp-hl-med);
+  color: var(--rp-subtle);
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+:root.rp-theme .pins-item {
+  border-radius: var(--rp-radius-sm);
+}
+:root.rp-theme .pins-item:hover {
+  background: var(--rp-overlay);
+}
+:root.rp-theme .pins-item .pins-board {
+  color: var(--rp-heading);
+  font-weight: 700;
+}
+:root.rp-theme .pins-item .pins-target {
+  color: var(--rp-text);
+}
+:root.rp-theme .pins-item .pins-rm {
+  color: var(--rp-muted);
+}
+:root.rp-theme .pins-item .pins-rm:hover {
+  color: var(--rp-love);
+}
+:root.rp-theme .pinned-post > .post::after,
+:root.rp-theme .pinned-post > .post.op::after {
+  content: "";
+}
+:root.rp-theme .pinned-post > .post {
+  border-left: 3px solid var(--rp-gold) !important;
+}
+:root.rp-theme .pins-link.has-pins {
+  color: var(--rp-gold) !important;
+}
+
+/* Command palette */
+:root.rp-theme #cmd-palette {
+  background: var(--rp-scrim);
+}
+:root.rp-theme.rp-blur #cmd-palette {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+:root.rp-theme #cmd-palette .cmd-box {
+  background: var(--rp-surface);
+  border-color: var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 24px 64px var(--rp-shadow-strong);
+  color: var(--rp-text);
+}
+:root.rp-theme #cmd-palette .cmd-input-row {
+  border-bottom: 1px solid var(--rp-hl-med);
+  color: var(--rp-accent);
+}
+:root.rp-theme #cmd-palette .cmd-input {
+  font-family: var(--rp-font);
+}
+:root.rp-theme #cmd-palette kbd {
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  color: var(--rp-muted);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: 3px;
+  padding: 2px 5px;
+}
+:root.rp-theme #cmd-palette .cmd-item {
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-subtle);
+}
+:root.rp-theme #cmd-palette .cmd-item.selected {
+  background: var(--rp-accent);
+  color: var(--rp-base);
+}
+:root.rp-theme #cmd-palette .cmd-item.selected .cmd-hint-tag {
+  color: var(--rp-base);
+  opacity: .8;
+}
+:root.rp-theme #cmd-palette .cmd-hint-tag {
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  color: var(--rp-muted);
+}
+:root.rp-theme #cmd-palette .cmd-hint,
+:root.rp-theme #cmd-palette .cmd-empty {
+  color: var(--rp-muted);
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  border-top: 1px solid var(--rp-hl-med);
+}
+
+/* Repost markers and thread pulse */
+:root.rp-theme .repost-mark { color: var(--rp-muted); }
+:root.rp-theme .repost-count { color: var(--rp-gold); }
+:root.rp-theme #thread-pulse { color: var(--rp-subtle); }
+:root.rp-theme #thread-pulse.warning { color: var(--rp-love); }
+
+/* Inlined quotes render inside a container that already draws the frame. */
+:root.rp-theme .inline .post {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 4px 6px;
+}
+
+/* ============================ Dossier Declassified ============================ */
+/*
+ * The `rp-dossier` look: every post is an entry in a case file. File cards with
+ * hanging tabs, corner brackets on the opening post, rubber stamps, redaction
+ * bars that wipe away under the cursor, mono metadata everywhere. All of it is
+ * scoped to `rp-theme.rp-dossier`, so `rp-classic` keeps the plain cards above.
+ * Labels use DM Mono here even when the body font is the system stack.
+ */
+
+:root.rp-theme.rp-dossier {
+  --rp-radius:    4px;
+  --rp-radius-sm: 2px;
+  --rp-label:     500 10px/1 var(--rp-mono);
+}
+:root.rp-theme.rp-dossier.rp-square {
+  --rp-radius:    0px;
+  --rp-radius-sm: 0px;
+}
+:root.rp-theme.rp-dossier ::selection {
+  background: var(--rp-accent);
+  color: var(--rp-base);
+}
+
+/* Paper grain: a fixed film of noise over the page, faint enough to read through. */
+:root.rp-theme.rp-dossier.rp-grain body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: var(--rp-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Board header as a letterhead. */
+:root.rp-theme.rp-dossier .boardBanner .boardTitle {
+  font-family: var(--rp-mono);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+:root.rp-theme.rp-dossier .boardBanner .boardSubtitle {
+  font-family: var(--rp-mono);
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+:root.rp-theme.rp-dossier .boardBanner .boardSubtitle::before {
+  content: "// ";
+  color: var(--rp-accent);
+}
+:root.rp-theme.rp-dossier #globalMessage,
+:root.rp-theme.rp-dossier .globalMessage {
+  font-family: var(--rp-mono);
+  font-size: 12px;
+}
+
+/* ---- Entries ---- */
+
+:root.rp-theme.rp-dossier .post {
+  position: relative;
+  box-shadow: none;
+}
+/* Entries run the full width of the file, like pages in a folder, instead of
+   shrinking to their text the way the site's own inline-block replies do. The
+   decorative side arrows go with that; the highlight rails carry their job. */
+:root.rp-theme.rp-dossier .thread > $site$replyOriginal > .post.reply {
+  display: block;
+}
+:root.rp-theme.rp-dossier .thread > $site$replyOriginal > $site$sideArrows {
+  display: none;
+}
+:root.rp-theme.rp-dossier .post.reply {
+  border-color: var(--rp-hl-med);
+}
+:root.rp-theme.rp-dossier .thread {
+  counter-reset: rp-entry;
+}
+:root.rp-theme.rp-dossier $site$replyOriginal {
+  counter-increment: rp-entry;
+}
+/* The hanging tab in the top-right corner. Clones (quote previews, inlined
+   quotes) carry data-clone and get no tab, so the numbering stays honest. */
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply::before {
+  content: "Entry " counter(rp-entry, decimal-leading-zero);
+  position: absolute;
+  top: -1px;
+  right: 14px;
+  font: var(--rp-label);
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rp-muted);
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-top: 0;
+  border-radius: 0 0 var(--rp-radius-sm) var(--rp-radius-sm);
+  padding: 4px 7px 3px 9px;
+  pointer-events: none;
+}
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply > .postInfo {
+  padding-right: 96px;
+}
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply:target::before,
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply.highlight::before {
+  color: var(--rp-base);
+  background: var(--rp-accent);
+  border-color: var(--rp-accent);
+}
+
+/* The opening post is the case file itself: a labelled tab and corner brackets. */
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op {
+  border-color: var(--rp-hl-high);
+  padding-top: 22px;
+}
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op::before {
+  content: "Case file";
+  position: absolute;
+  top: -1px;
+  left: 14px;
+  font: var(--rp-label);
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--rp-heading);
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-high);
+  border-top: 0;
+  border-radius: 0 0 var(--rp-radius-sm) var(--rp-radius-sm);
+  padding: 4px 8px 3px 10px;
+  pointer-events: none;
+}
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op:has($site$icons$isSticky)::before {
+  content: "Case file // Pinned";
+  color: var(--rp-gold);
+}
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op:has($site$icons$isClosed)::before {
+  content: "Case file // Closed";
+  color: var(--rp-love);
+}
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op:has($site$icons$isArchived)::before {
+  content: "Case file // Archived";
+  color: var(--rp-love);
+}
+:root.rp-theme.rp-dossier.rp-card-op.rp-stamps .thread > .yourPost.opContainer > .post.op::before {
+  content: "Case file // Opened by you";
+  color: var(--rp-gold);
+}
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op::after,
+:root.rp-theme #rp-dossier::after,
+:root.rp-theme.rp-dossier #fourchanx-settings::after {
+  content: "";
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  bottom: 5px;
+  left: 5px;
+  pointer-events: none;
+  --rp-b: var(--rp-accent);
+  background:
+    linear-gradient(var(--rp-b), var(--rp-b)) top left / 14px 1px,
+    linear-gradient(var(--rp-b), var(--rp-b)) top left / 1px 14px,
+    linear-gradient(var(--rp-b), var(--rp-b)) top right / 14px 1px,
+    linear-gradient(var(--rp-b), var(--rp-b)) top right / 1px 14px,
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom left / 14px 1px,
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom left / 1px 14px,
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom right / 14px 1px,
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom right / 1px 14px;
+  background-repeat: no-repeat;
+  opacity: .85;
+}
+
+/* Metadata in mono. */
+:root.rp-theme.rp-dossier .postInfo {
+  font-family: var(--rp-mono);
+  font-size: 11.5px;
+  letter-spacing: .01em;
+}
+:root.rp-theme.rp-dossier .postInfo .subject {
+  font-weight: 500;
+  font-size: 11.5px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+:root.rp-theme.rp-dossier .post .postInfo .nameBlock .name {
+  font-weight: 500;
+}
+:root.rp-theme.rp-dossier .postInfo .dateTime {
+  color: var(--rp-muted);
+}
+:root.rp-theme.rp-dossier .postInfo .postNum a {
+  color: var(--rp-subtle);
+}
+:root.rp-theme.rp-dossier .postInfo .postNum a:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme.rp-dossier .postMessage {
+  margin-top: 6px;
+}
+:root.rp-theme.rp-dossier .fileText,
+:root.rp-theme.rp-dossier .fileInfo {
+  font-family: var(--rp-mono);
+  font-size: 11px;
+}
+:root.rp-theme.rp-dossier .fileThumb img {
+  border: 1px solid var(--rp-hl-med);
+  background: var(--rp-overlay);
+  padding: 2px;
+}
+:root.rp-theme.rp-dossier .fileThumb img[data-expanded] {
+  padding: 0;
+}
+:root.rp-theme.rp-dossier .postMessage pre,
+:root.rp-theme.rp-dossier .postMessage code,
+:root.rp-theme.rp-dossier .prettyprint {
+  border-left: 3px solid var(--rp-accent);
+}
+
+/* Rubber stamps, inline after the post info so they never sit on the text. */
+:root.rp-theme.rp-dossier.rp-stamps .yourPost > .post.reply > .postInfo::after,
+:root.rp-theme.rp-dossier.rp-stamps .quotesYou > .post.reply > .postInfo::after,
+:root.rp-theme #rp-dossier .rp-stamp {
+  display: inline-block;
+  font: 500 9.5px/1 var(--rp-mono);
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--rp-stamp);
+  border: 3px double var(--rp-stamp);
+  border-radius: 2px;
+  padding: 3px 5px 3px 8px;
+  margin-left: 10px;
+  vertical-align: middle;
+  transform: rotate(-4deg);
+  opacity: .8;
+  pointer-events: none;
+}
+:root.rp-theme.rp-dossier.rp-stamps .yourPost > .post.reply > .postInfo::after {
+  content: "You";
+  color: var(--rp-gold);
+  border-color: var(--rp-gold);
+}
+:root.rp-theme.rp-dossier.rp-stamps .quotesYou > .post.reply > .postInfo::after {
+  content: "Re: you";
+  color: var(--rp-love);
+  border-color: var(--rp-love);
+}
+:root.rp-theme.rp-dossier.rp-stamps .yourPost.quotesYou > .post.reply > .postInfo::after {
+  content: "You // Re: you";
+}
+
+/* Redaction bars. Spoilers are inked over and wipe open under the cursor. */
+:root.rp-theme.rp-dossier s,
+:root.rp-theme.rp-dossier .spoiler {
+  color: transparent;
+  background-color: transparent;
+  background-image: linear-gradient(var(--rp-ink), var(--rp-ink));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: right center;
+  border-radius: 1px;
+  padding: 0 .2em;
+  text-decoration: none;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+:root.rp-theme.rp-dossier s:hover,
+:root.rp-theme.rp-dossier .spoiler:hover {
+  color: var(--rp-text);
+  background-size: 0% 100%;
+}
+
+/* ---- Chrome ---- */
+
+:root.rp-theme.rp-dossier #header-bar {
+  font-family: var(--rp-mono);
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+:root.rp-theme.rp-dossier.top-header #header-bar.dialog {
+  border-top: 2px solid var(--rp-accent);
+}
+:root.rp-theme.rp-dossier.bottom-header #header-bar.dialog {
+  border-bottom: 2px solid var(--rp-accent);
+}
+:root.rp-theme.rp-dossier #board-list .current {
+  color: var(--rp-heading);
+}
+:root.rp-theme.rp-dossier #shortcuts .shortcut > a {
+  position: relative;
+}
+:root.rp-theme.rp-dossier .pagelist,
+:root.rp-theme.rp-dossier .navLinks,
+:root.rp-theme.rp-dossier #index-options,
+:root.rp-theme.rp-dossier #index-search {
+  font-family: var(--rp-mono);
+  font-size: 12px;
+}
+:root.rp-theme.rp-dossier .dialog,
+:root.rp-theme.rp-dossier .notification,
+:root.rp-theme.rp-dossier #menu,
+:root.rp-theme.rp-dossier .submenu {
+  font-family: var(--rp-mono);
+}
+:root.rp-theme.rp-dossier #qr,
+:root.rp-theme.rp-dossier #thread-watcher,
+:root.rp-theme.rp-dossier #updater,
+:root.rp-theme.rp-dossier #thread-stats,
+:root.rp-theme.rp-dossier #menu,
+:root.rp-theme.rp-dossier .submenu,
+:root.rp-theme.rp-dossier #qp,
+:root.rp-theme.rp-dossier #ihover,
+:root.rp-theme.rp-dossier .notification,
+:root.rp-theme.rp-dossier #embedding {
+  box-shadow: 0 10px 30px var(--rp-shadow-strong), 0 0 0 1px var(--rp-base);
+}
+:root.rp-theme.rp-dossier .dialog > .move {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--rp-subtle);
+  background: var(--rp-overlay);
+  border-bottom: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius) var(--rp-radius) 0 0;
+}
+:root.rp-theme.rp-dossier #header-bar > .move {
+  display: none;
+}
+:root.rp-theme.rp-dossier #qr {
+  border-top: 2px solid var(--rp-accent);
+}
+:root.rp-theme.rp-dossier #qr .field,
+:root.rp-theme.rp-dossier #qr textarea,
+:root.rp-theme.rp-dossier #qr select,
+:root.rp-theme.rp-dossier #fourchanx-settings input[type="text"],
+:root.rp-theme.rp-dossier #fourchanx-settings input[type="number"],
+:root.rp-theme.rp-dossier #fourchanx-settings textarea,
+:root.rp-theme.rp-dossier #fourchanx-settings select {
+  font-family: var(--rp-mono);
+  font-size: 12px;
+}
+:root.rp-theme.rp-dossier button,
+:root.rp-theme.rp-dossier .qr-link,
+:root.rp-theme.rp-dossier #fourchanx-settings button {
+  font-family: var(--rp-mono);
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+:root.rp-theme.rp-dossier .notification {
+  border-left: 4px solid var(--rp-base);
+  font-size: 12px;
+}
+:root.rp-theme.rp-dossier .watcher-item,
+:root.rp-theme.rp-dossier #watcher-link {
+  font-size: 11.5px;
+}
+:root.rp-theme.rp-dossier #thread-stats,
+:root.rp-theme.rp-dossier #updater {
+  font-size: 11.5px;
+  letter-spacing: .04em;
+}
+:root.rp-theme.rp-dossier .entry {
+  font-size: 12px;
+}
+
+/* Catalog: index cards. */
+:root.rp-theme.rp-dossier .catalog-thread {
+  font-family: var(--rp-mono);
+}
+:root.rp-theme.rp-dossier .catalog-stats {
+  font-size: 10.5px;
+  letter-spacing: .06em;
+}
+:root.rp-theme.rp-dossier .catalog-thread .catalog-thumb {
+  padding: 2px;
+  background: var(--rp-overlay);
+}
+/* Watched threads keep their foam frame from the highlighting section. */
+:root.rp-theme.rp-dossier .catalog-thread:not(.watched) .catalog-thumb {
+  border: 1px solid var(--rp-hl-med);
+}
+:root.rp-theme.rp-dossier .catalog-thread:not(.watched):hover .catalog-thumb {
+  border-color: var(--rp-accent);
+}
+
+/* Settings: a folder with tabs. */
+:root.rp-theme.rp-dossier #fourchanx-settings {
+  position: relative;
+  border-color: var(--rp-hl-high);
+}
+:root.rp-theme.rp-dossier #fourchanx-settings::after {
+  top: 4px;
+  right: 4px;
+  bottom: 4px;
+  left: 4px;
+  opacity: .6;
+}
+:root.rp-theme.rp-dossier #fourchanx-settings > nav {
+  margin: -5px -5px 8px;
+  padding: 10px 14px 0;
+  align-items: flex-end;
+  background: var(--rp-overlay);
+  border-bottom: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius) var(--rp-radius) 0 0;
+  font-family: var(--rp-mono);
+  font-size: 11px;
+}
+:root.rp-theme.rp-dossier .sections-list {
+  border-bottom: 0;
+}
+:root.rp-theme.rp-dossier .sections-list a {
+  display: inline-block;
+  position: relative;
+  top: 1px;
+  padding: 7px 9px 6px;
+  margin-right: 1px;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  border-radius: var(--rp-radius) var(--rp-radius) 0 0;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none !important;
+  color: var(--rp-subtle);
+}
+:root.rp-theme.rp-dossier .sections-list a:hover {
+  color: var(--rp-text);
+}
+:root.rp-theme.rp-dossier .sections-list a.tab-selected {
+  background: var(--rp-surface);
+  border-color: var(--rp-hl-med);
+  color: var(--rp-heading) !important;
+}
+:root.rp-theme.rp-dossier #fourchanx-settings > nav .credits {
+  padding-bottom: 8px;
+  color: var(--rp-muted);
+  font-size: 10px;
+  white-space: nowrap;
+}
+:root.rp-theme.rp-dossier #fourchanx-settings fieldset {
+  border-color: var(--rp-hl-med);
+  margin: 6px 2px;
+  padding: 8px 12px 12px;
+}
+:root.rp-theme.rp-dossier #fourchanx-settings legend {
+  font: var(--rp-label);
+  font-size: 10.5px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--rp-heading);
+  padding: 0 6px;
+}
+:root.rp-theme.rp-dossier #fourchanx-settings legend::before {
+  content: "// ";
+  color: var(--rp-accent);
+}
+:root.rp-theme.rp-dossier .section-keybinds .field {
+  font-family: var(--rp-mono);
+}
+
+/* Navigation extras. */
+:root.rp-theme.rp-dossier #scroll-to-top {
+  border-radius: var(--rp-radius);
+}
+:root.rp-theme.rp-dossier #reading-progress > .progress-fill {
+  box-shadow: 0 0 8px var(--rp-accent);
+}
+
+/* ============================ Case file header ============================ */
+/* Built by Theme.dossier at the top of a thread. Shown in both looks. */
+
+:root.rp-theme #rp-dossier {
+  position: relative;
+  overflow: hidden;
+  margin: var(--rp-gap) 0;
+  padding: 12px 16px 14px;
+  padding-right: 200px;
+  background: var(--rp-surface);
+  border: 1px solid var(--rp-hl-high);
+  border-radius: var(--rp-radius);
+  color: var(--rp-text);
+  font-family: var(--rp-mono);
+}
+:root.rp-theme #rp-dossier .rp-dossier-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 14px;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--rp-subtle);
+}
+:root.rp-theme #rp-dossier .rp-tag {
+  color: var(--rp-heading);
+  font-weight: 500;
+}
+:root.rp-theme #rp-dossier .rp-tag::before {
+  content: "// ";
+  color: var(--rp-accent);
+}
+:root.rp-theme #rp-dossier .rp-tag::after {
+  content: "_";
+  color: var(--rp-accent);
+}
+:root.rp-theme #rp-dossier .rp-dossier-no {
+  color: var(--rp-text);
+}
+:root.rp-theme #rp-dossier .rp-status {
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-size: 10px;
+  color: var(--rp-foam);
+}
+:root.rp-theme #rp-dossier .rp-status[data-status="pinned"]   { color: var(--rp-gold); }
+:root.rp-theme #rp-dossier .rp-status[data-status="closed"],
+:root.rp-theme #rp-dossier .rp-status[data-status="archived"] { color: var(--rp-love); }
+:root.rp-theme #rp-dossier .rp-status[data-status="expired"]  { color: var(--rp-muted); }
+:root.rp-theme #rp-dossier dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px 18px;
+  margin: 12px 0 0;
+}
+:root.rp-theme #rp-dossier dl > div {
+  border-left: 1px solid var(--rp-hl-med);
+  padding-left: 10px;
+}
+:root.rp-theme #rp-dossier dt {
+  margin: 0 0 3px;
+  font-size: 9.5px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--rp-muted);
+}
+:root.rp-theme #rp-dossier dd {
+  margin: 0;
+  font-size: 13px;
+}
+:root.rp-theme #rp-dossier .rp-stamp {
+  position: absolute;
+  top: 14px;
+  right: 22px;
+  margin: 0;
+  font-size: 12px;
+  letter-spacing: .32em;
+  padding: 6px 8px 6px 14px;
+  border-width: 3px;
+  transform: rotate(-8deg);
+  opacity: .7;
+}
+@media (max-width: 720px) {
+  :root.rp-theme #rp-dossier {
+    padding-right: 16px;
+  }
+  :root.rp-theme #rp-dossier .rp-stamp {
+    display: none;
+  }
+}
+
+/* ============================ Redaction ============================ */
+/*
+ * `rp-redacted` inks over every post, name, file and thumbnail on the page.
+ * It is a privacy screen, so it works with or without a theme; the bar colour
+ * falls back to plain ink when no palette is loaded.
+ */
+
+:root.rp-redacted {
+  --rp-bar: var(--rp-ink, #1a1826);
+}
+:root.rp-redacted .postMessage,
+:root.rp-redacted .postMessage *,
+:root.rp-redacted .postInfo .subject,
+:root.rp-redacted .postInfo .name,
+:root.rp-redacted .postInfo .postertrip,
+:root.rp-redacted .postInfo .posteruid,
+:root.rp-redacted .fileText,
+:root.rp-redacted .fileText *,
+:root.rp-redacted .catalog-post .subject,
+:root.rp-redacted .catalog-post .comment,
+:root.rp-redacted .catalog-post .teaser,
+:root.rp-redacted .watcher-item > a,
+:root.rp-redacted #rp-dossier dd,
+:root.rp-redacted .boardTitle,
+:root.rp-redacted .boardSubtitle,
+:root.rp-redacted #globalMessage,
+:root.rp-redacted .globalMessage,
+:root.rp-redacted .qr-preview,
+:root.rp-redacted #qr textarea {
+  color: transparent !important;
+  text-shadow: none !important;
+}
+:root.rp-redacted .postInfo .subject,
+:root.rp-redacted .postInfo .name,
+:root.rp-redacted .postInfo .postertrip,
+:root.rp-redacted .postInfo .posteruid,
+:root.rp-redacted .fileText,
+:root.rp-redacted .catalog-post .subject,
+:root.rp-redacted .catalog-post .comment,
+:root.rp-redacted .catalog-post .teaser,
+:root.rp-redacted .watcher-item > a,
+:root.rp-redacted #rp-dossier dd,
+:root.rp-redacted .boardTitle,
+:root.rp-redacted .boardSubtitle {
+  background: var(--rp-bar) !important;
+  border-radius: 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Comment bodies keep their line rhythm: one bar per line, a gap between. */
+:root.rp-redacted .postMessage,
+:root.rp-redacted #globalMessage,
+:root.rp-redacted .globalMessage,
+:root.rp-redacted .qr-preview,
+:root.rp-redacted #qr textarea {
+  background-image: repeating-linear-gradient(var(--rp-bar) 0 1.1em, transparent 1.1em 1.5em) !important;
+  background-attachment: local !important;
+}
+:root.rp-redacted .postMessage * {
+  background: transparent !important;
+}
+/* Bar the title's text, not the whole banner width. */
+:root.rp-redacted .boardTitle,
+:root.rp-redacted .boardSubtitle {
+  display: inline-block;
+}
+:root.rp-redacted .fileThumb img,
+:root.rp-redacted .fileThumb video,
+:root.rp-redacted .catalog-thumb,
+:root.rp-redacted #ihover img,
+:root.rp-redacted #ihover video,
+:root.rp-redacted .gal-image img,
+:root.rp-redacted .gal-image video,
+:root.rp-redacted .inline img,
+:root.rp-redacted #qp img,
+:root.rp-redacted .boardBanner img,
+:root.rp-redacted #qr .qr-preview,
+:root.rp-redacted #embedding .media {
+  filter: contrast(0) brightness(.25) !important;
+}
+:root.rp-redacted .redact-link {
+  color: var(--rp-love, #d33) !important;
+}
+
+/* ============================ Spotlight ============================ */
+/* Dim the rest of a thread while the cursor rests on one entry. */
+
+:root.rp-theme.rp-spotlight .thread:has(> $site$postContainer:hover) > $site$postContainer:not(:hover) {
+  opacity: .5;
+}
+
+/* ============================ Theme tab extras ============================ */
+
+.rp-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+.rp-presets button {
+  cursor: pointer;
+}
+.rp-preset-family {
+  min-width: 72px;
+  align-self: center;
+  font-size: 11px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  opacity: .8;
+}
+:root.rp-theme .rp-presets button.rp-preset-on {
+  border-color: var(--rp-accent);
+  color: var(--rp-accent);
+}
+.rp-preview {
+  margin: 6px 0 10px;
+  padding: 10px;
+  border: 1px dashed;
+  border-radius: 6px;
+  counter-reset: rp-entry 6;
+}
+:root.rp-theme .rp-preview {
+  border-color: var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  background: var(--rp-base);
+}
+.rp-preview .replyContainer {
+  margin-top: 6px;
+}
+.rp-preview .post.reply {
+  display: block;
+}
+.rp-preview .quotelink {
+  text-decoration: underline;
+}
+.rp-preview-note {
+  font-size: 11px;
+  margin: 0 0 8px;
+}
+.rp-keybind-note code {
+  font-family: var(--rp-mono, monospace);
+}
+
+/* Scanline that sweeps the page when the variant flips. Created by Theme.sweep
+   only while animations are on, and removed when the animation ends. */
+#rp-scan {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  pointer-events: none;
+  background: var(--rp-accent, #c4a7e7);
+  box-shadow: 0 0 18px 3px color-mix(in srgb, var(--rp-accent, #c4a7e7) 55%, transparent);
+}
+#rp-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 90px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--rp-accent, #c4a7e7) 22%, transparent), transparent);
+}
+
+/* ======================= Retro imageboard look =======================
+ * `rp-retro`: flat replies, compact metadata, unboxed OPs, no shadows. The
+ * density and width options still apply; the preset sets compact and full. */
+:root.rp-theme.rp-retro {
+  --rp-radius: 0px;
+  --rp-radius-sm: 0px;
+  --rp-gap: 8px;
+  --rp-pad: 5px 8px;
+  --rp-post-gap: 4px;
+  --rp-font-size: 13px;
+}
+:root.rp-theme.rp-retro.rp-roomy { --rp-pad: 10px 12px; --rp-post-gap: 8px; }
+:root.rp-theme.rp-retro body { line-height: 1.4; }
+:root.rp-theme.rp-retro .post,
+:root.rp-theme.rp-retro .dialog,
+:root.rp-theme.rp-retro .dialog:not(#qr):not(#thread-watcher):not(#header-bar),
+:root.rp-theme.rp-retro #fourchanx-settings,
+:root.rp-theme.rp-retro #qr,
+:root.rp-theme.rp-retro #thread-watcher,
+:root.rp-theme.rp-retro #updater,
+:root.rp-theme.rp-retro #thread-stats,
+:root.rp-theme.rp-retro #embedding,
+:root.rp-theme.rp-retro #menu,
+:root.rp-theme.rp-retro .submenu,
+:root.rp-theme.rp-retro #qp,
+:root.rp-theme.rp-retro #ihover,
+:root.rp-theme.rp-retro .notification,
+:root.rp-theme.rp-retro .catalog-thumb {
+  box-shadow: none;
+  border-radius: 0;
+}
+:root.rp-theme.rp-retro .post.reply { border-width: 0 1px 1px 0; }
+:root.rp-theme.rp-retro:not(.rp-card-op) .post.op {
+  background: transparent;
+  border: 0;
+  padding: 5px 0;
+}
+:root.rp-theme.rp-retro .postMessage { margin: 8px 12px; }
+:root.rp-theme.rp-retro .postInfo,
+:root.rp-theme.rp-retro .postInfo .dateTime,
+:root.rp-theme.rp-retro .postInfo .posteruid,
+:root.rp-theme.rp-retro .postInfo .postNum a {
+  color: var(--rp-text);
+  font-size: 12px;
+}
+:root.rp-theme.rp-retro .description,
+:root.rp-theme.rp-retro .fileText,
+:root.rp-theme.rp-retro .fileInfo { color: var(--rp-subtle); }
+:root.rp-theme.rp-retro .boardBanner { margin: 20px auto; }
+:root.rp-theme.rp-retro .boardBanner .boardTitle {
+  color: var(--rp-heading);
+  font-size: 24px;
+  letter-spacing: 0;
+}
+:root.rp-theme.rp-retro #header-bar.dialog {
+  background: var(--rp-base);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+:root.rp-theme.rp-retro a:hover { text-decoration: underline; }
+:root.rp-theme.rp-retro hr { opacity: 1; }
+:root.rp-theme.rp-retro .pagelist,
+:root.rp-theme.rp-retro .navLinks { padding: 4px; }
+:root.rp-theme.rp-retro button { padding: 2px 8px; }
+:root.rp-theme.rp-retro .field:focus,
+:root.rp-theme.rp-retro button:focus-visible,
+:root.rp-theme.rp-retro a:focus-visible {
+  outline: 1px dotted var(--rp-accent);
+  outline-offset: 2px;
+}
+/* Font Awesome keeps its icon font; header theme labels use readable text. */
+:root.rp-theme.rp-retro .theme-toggle-link::before { display: none; }
+
+:root.rp-theme.rp-font-dm-mono .theme-toggle-link { font-family: var(--rp-mono); }
+:root.rp-theme.rp-retro #shortcuts .theme-toggle-link {
+  font-size: 11px;
+  visibility: visible;
+}
+
+:root.rp-theme.rp-retro #board-list { background: var(--rp-base); }
+
+/* A compact keyboard hint alongside the gallery's filename and controls. */
+.gal-vim-keys {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 4px 0 0 auto;
+  padding: 2px 6px;
+  background: #282828;
+  color: #ebdbb2;
+  font: 11px/1.5 "DM Mono", monospace;
+  white-space: normal;
+}
+.gal-vim-keys[hidden] { display: none; }
+:root.rp-theme .gal-vim-keys {
+  background: var(--rp-surface);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-hl-med);
+}

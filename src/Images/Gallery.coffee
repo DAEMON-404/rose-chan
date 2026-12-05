@@ -55,7 +55,10 @@ Gallery =
       thumbs:  '.gal-thumbnails'
       next:    '.gal-image a'
       current: '.gal-image img'
+      vimKeys: '.gal-vim-keys'
     }
+
+    nodes.vimKeys.hidden = !Conf['Vim Gallery Keys']
 
     menuButton = $ '.menu-button', dialog
     nodes.menu = new UI.Menu 'gallery'
@@ -245,6 +248,9 @@ Gallery =
 
   cb:
     keybinds: (e) ->
+      return unless Gallery.nodes
+      return if e.defaultPrevented or e.isComposing
+      return if e.target?.isContentEditable or e.target?.closest?('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')
       return if not (key = Keybinds.keyCode e)
 
       cb = switch key
@@ -266,6 +272,13 @@ Gallery =
           Gallery.cb.rotateRight
         when Conf['Download Gallery Image']
           Gallery.cb.download
+
+      # Vim aliases supplement the configured shortcuts, never replace them.
+      if !cb and Conf['Vim Gallery Keys']
+        cb = switch key
+          when 'h', 'k' then Gallery.cb.prev
+          when 'j', 'l' then Gallery.cb.next
+          when 'q'      then Gallery.cb.close
 
       return unless cb
       e.stopPropagation()
@@ -377,6 +390,9 @@ Gallery =
       else
         style.maxWidth = style.maxHeight = style.margin = ''
 
+    setVimKeys: ->
+      Gallery.nodes.vimKeys.hidden = !@checked if Gallery.nodes
+
     setDelay: -> Gallery.delay = +@value
 
   menu:
@@ -397,12 +413,13 @@ Gallery =
       input = label.firstElementChild
       $.on input, 'change', Gallery.cb.setFitness if name in ['Hide Thumbnails', 'Fit Width', 'Fit Height']
       $.event 'change', null, input
+      $.on input, 'change', Gallery.cb.setVimKeys if name is 'Vim Gallery Keys'
       $.on input, 'change', $.cb.checked
       $.on input, 'change', Gallery.cb.setHeight  if name in ['Hide Thumbnails', 'Fit Width', 'Fit Height', 'Stretch to Fit']
       el: label
 
     createSubEntries: ->
-      subEntries = (Gallery.menu.createSubEntry item for item in ['Hide Thumbnails', 'Fit Width', 'Fit Height', 'Stretch to Fit', 'Scroll to Post'])
+      subEntries = (Gallery.menu.createSubEntry item for item in ['Hide Thumbnails', 'Fit Width', 'Fit Height', 'Stretch to Fit', 'Scroll to Post', 'Vim Gallery Keys'])
 
       delayLabel = $.el 'label', `<%= html('Slide Delay: <input type="number" name="Slide Delay" min="0" step="any" class="field">') %>`
       delayInput = delayLabel.firstElementChild

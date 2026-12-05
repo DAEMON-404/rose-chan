@@ -102,7 +102,7 @@ SW.yotsuba =
     quotelinkHTML:
       /<a [^>]*\bhref="(?:(?:\/\/boards\.4chan(?:nel)?\.org)?\/([^\/]+)\/thread\/)?(\d+)?(?:#p(\d+))?"/g
     pass:
-      /^https?:\/\/www\.4chan(?:nel)?\.org\/+pass(?:$|[?#])/
+      /^https?:\/\/(?:www\.)?4chan(?:nel)?\.org\/+pass(?:$|[?#])/
     captcha:
       /^https?:\/\/sys\.4chan(?:nel)?\.org\/+captcha(?:$|[?#])/
 
@@ -123,8 +123,12 @@ SW.yotsuba =
   isIncomplete: ->
     return g.VIEW in ['index', 'thread'] and not $('.board + *')
 
+  # The site pages (front page, FAQ, rules, news, pass, ...) live on the bare
+  # domain now; www redirects there.
+  sitePages: ['4chan.org', '4channel.org', 'www.4chan.org', 'www.4channel.org']
+
   isBoardlessPage: (url) ->
-    url.hostname in ['www.4chan.org', 'www.4channel.org']
+    url.hostname in SW.yotsuba.sitePages
 
   isAuxiliaryPage: (url) ->
     url.hostname not in ['boards.4chan.org', 'boards.4channel.org']
@@ -134,7 +138,8 @@ SW.yotsuba =
 
   initAuxiliary: ->
     switch location.hostname
-      when 'www.4chan.org', 'www.4channel.org'
+      when '4chan.org', '4channel.org', 'www.4chan.org', 'www.4channel.org'
+        Theme.home.init()
         if SW.yotsuba.regexp.pass.test(location.href)
           PassMessage.init()
         else

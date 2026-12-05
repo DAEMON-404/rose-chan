@@ -2,6 +2,7 @@ var fs = require('fs');
 
 var names = [];
 for (var d of fs.readdirSync('src')) {
+  if (!fs.statSync(`src/${d}`).isDirectory()) continue;
   for (var f of fs.readdirSync(`src/${d}`)) {
     var m = f.match(/^([$A-Z][$\w]*)\.(?:coffee|js)$/);
     if (m) names.push(m[1]);

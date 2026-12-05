@@ -4,20 +4,24 @@
 // @minGMVer     1.14
 // @minFFVer     26
 // @namespace    4chan-X
-// @description  4chan X is a script that adds various features to anonymous imageboards.
-// @license      MIT; https://github.com/ccd0/4chan-x/blob/master/LICENSE 
+// @description  Rose-chan is a Rosé Pine themed build of 4chan X, a script that adds various features to anonymous imageboards.
+// @license      MIT; https://gitlab.com/DAEMON-404/rose-chan/-/blob/master/LICENSE 
 // @include      http://boards.4chan.org/*
 // @include      https://boards.4chan.org/*
 // @include      http://sys.4chan.org/*
 // @include      https://sys.4chan.org/*
 // @include      http://www.4chan.org/*
 // @include      https://www.4chan.org/*
+// @include      http://4chan.org/*
+// @include      https://4chan.org/*
 // @include      http://boards.4channel.org/*
 // @include      https://boards.4channel.org/*
 // @include      http://sys.4channel.org/*
 // @include      https://sys.4channel.org/*
 // @include      http://www.4channel.org/*
 // @include      https://www.4channel.org/*
+// @include      http://4channel.org/*
+// @include      https://4channel.org/*
 // @include      http://i.4cdn.org/*
 // @include      https://i.4cdn.org/*
 // @include      http://is.4chan.org/*
@@ -71,6 +75,22 @@
 // @exclude      https://www.4channel.org/donate
 // @exclude      http://www.4channel.org/donate?*
 // @exclude      https://www.4channel.org/donate?*
+// @exclude      http://4chan.org/advertise
+// @exclude      https://4chan.org/advertise
+// @exclude      http://4chan.org/advertise?*
+// @exclude      https://4chan.org/advertise?*
+// @exclude      http://4chan.org/donate
+// @exclude      https://4chan.org/donate
+// @exclude      http://4chan.org/donate?*
+// @exclude      https://4chan.org/donate?*
+// @exclude      http://4channel.org/advertise
+// @exclude      https://4channel.org/advertise
+// @exclude      http://4channel.org/advertise?*
+// @exclude      https://4channel.org/advertise?*
+// @exclude      http://4channel.org/donate
+// @exclude      https://4channel.org/donate
+// @exclude      http://4channel.org/donate?*
+// @exclude      https://4channel.org/donate?*
 // @connect      4chan.org
 // @connect      4channel.org
 // @connect      4cdn.org
@@ -107,7 +127,7 @@
 // @grant        GM.openInTab
 // @grant        GM.xmlHttpRequest
 // @run-at       document-start
-// @updateURL    https://www.4chan-x.net/builds/4chan-X.meta.js
-// @downloadURL  https://www.4chan-x.net/builds/4chan-X.user.js
+// @updateURL    https://rose-chan-ff0462.gitlab.io/4chan-X.meta.js
+// @downloadURL  https://rose-chan-ff0462.gitlab.io/4chan-X.user.js
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAACVBMVEUAAGcAAABmzDNZt9VtAAAAAXRSTlMAQObYZgAAAF5JREFUeNrtkTESABAQxPD/R6tsE2dUGYUtFJvLDKf93KevHJAjpBorAQWSBIKqFASC4G0pCAkm4GfaEvgYXl0T6HBaE97f0vmnfYHbZOMLZCx9ISdKWwjOWZSC8GYm4SUGwfYgqI4AAAAASUVORK5CYII=
 // ==/UserScript==

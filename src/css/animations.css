@@ -1,0 +1,310 @@
+/*
+ * Motion layer for 4chan X.
+ * Everything is gated behind `fourchanx-animations` on <html>, so the layer is
+ * inert unless the user opts in, and independent of which theme is active.
+ * Durations come from custom properties so the speed setting is a class swap.
+ */
+
+:root.fourchanx-animations {
+  --fx-fast:  110ms;
+  --fx-dur:   190ms;
+  --fx-slow:  320ms;
+  --fx-ease:  cubic-bezier(.2, .7, .3, 1);
+  --fx-lift:  cubic-bezier(.34, 1.4, .5, 1);
+}
+:root.fourchanx-animations.fx-speed-fast {
+  --fx-fast:  60ms;
+  --fx-dur:   110ms;
+  --fx-slow:  180ms;
+}
+:root.fourchanx-animations.fx-speed-slow {
+  --fx-fast:  180ms;
+  --fx-dur:   320ms;
+  --fx-slow:  520ms;
+}
+
+/* ============================ Keyframes ============================ */
+
+@keyframes fx-post-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fx-pop-in {
+  from { opacity: 0; transform: scale(.97); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fx-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fx-slide-down {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fx-highlight-pulse {
+  0%   { outline-color: transparent; }
+  35%  { outline-color: currentColor; }
+  100% { outline-color: transparent; }
+}
+@keyframes fx-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================ Arrival ============================ */
+
+/* Posts fetched by the thread updater; the class is removed once it plays. */
+:root.fourchanx-animations .fx-new-post {
+  animation: fx-post-in var(--fx-slow) var(--fx-ease) both;
+}
+
+/* Floating surfaces that get created on demand. */
+:root.fourchanx-animations #qp,
+:root.fourchanx-animations #ihover,
+:root.fourchanx-animations #menu,
+:root.fourchanx-animations .notification {
+  animation: fx-pop-in var(--fx-dur) var(--fx-lift) both;
+}
+:root.fourchanx-animations #overlay {
+  animation: fx-fade-in var(--fx-dur) var(--fx-ease) both;
+}
+:root.fourchanx-animations #fourchanx-settings {
+  animation: fx-pop-in var(--fx-slow) var(--fx-lift) both;
+}
+:root.fourchanx-animations #qr {
+  animation: fx-slide-down var(--fx-dur) var(--fx-lift) both;
+}
+:root.fourchanx-animations .inline {
+  animation: fx-fade-in var(--fx-dur) var(--fx-ease) both;
+}
+
+/* ============================ Interaction ============================ */
+
+:root.fourchanx-animations a,
+:root.fourchanx-animations .shortcut,
+:root.fourchanx-animations .menu-button,
+:root.fourchanx-animations .entry,
+:root.fourchanx-animations button,
+:root.fourchanx-animations .qr-link,
+:root.fourchanx-animations .watcher-item {
+  transition:
+    color var(--fx-fast) var(--fx-ease),
+    background-color var(--fx-fast) var(--fx-ease),
+    border-color var(--fx-fast) var(--fx-ease),
+    opacity var(--fx-fast) var(--fx-ease);
+}
+:root.fourchanx-animations .field,
+:root.fourchanx-animations input,
+:root.fourchanx-animations textarea,
+:root.fourchanx-animations select {
+  transition:
+    border-color var(--fx-fast) var(--fx-ease),
+    box-shadow var(--fx-fast) var(--fx-ease),
+    background-color var(--fx-fast) var(--fx-ease);
+}
+:root.fourchanx-animations button:active {
+  transform: translateY(1px);
+}
+
+/* Post cards lift very slightly on hover. */
+:root.fourchanx-animations.fx-hover-lift .post.reply {
+  transition:
+    box-shadow var(--fx-dur) var(--fx-ease),
+    border-color var(--fx-dur) var(--fx-ease),
+    transform var(--fx-dur) var(--fx-ease);
+}
+:root.fourchanx-animations.fx-hover-lift .postContainer:hover > .post.reply {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);
+}
+
+/* Thumbnails. */
+:root.fourchanx-animations .fileThumb img,
+:root.fourchanx-animations .catalog-thumb {
+  transition: transform var(--fx-dur) var(--fx-ease), opacity var(--fx-dur) var(--fx-ease);
+}
+:root.fourchanx-animations.fx-hover-lift .fileThumb:hover img:not([data-expanded]),
+:root.fourchanx-animations.fx-hover-lift .catalog-thread:hover .catalog-thumb {
+  transform: scale(1.03);
+}
+
+/* Catalog cards. */
+:root.fourchanx-animations .catalog-thread {
+  transition: transform var(--fx-dur) var(--fx-ease), box-shadow var(--fx-dur) var(--fx-ease);
+}
+:root.fourchanx-animations.fx-hover-lift .catalog-thread:hover {
+  transform: translateY(-2px);
+}
+
+/* Expanded images ease open instead of snapping. */
+:root.fourchanx-animations .fileThumb > img[data-expanded] {
+  animation: fx-fade-in var(--fx-dur) var(--fx-ease) both;
+}
+
+/* Header auto-hide already transitions; keep it on the shared curve. */
+:root.fourchanx-animations #header-bar {
+  transition: transform var(--fx-dur) var(--fx-ease), opacity var(--fx-dur) var(--fx-ease), background-color var(--fx-dur) var(--fx-ease);
+}
+
+/* Quote-preview highlight gets a pulse rather than a hard outline. */
+:root.fourchanx-animations .qphl {
+  animation: fx-highlight-pulse calc(var(--fx-slow) * 3) var(--fx-ease) both;
+}
+
+/* Updater activity. */
+:root.fourchanx-animations #update-timer.loading::before,
+:root.fourchanx-animations .fa-spinner {
+  display: inline-block;
+  animation: fx-spin 900ms linear infinite;
+}
+
+/* Newly marked-unread line. */
+:root.fourchanx-animations .unread-line {
+  transition: border-color var(--fx-slow) var(--fx-ease);
+}
+
+/* Hidden-post stubs collapse smoothly. */
+:root.fourchanx-animations .stub {
+  transition: opacity var(--fx-fast) var(--fx-ease);
+}
+
+/* ============================ Accessibility ============================ */
+
+/*
+ * Honour the OS "reduce motion" setting unless the user has explicitly asked
+ * for motion anyway. Transitions are kept but shortened; keyframes are dropped.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root.fourchanx-animations:not(.fx-force-motion) {
+    --fx-fast: 1ms;
+    --fx-dur:  1ms;
+    --fx-slow: 1ms;
+  }
+  :root.fourchanx-animations:not(.fx-force-motion) *,
+  :root.fourchanx-animations:not(.fx-force-motion) *::before,
+  :root.fourchanx-animations:not(.fx-force-motion) *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ============================ Dossier motion ============================ */
+/*
+ * Extra keyframes for the Dossier Declassified look and the navigation extras.
+ * Same gate as everything above: nothing here runs without
+ * `fourchanx-animations`, and the reduced-motion block at the end still wins.
+ */
+
+@keyframes fx-stamp-in {
+  0%   { opacity: 0; transform: scale(1.16) rotate(-1.5deg); }
+  55%  { opacity: 1; transform: scale(.985) rotate(.25deg); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes fx-stamp-thud {
+  0%   { opacity: 0;  transform: rotate(-8deg) scale(1.7); }
+  65%  { opacity: .8; transform: rotate(-8deg) scale(.94); }
+  100% { opacity: .7; transform: rotate(-8deg) scale(1); }
+}
+@keyframes fx-reveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes fx-scan {
+  from { transform: translateY(-6px); opacity: 1; }
+  85%  { opacity: 1; }
+  to   { transform: translateY(100vh); opacity: 0; }
+}
+@keyframes fx-blink {
+  0%, 49%   { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes fx-pulse {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%      { transform: scale(1.45); opacity: .45; }
+}
+
+/* New entries are stamped in rather than faded in. */
+:root.fourchanx-animations.rp-dossier .fx-new-post {
+  animation: fx-stamp-in var(--fx-slow) var(--fx-lift) both;
+}
+
+/* Staggered reveal of the first screen of posts or catalog cards on load.
+   Theme.reveal sets --fx-i per node and removes the class once it has played. */
+:root.fourchanx-animations .fx-reveal {
+  animation: fx-reveal var(--fx-slow) var(--fx-ease) both;
+  animation-delay: calc(var(--fx-i, 0) * 45ms);
+}
+
+/* Variant flip: a scanline runs down the page. */
+:root.fourchanx-animations #rp-scan {
+  animation: fx-scan 720ms cubic-bezier(.4, 0, .2, 1) both;
+}
+
+/* Case file header: the panel slides in and the stamp lands on it. */
+:root.fourchanx-animations #rp-dossier {
+  animation: fx-reveal var(--fx-slow) var(--fx-ease) both;
+}
+:root.fourchanx-animations #rp-dossier .rp-stamp {
+  animation: fx-stamp-thud 560ms var(--fx-lift) both;
+  animation-delay: 220ms;
+}
+:root.fourchanx-animations #rp-dossier .rp-tag::after {
+  animation: fx-blink 1.1s steps(1) infinite;
+}
+
+/* Redaction bars wipe open under the cursor. */
+:root.fourchanx-animations.rp-dossier s,
+:root.fourchanx-animations.rp-dossier .spoiler {
+  transition:
+    background-size var(--fx-slow) var(--fx-ease),
+    color var(--fx-dur) var(--fx-ease);
+}
+
+/* Spotlight: neighbours dim smoothly. */
+:root.fourchanx-animations.rp-spotlight $site$postContainer {
+  transition: opacity var(--fx-dur) var(--fx-ease);
+}
+
+/* Header shortcuts get a sliding underline in the dossier look. */
+:root.fourchanx-animations.rp-dossier #shortcuts .shortcut > a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1px;
+  background: var(--rp-accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--fx-dur) var(--fx-ease);
+}
+:root.fourchanx-animations.rp-dossier #shortcuts .shortcut > a:hover::after {
+  transform: scaleX(1);
+}
+
+/* Live dot beside the updater countdown while it is ticking. */
+:root.fourchanx-animations.rp-theme #update-timer:not(.empty):not(.loading)::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-right: 6px;
+  border-radius: 50%;
+  vertical-align: middle;
+  background: var(--rp-foam);
+  animation: fx-pulse 2.2s ease-in-out infinite;
+}
+
+/* Redaction toggles fade rather than snap. */
+:root.fourchanx-animations .postMessage,
+:root.fourchanx-animations .postInfo .name,
+:root.fourchanx-animations .postInfo .subject,
+:root.fourchanx-animations .fileText,
+:root.fourchanx-animations .fileThumb img,
+:root.fourchanx-animations .catalog-thumb {
+  transition:
+    color var(--fx-dur) var(--fx-ease),
+    background-color var(--fx-dur) var(--fx-ease),
+    filter var(--fx-dur) var(--fx-ease);
+}

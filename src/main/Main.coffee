@@ -236,6 +236,7 @@ Main =
         Conf['Autohiding Scrollbar'] = !Conf['Autohiding Scrollbar']
         $.set 'Autohiding Scrollbar', Conf['Autohiding Scrollbar']
         $.toggleClass doc, 'autohiding-scrollbar'
+    $.addStyle CSS.fonts, 'fourchanx-fonts-css'
     $.addStyle CSS.sub(CSS.boards), 'fourchanx-css'
     Main.bgColorStyle = $.el 'style', id: 'fourchanx-bgcolor-css'
 
@@ -249,7 +250,7 @@ Main =
   setClass: ->
     knownStyles = ['yotsuba', 'yotsuba-b', 'futaba', 'burichan', 'photon', 'tomorrow', 'spooky']
 
-    if g.SITE.software is 'yotsuba' and g.VIEW is 'catalog'
+    if g.SITE.software is 'yotsuba' and g.VIEW is 'catalog' and not Theme.enabled()
       if (mainStyleSheet = $.id('base-css'))
         style = mainStyleSheet.href.match(/catalog_(\w+)/)?[1].replace('_new', '').replace(/_+/g, '-')
         if style in knownStyles
@@ -259,11 +260,19 @@ Main =
     style = mainStyleSheet = styleSheets = null
 
     setStyle = ->
+      # One of 4chan X's own themes replaces the site's styling entirely, so
+      # there is nothing to match our dialogs against.
+      if Theme.enabled()
+        $.rmClass doc, style if style
+        style = null
+        $.rm Main.bgColorStyle
+        return
+
       # Use preconfigured CSS for 4chan's default themes.
       if g.SITE.software is 'yotsuba'
         $.rmClass doc, style
         style = null
-        for styleSheet in styleSheets
+        for styleSheet in (styleSheets or [])
           if styleSheet.href is mainStyleSheet?.href
             style = styleSheet.title.toLowerCase().replace('new', '').trim().replace /\s+/g, '-'
             style = styleSheet.href.match(/[a-z]*(?=[^/]*$)/)[0] if style is '_special'
@@ -302,6 +311,8 @@ Main =
         """
       Main.bgColorStyle.textContent = css
       $.after $.id('fourchanx-css'), Main.bgColorStyle
+
+    Main.updateNativeStyle = setStyle
 
     $.onExists d.head, g.SITE.selectors.styleSheet, (el) ->
       mainStyleSheet = el
@@ -582,7 +593,7 @@ Main =
     title += " (+#{errors.length - 1} other errors)" if errors.length > 1
     details = ''
     addDetails = (text) ->
-      unless encodeURIComponent(title + details + text + '\n').length > `<%= meta.newIssueMaxLength - meta.newIssue.replace(/%(title|details)/, '').length %>`
+      unless encodeURIComponent(title + details + text + '\n').length > `<%= meta.newIssueMaxLength - meta.newIssue.replace(/%(title|details)/g, '').length %>`
         details += text + '\n'
     addDetails """
       [Please describe the steps needed to reproduce this error.]
@@ -603,7 +614,7 @@ Main =
   isThisPageLegit: ->
     # not 404 error page or similar.
     unless 'thisPageIsLegit' of Main
-      Main.thisPageIsLegit = if g.SITE.isThisPageLegit
+      Main.thisPageIsLegit = if g.SITE?.isThisPageLegit
         g.SITE.isThisPageLegit()
       else
         !/^[45]\d\d\b/.test(document.title) and !/\.(?:json|rss)$/.test(location.pathname)
@@ -630,6 +641,12 @@ Main =
     ['Image Host Rewriting',      ImageHost]
     ['Redirect',                  Redirect]
     ['Header',                    Header]
+    ['Theme',                     Theme]
+    ['Scroll to Top',             Theme.scrollToTop]
+    ['Reading Progress',          Theme.progress]
+    ['Dossier Header',            Theme.dossier]
+    ['Redaction',                 Theme.redact]
+    ['Blur Thumbnails',           BlurThumbs]
     ['Catalog Links',             CatalogLinks]
     ['Settings',                  Settings]
     ['Index Generator',           Index]
@@ -644,6 +661,8 @@ Main =
     ['Thread Links',              ThreadLinks]
     ['Linkify',                   Linkify]
     ['Reveal Spoilers',           RemoveSpoilers]
+    ['Code Block Tools',          CodeBlocks]
+    ['Repost Markers',            Reposts]
     ['Resurrect Quotes',          Quotify]
     ['Filter',                    Filter]
     ['Thread Hiding Buttons',     ThreadHiding]
@@ -666,6 +685,9 @@ Main =
     ['Edit Link',                 QR.oekaki.menu]
     ['Download Link',             DownloadLink]
     ['Archive Link',              ArchiveLink]
+    ['Thread Export',             ExportLink]
+    ['Pinned Posts',              Pins]
+    ['Pinned Posts (Menu)',       Pins.menu]
     ['Quote Inlining',            QuoteInline]
     ['Quote Previewing',          QuotePreview]
     ['Quote Backlinks',           QuoteBacklink]
@@ -694,12 +716,15 @@ Main =
     ['Unread Line in Index',      UnreadIndex]
     ['Quote Threading',           QuoteThreading]
     ['Thread Stats',              ThreadStats]
+    ['Thread Pulse',              ThreadPulse]
+    ['Thread Search',             ThreadSearch]
     ['Thread Updater',            ThreadUpdater]
     ['Thread Watcher',            ThreadWatcher]
     ['Thread Watcher (Menu)',     ThreadWatcher.menu]
     ['Mark New IPs',              MarkNewIPs]
     ['Index Navigation',          Nav]
     ['Keybinds',                  Keybinds]
+    ['Command Palette',           CommandPalette]
     ['Banner',                    Banner]
     ['Announcements',             PSA]
     ['Flash Features',            Flash]

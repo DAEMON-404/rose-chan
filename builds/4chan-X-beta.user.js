@@ -4,20 +4,24 @@
 // @minGMVer     1.14
 // @minFFVer     26
 // @namespace    4chan-X
-// @description  4chan X is a script that adds various features to anonymous imageboards.
-// @license      MIT; https://github.com/ccd0/4chan-x/blob/master/LICENSE 
+// @description  Rose-chan is a Rosé Pine themed build of 4chan X, a script that adds various features to anonymous imageboards.
+// @license      MIT; https://gitlab.com/DAEMON-404/rose-chan/-/blob/master/LICENSE 
 // @include      http://boards.4chan.org/*
 // @include      https://boards.4chan.org/*
 // @include      http://sys.4chan.org/*
 // @include      https://sys.4chan.org/*
 // @include      http://www.4chan.org/*
 // @include      https://www.4chan.org/*
+// @include      http://4chan.org/*
+// @include      https://4chan.org/*
 // @include      http://boards.4channel.org/*
 // @include      https://boards.4channel.org/*
 // @include      http://sys.4channel.org/*
 // @include      https://sys.4channel.org/*
 // @include      http://www.4channel.org/*
 // @include      https://www.4channel.org/*
+// @include      http://4channel.org/*
+// @include      https://4channel.org/*
 // @include      http://i.4cdn.org/*
 // @include      https://i.4cdn.org/*
 // @include      http://is.4chan.org/*
@@ -71,6 +75,22 @@
 // @exclude      https://www.4channel.org/donate
 // @exclude      http://www.4channel.org/donate?*
 // @exclude      https://www.4channel.org/donate?*
+// @exclude      http://4chan.org/advertise
+// @exclude      https://4chan.org/advertise
+// @exclude      http://4chan.org/advertise?*
+// @exclude      https://4chan.org/advertise?*
+// @exclude      http://4chan.org/donate
+// @exclude      https://4chan.org/donate
+// @exclude      http://4chan.org/donate?*
+// @exclude      https://4chan.org/donate?*
+// @exclude      http://4channel.org/advertise
+// @exclude      https://4channel.org/advertise
+// @exclude      http://4channel.org/advertise?*
+// @exclude      https://4channel.org/advertise?*
+// @exclude      http://4channel.org/donate
+// @exclude      https://4channel.org/donate
+// @exclude      http://4channel.org/donate?*
+// @exclude      https://4channel.org/donate?*
 // @connect      4chan.org
 // @connect      4channel.org
 // @connect      4cdn.org
@@ -107,16 +127,24 @@
 // @grant        GM.openInTab
 // @grant        GM.xmlHttpRequest
 // @run-at       document-start
-// @updateURL    https://www.4chan-x.net/builds/4chan-X-beta.meta.js
-// @downloadURL  https://www.4chan-x.net/builds/4chan-X-beta.user.js
+// @updateURL    https://rose-chan-ff0462.gitlab.io/4chan-X-beta.meta.js
+// @downloadURL  https://rose-chan-ff0462.gitlab.io/4chan-X-beta.user.js
 // @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAACVBMVEUAAGcAAABmzDNZt9VtAAAAAXRSTlMAQObYZgAAAF5JREFUeNrtkTESABAQxPD/R6tsE2dUGYUtFJvLDKf93KevHJAjpBorAQWSBIKqFASC4G0pCAkm4GfaEvgYXl0T6HBaE97f0vmnfYHbZOMLZCx9ISdKWwjOWZSC8GYm4SUGwfYgqI4AAAAASUVORK5CYII=
 // ==/UserScript==
 
 /*
-* 4chan X
+* Rose-chan
 *
 * Licensed under the MIT license.
+* https://gitlab.com/DAEMON-404/rose-chan/-/blob/master/LICENSE
+*
+* Rose-chan additions Copyright © 2026 DAEMON-404
+* https://gitlab.com/DAEMON-404/rose-chan
+*
+* Built on 4chan X, maintained by ccd0 and licensed MIT.
 * https://github.com/ccd0/4chan-x/blob/master/LICENSE
+*
+* Upstream's copyright notices follow, unchanged:
 *
 * Appchan X Copyright © 2013-2016 Zixaphir <zixaphirmoxphar@gmail.com>
 * http://zixaphir.github.io/appchan-x/ 
@@ -196,7 +224,7 @@
 
 'use strict';
 
-var $, $$, Anonymize, AntiAutoplay, ArchiveLink, Banner, Board, BoardConfig, CSS, Callbacks, Captcha, CatalogLinks, CatalogThread, CatalogThreadNative, Config, Connection, CopyTextLink, CrossOrigin, CustomCSS, DataBoard, DeleteLink, DownloadLink, Embedding, ExpandComment, ExpandThread, FappeTyme, Favicon, Fetcher, FileInfo, Filter, Flash, Fourchan, Gallery, Get, Header, IDColor, IDHighlight, IDPostCount, ImageCommon, ImageExpand, ImageHost, ImageHover, ImageLoader, Index, Keybinds, Linkify, Main, MarkNewIPs, Menu, Metadata, ModContact, Nav, NormalizeURL, Notice, PSA, PSAHiding, PassLink, PassMessage, Polyfill, Post, PostHiding, PostJumper, PostRedirect, PostSuccessful, QR, QuoteBacklink, QuoteCT, QuoteInline, QuoteOP, QuotePreview, QuoteStrikeThrough, QuoteThreading, QuoteYou, Quotify, RandomAccessList, Recursive, Redirect, RelativeDates, RemoveSpoilers, ReplyPruning, Report, ReportLink, RevealSpoilers, SW, Sauce, Settings, ShimSet, SimpleDict, Site, Test, Thread, ThreadHiding, ThreadLinks, ThreadStats, ThreadUpdater, ThreadWatcher, Time, Tinyboard, UI, Unread, UnreadIndex, Volume;
+var $, $$, Anonymize, AntiAutoplay, ArchiveLink, Banner, BlurThumbs, Board, BoardConfig, CSS, Callbacks, Captcha, CatalogLinks, CatalogThread, CatalogThreadNative, CodeBlocks, CommandPalette, Config, Connection, CopyTextLink, CrossOrigin, CustomCSS, DataBoard, DeleteLink, DownloadLink, Embedding, ExpandComment, ExpandThread, ExportLink, FappeTyme, Favicon, Fetcher, FileInfo, Filter, Flash, Fourchan, Gallery, Get, Header, IDColor, IDHighlight, IDPostCount, ImageCommon, ImageExpand, ImageHost, ImageHover, ImageLoader, Index, Keybinds, Linkify, Main, MarkNewIPs, Menu, Metadata, ModContact, Nav, NormalizeURL, Notice, PSA, PSAHiding, PassLink, PassMessage, Pins, Polyfill, Post, PostHiding, PostJumper, PostRedirect, PostSuccessful, QR, QuoteBacklink, QuoteCT, QuoteInline, QuoteOP, QuotePreview, QuoteStrikeThrough, QuoteThreading, QuoteYou, Quotify, RandomAccessList, Recursive, Redirect, RelativeDates, RemoveSpoilers, ReplyPruning, Report, ReportLink, Reposts, RevealSpoilers, SW, Sauce, Settings, ShimSet, SimpleDict, Site, Test, Theme, Thread, ThreadHiding, ThreadLinks, ThreadPulse, ThreadSearch, ThreadStats, ThreadUpdater, ThreadWatcher, Time, Tinyboard, UI, Unread, UnreadIndex, Volume;
 
 var Conf, E, c, d, doc, docSet, g;
 
@@ -265,6 +293,7 @@ Config = (function() {
         'Archive Report': [true, 'Enable reporting posts to supported archives.'],
         'Exempt Archives from Encryption': [true, 'Permit loading content from, and warningless redirects to, HTTP-only archives from HTTPS pages.'],
         'Keybinds': [true, 'Bind actions to keyboard shortcuts.'],
+        'Command Palette': [true, 'A command palette for boards, watched threads, settings, themes and actions, opened with a keybind or from the header.'],
         'Time Formatting': [true, 'Localize and format timestamps.'],
         'Relative Post Dates': [true, 'Display dates like "3 minutes ago". Tooltip shows the timestamp.'],
         'Relative Date Title': [true, 'Show Relative Post Date only when hovering over dates.', 1],
@@ -281,6 +310,8 @@ Config = (function() {
         'Count Posts by ID': [true, 'Display number of posts in the thread when hovering over an ID.'],
         'Remove Spoilers': [false, 'Remove all spoilers in text.'],
         'Reveal Spoilers': [false, 'Indicate spoilers if Remove Spoilers is enabled, or make the text appear hovered if Remove Spoiler is disabled.'],
+        'Code Block Tools': [true, 'Add a copy button and a line count to [code] blocks.'],
+        'Code Line Numbers': [true, 'Number the lines of [code] blocks.', 1],
         'Normalize URL': [true, 'Rewrite the URL of the current page, removing slugs and excess slashes, and changing /res/ to /thread/.'],
         'Work around CORB Bug': [true, 'Leave this checked until your garbage browser is fixed.'],
         'Disable Autoplaying Sounds': [false, 'Prevent sounds on the page from autoplaying.'],
@@ -310,7 +341,10 @@ Config = (function() {
         'Image Expansion': [true, 'Expand images / videos.'],
         'Image Hover': [true, 'Show full image / video on mouseover.'],
         'Image Hover in Catalog': [true, 'Show full image / video on mouseover in 4chan X catalog.'],
+        'Blur Thumbnails': [false, 'Blur every thumbnail until the cursor rests on it. Expanded images, the gallery and the quick reply are exempt. Toggle it from the header menu or with a keybind.'],
+        'Repost Markers': [true, 'Tag a file that already appeared earlier in the thread with "repost of >>No." and count reposts on the first copy.'],
         'Gallery': [true, 'Adds a simple and cute image gallery. Has more options in the gallery menu.'],
+        'Vim Gallery Keys': [true, 'Use h/k for previous, j/l for next, and q to close the gallery. Custom keybinds take priority.', 1],
         'Fullscreen Gallery': [false, 'Open gallery in fullscreen mode.', 1],
         'PDF in Gallery': [false, 'Show PDF files in gallery.', 1],
         'Sauce': [true, 'Add sauce links to images.'],
@@ -340,6 +374,8 @@ Config = (function() {
         'Reply Hiding Link': [true, 'Add a link to hide single replies.', 1],
         'Delete Link': [true, 'Add post and image deletion links to the menu.', 1],
         'Archive Link': [true, 'Add an archive link to the menu.', 1],
+        'Thread Export': [true, 'Add "Export thread" (Markdown, JSON, HTML page) to the menu of opening posts.', 1],
+        'Pinned Posts': [true, 'Pin posts from their menu and find them again from the Pins panel in the header, across boards and tabs.', 1],
         'Edit Link': [true, 'Add a link to edit the image in Tegaki, /i/\'s painting program. Requires Quick Reply.', 1],
         'Download Link': [false, 'Add a download with original filename link to the menu.', 1]
       },
@@ -357,6 +393,8 @@ Config = (function() {
         'Thread Stats': [true, 'Display reply and image count.'],
         'IP Count in Stats': [true, 'Display the unique IP count in the thread stats.', 1],
         'Page Count in Stats': [true, 'Display the page count in the thread stats.', 1],
+        'Thread Pulse': [true, 'Posts per minute over the last fifteen minutes and how far the thread is from the bump limit, in the thread stats.', 1],
+        'Thread Search': [true, 'Search inside the open thread: a bar that folds away every post not matching the text or /regex/ you type.'],
         'Updater and Stats in Header': [true, 'Places the thread updater and thread stats in the header instead of floating them.'],
         'Thread Watcher': [true, 'Bookmark threads. Has more options in the thread watcher menu.'],
         'Fixed Thread Watcher': [true, 'Makes the thread watcher scroll with the page.', 1],
@@ -476,6 +514,31 @@ Config = (function() {
       'Shortcut Icons': true,
       'Custom Board Navigation': true
     },
+    themes: {
+      'Theme': 'none',
+      'Auto Theme': false,
+      'Theme Style': 'dossier',
+      'Theme Font': 'dm-mono',
+      'Theme Accent': 'iris',
+      'Theme Density': 'normal',
+      'Theme Width': 'wide',
+      'Square Corners': false,
+      'Card OP': true,
+      'Blur Effects': true,
+      'Paper Grain': true,
+      'Stamps': true,
+      'Dossier Header': true,
+      'Spotlight': false,
+      'Animations': true,
+      'Animation Speed': 'normal',
+      'Hover Effects': true,
+      'Reveal on Load': true,
+      'Force Motion': false,
+      'Smooth Scrolling': true,
+      'Scroll to Top': true,
+      'Reading Progress': false,
+      'Redaction Shortcut': true
+    },
     archives: {
       archiveLists: 'https://4chenz.github.io/archives.json/archives.json',
       lastarchivecheck: 0,
@@ -502,6 +565,11 @@ Config = (function() {
       'Open empty QR': ['q', 'Open QR without post number inserted.'],
       'Open QR': ['Shift+q', 'Open QR with post number inserted.'],
       'Open settings': ['Alt+o', 'Open Settings.'],
+      'Toggle redaction': ['Alt+d', 'Redact every post on the page until pressed again.'],
+      'Toggle thumbnail blur': ['Alt+b', 'Blur or unblur every thumbnail on the page.'],
+      'Command palette': ['Alt+k', 'Open the command palette.'],
+      'Search thread': ['Alt+f', 'Search inside the current thread.'],
+      'Toggle pinned posts': ['Alt+p', 'Show or hide the pinned posts panel.'],
       'Close': ['Esc', 'Close dialogs or notifications.'],
       'Spoiler tags': ['Ctrl+s', 'Insert spoiler tags.'],
       'Code tags': ['Alt+c', 'Insert code tags.'],
@@ -573,6 +641,7 @@ Config = (function() {
     'Max Replies': 1000,
     'Autohiding Scrollbar': false,
     position: {
+      'pins-panel.position': 'right: 10px; top: 60px;',
       'embedding.position': 'top: 50px; right: 0px;',
       'thread-stats.position': 'bottom: 0px; right: 0px;',
       'updater.position': 'bottom: 0px; left: 0px;',
@@ -1912,6 +1981,247 @@ audio.controls-added {\n\
 .sections-list {\n\
   -webkit-flex: 1;\n\
   flex: 1;\n\
+}\n\
+.sections-list a + a::before {\n\
+  content: \" | \";\n\
+  display: inline-block;\n\
+  padding: 0 2px;\n\
+  text-decoration: none;\n\
+}\n\
+.settings-search {\n\
+  margin-right: 8px;\n\
+  max-width: 180px;\n\
+}\n\
+.settings-search-count {\n\
+  margin: 0 8px 0 0;\n\
+  font-size: 11px;\n\
+  opacity: .8;\n\
+  align-self: center;\n\
+}\n\
+.searching > .section-container:not(.settings-search-results) {\n\
+  display: none;\n\
+}\n\
+.settings-search-results .search-section-title {\n\
+  margin: 14px 0 6px;\n\
+  font-size: 13px;\n\
+  text-transform: uppercase;\n\
+  letter-spacing: .08em;\n\
+  opacity: .75;\n\
+}\n\
+.settings-search-results .search-section-title:first-child {\n\
+  margin-top: 0;\n\
+}\n\
+/* Blur Thumbnails */\n\
+:root.blur-thumbs $site$thumbLink img:not(.full-image),\n\
+:root.blur-thumbs .catalog-thumb,\n\
+:root.blur-thumbs .ihover-img,\n\
+:root.blur-thumbs #ihover > img,\n\
+:root.blur-thumbs #qp $site$thumbLink img {\n\
+  filter: blur(10px) saturate(.6);\n\
+  transition: filter .18s ease;\n\
+}\n\
+:root.blur-thumbs $site$thumbLink:hover img,\n\
+:root.blur-thumbs .catalog-thumb:hover,\n\
+:root.blur-thumbs #ihover:hover > img,\n\
+:root.blur-thumbs .catalog-container:hover .catalog-thumb {\n\
+  filter: none;\n\
+}\n\
+/* Repost Markers */\n\
+.repost-mark {\n\
+  margin-left: 4px;\n\
+  opacity: .85;\n\
+}\n\
+.repost-mark .fa {\n\
+  font-size: 10px;\n\
+  margin-right: 2px;\n\
+}\n\
+.repost-count {\n\
+  margin-left: 2px;\n\
+  font-weight: 700;\n\
+  opacity: .8;\n\
+}\n\
+/* Code Block Tools */\n\
+.code-block {\n\
+  margin: 4px 0;\n\
+  max-width: 100%;\n\
+}\n\
+.code-tools {\n\
+  display: flex;\n\
+  align-items: center;\n\
+  gap: 10px;\n\
+  font-size: 11px;\n\
+  opacity: .8;\n\
+  padding: 2px 6px;\n\
+}\n\
+.code-tools .code-copy {\n\
+  margin-left: auto;\n\
+  cursor: pointer;\n\
+}\n\
+.code-body {\n\
+  display: flex;\n\
+  align-items: stretch;\n\
+  max-width: 100%;\n\
+}\n\
+.code-body > pre.prettyprint {\n\
+  flex: 1 1 auto;\n\
+  min-width: 0;\n\
+  margin: 0;\n\
+}\n\
+.code-gutter {\n\
+  flex: none;\n\
+  padding: 8px 6px;\n\
+  text-align: right;\n\
+  font-family: monospace;\n\
+  white-space: pre;\n\
+  opacity: .5;\n\
+  user-select: none;\n\
+  -webkit-user-select: none;\n\
+  line-height: inherit;\n\
+}\n\
+/* Thread Search */\n\
+#thread-search {\n\
+  position: fixed;\n\
+  top: 0;\n\
+  left: 50%;\n\
+  transform: translateX(-50%);\n\
+  z-index: 40;\n\
+  display: flex;\n\
+  align-items: center;\n\
+  gap: 8px;\n\
+  padding: 6px 10px;\n\
+  border: 1px solid;\n\
+  border-top: 0;\n\
+  border-radius: 0 0 6px 6px;\n\
+  background: inherit;\n\
+}\n\
+:root.fixed.top-header #thread-search {\n\
+  top: var(--header-height, 24px);\n\
+}\n\
+#thread-search input {\n\
+  width: 320px;\n\
+}\n\
+#thread-search .ts-count {\n\
+  font-size: 11px;\n\
+  min-width: 56px;\n\
+  text-align: right;\n\
+  opacity: .8;\n\
+}\n\
+#thread-search a {\n\
+  cursor: pointer;\n\
+}\n\
+:root.thread-searching .ts-miss {\n\
+  display: none !important;\n\
+}\n\
+.ts-current {\n\
+  outline: 2px solid;\n\
+  outline-offset: 2px;\n\
+}\n\
+::highlight(thread-search) {\n\
+  background-color: #ffe066;\n\
+  color: #000;\n\
+}\n\
+/* Pinned posts */\n\
+#pins-panel {\n\
+  position: fixed;\n\
+  z-index: 30;\n\
+  width: 360px;\n\
+  max-height: 70vh;\n\
+  display: flex;\n\
+  flex-direction: column;\n\
+}\n\
+#pins-panel .pins-list {\n\
+  overflow: auto;\n\
+  overscroll-behavior: contain;\n\
+}\n\
+#pins-panel .pins-close {\n\
+  float: right;\n\
+  cursor: pointer;\n\
+}\n\
+.pins-item {\n\
+  display: grid;\n\
+  grid-template-columns: auto 1fr;\n\
+  column-gap: 6px;\n\
+  padding: 4px 6px;\n\
+}\n\
+.pins-item .pins-meta {\n\
+  grid-column: 2;\n\
+  font-size: 11px;\n\
+  opacity: .7;\n\
+}\n\
+.pins-item .pins-rm {\n\
+  cursor: pointer;\n\
+}\n\
+.pins-empty {\n\
+  padding: 8px;\n\
+  font-size: 12px;\n\
+  opacity: .7;\n\
+}\n\
+/* Command palette */\n\
+#cmd-palette {\n\
+  position: fixed;\n\
+  inset: 0;\n\
+  z-index: 60;\n\
+  background: rgba(0, 0, 0, .35);\n\
+}\n\
+#cmd-palette .cmd-box {\n\
+  width: min(640px, 92vw);\n\
+  margin: 12vh auto 0;\n\
+  border: 1px solid;\n\
+  border-radius: 8px;\n\
+  overflow: hidden;\n\
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .4);\n\
+}\n\
+#cmd-palette .cmd-input-row {\n\
+  display: flex;\n\
+  align-items: center;\n\
+  gap: 10px;\n\
+  padding: 10px 12px;\n\
+}\n\
+#cmd-palette .cmd-input {\n\
+  flex: 1;\n\
+  font-size: 15px;\n\
+  padding: 6px 8px;\n\
+}\n\
+#cmd-palette kbd {\n\
+  font-size: 10px;\n\
+  opacity: .6;\n\
+}\n\
+#cmd-palette .cmd-list {\n\
+  list-style: none;\n\
+  margin: 0;\n\
+  padding: 4px;\n\
+  max-height: 50vh;\n\
+  overflow: auto;\n\
+}\n\
+#cmd-palette .cmd-item {\n\
+  display: flex;\n\
+  justify-content: space-between;\n\
+  gap: 12px;\n\
+  padding: 7px 10px;\n\
+  border-radius: 5px;\n\
+  cursor: pointer;\n\
+}\n\
+#cmd-palette .cmd-item.selected {\n\
+  font-weight: 700;\n\
+}\n\
+#cmd-palette .cmd-hint-tag {\n\
+  font-size: 10px;\n\
+  text-transform: uppercase;\n\
+  letter-spacing: .08em;\n\
+  opacity: .6;\n\
+}\n\
+#cmd-palette .cmd-hint,\n\
+#cmd-palette .cmd-empty {\n\
+  font-size: 11px;\n\
+  padding: 6px 12px;\n\
+  opacity: .7;\n\
+}\n\
+/* Thread Pulse */\n\
+#thread-pulse.warning {\n\
+  color: #d9534f;\n\
+}\n\
+#thread-pulse.idle {\n\
+  opacity: .6;\n\
 }\n\
 .export, .import, .reset {\n\
   cursor: pointer;\n\
@@ -3781,6 +4091,87 @@ a:only-of-type > .remove {\n\
 .fcx-announcement a {\n\
   text-decoration: underline;\n\
 }\n\
+/* Smooth scrolling */\n\
+:root.fx-smooth-scroll {\n\
+  scroll-behavior: smooth;\n\
+}\n\
+@media (prefers-reduced-motion: reduce) {\n\
+  :root.fx-smooth-scroll:not(.fx-force-motion) {\n\
+    scroll-behavior: auto;\n\
+  }\n\
+}\n\
+/* Reading progress */\n\
+#reading-progress {\n\
+  position: fixed;\n\
+  top: 0;\n\
+  left: 0;\n\
+  width: 100%;\n\
+  height: 3px;\n\
+  z-index: 100;\n\
+  pointer-events: none;\n\
+  background: transparent;\n\
+}\n\
+:root.bottom-header #reading-progress {\n\
+  top: auto;\n\
+  bottom: 0;\n\
+}\n\
+#reading-progress > .progress-fill {\n\
+  height: 100%;\n\
+  width: 0;\n\
+  background: currentColor;\n\
+  color: #3ba9d6;\n\
+  transform-origin: left center;\n\
+}\n\
+:root.rp-theme #reading-progress > .progress-fill {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.fourchanx-animations #reading-progress > .progress-fill {\n\
+  transition: width var(--fx-fast, 110ms) linear;\n\
+}\n\
+/* Scroll to top */\n\
+#scroll-to-top {\n\
+  position: fixed;\n\
+  right: 18px;\n\
+  bottom: 18px;\n\
+  z-index: 15;\n\
+  width: 38px;\n\
+  height: 38px;\n\
+  line-height: 38px;\n\
+  text-align: center;\n\
+  border-radius: 50%;\n\
+  border: 1px solid;\n\
+  cursor: pointer;\n\
+  opacity: 0;\n\
+  visibility: hidden;\n\
+  transform: translateY(8px);\n\
+  background-color: inherit;\n\
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);\n\
+  padding: 0;\n\
+  font-size: 15px;\n\
+}\n\
+#scroll-to-top.visible {\n\
+  opacity: .85;\n\
+  visibility: visible;\n\
+  transform: none;\n\
+}\n\
+#scroll-to-top:hover {\n\
+  opacity: 1;\n\
+}\n\
+:root.fourchanx-animations #scroll-to-top {\n\
+  transition:\n\
+    opacity var(--fx-dur, 190ms) var(--fx-ease, ease),\n\
+    transform var(--fx-dur, 190ms) var(--fx-ease, ease),\n\
+    visibility var(--fx-dur, 190ms) var(--fx-ease, ease);\n\
+}\n\
+:root.rp-theme #scroll-to-top {\n\
+  background-color: var(--rp-surface);\n\
+  border-color: var(--rp-hl-med);\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #scroll-to-top:hover {\n\
+  background-color: var(--rp-overlay);\n\
+  border-color: var(--rp-accent);\n\
+}\n\
 /* General */\n\
 :root.yotsuba .dialog {\n\
   background-color: #F0E0D6;\n\
@@ -4588,6 +4979,2386 @@ a:only-of-type > .remove {\n\
 {\n\
   background-image: url(\"data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(254,150,0)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>\");\n\
 }\n\
+/*\n\
+ * Palette for the Rose-chan themes, shared by the board stylesheet\n\
+ * (rose-pine.css) and the 4chan.org site stylesheet (home.css). Six variants\n\
+ * in three families: `rose-pine-dawn` / `rose-pine`, `gruvpine-light` /\n\
+ * `gruvpine`, and the site's own `retro-yotsuba` / `retro-yotsuba-b` (cream\n\
+ * and blue). Every variant sets the same --rp-* custom properties on <html>;\n\
+ * the accent classes at the end pick which of them --rp-accent points at.\n\
+ */\n\
+/* ============================ Palette ============================ */\n\
+:root.rose-pine {\n\
+  --rp-base:            #191724;\n\
+  --rp-surface:         #1f1d2e;\n\
+  --rp-overlay:         #26233a;\n\
+  --rp-muted:           #6e6a86;\n\
+  --rp-subtle:          #908caa;\n\
+  --rp-text:            #e0def4;\n\
+  --rp-love:            #eb6f92;\n\
+  --rp-gold:            #f6c177;\n\
+  --rp-rose:            #ebbcba;\n\
+  --rp-pine:            #31748f;\n\
+  --rp-foam:            #9ccfd8;\n\
+  --rp-iris:            #c4a7e7;\n\
+  --rp-hl-low:          #21202e;\n\
+  --rp-hl-med:          #403d52;\n\
+  --rp-hl-high:         #524f67;\n\
+  --rp-shadow:          rgba(0, 0, 0, .45);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .65);\n\
+  --rp-scrim:           rgba(9, 8, 15, .72);\n\
+  --rp-glass:           rgba(31, 29, 46, .82);\n\
+  --rp-quote:           #a2c08a;\n\
+  --rp-heading:         #f6c177;\n\
+  /* Redaction bars and stamps. On the dark variant a black bar would vanish\n\
+     into the page, so the ink is the text colour instead. */\n\
+  --rp-ink:             #e0def4;\n\
+  --rp-stamp:           #eb6f92;\n\
+  --rp-grain:           .055;\n\
+  color-scheme: dark;\n\
+}\n\
+:root.rose-pine-dawn {\n\
+  --rp-base:            #faf4ed;\n\
+  --rp-surface:         #fffaf3;\n\
+  --rp-overlay:         #f2e9e1;\n\
+  --rp-muted:           #9893a5;\n\
+  --rp-subtle:          #797593;\n\
+  --rp-text:            #575279;\n\
+  --rp-love:            #b4637a;\n\
+  --rp-gold:            #ea9d34;\n\
+  --rp-rose:            #d7827e;\n\
+  --rp-pine:            #286983;\n\
+  --rp-foam:            #56949f;\n\
+  --rp-iris:            #907aa9;\n\
+  --rp-hl-low:          #f4ede8;\n\
+  --rp-hl-med:          #dfdad9;\n\
+  --rp-hl-high:         #cecacd;\n\
+  --rp-shadow:          rgba(87, 82, 121, .16);\n\
+  --rp-shadow-strong:   rgba(87, 82, 121, .28);\n\
+  --rp-scrim:           rgba(87, 82, 121, .38);\n\
+  --rp-glass:           rgba(255, 250, 243, .84);\n\
+  --rp-quote:           #5c8a55;\n\
+  /* Dawn's gold measures 2.05:1 on the cream background, unreadable as text, so\n\
+     headings use a deepened gold (4.32:1 — better, though still under the 4.5:1\n\
+     AA threshold) while --rp-gold keeps the spec value for borders and fills. */\n\
+  --rp-heading:         #9a6a16;\n\
+  --rp-ink:             #2a273f;\n\
+  --rp-stamp:           #b4637a;\n\
+  --rp-grain:           .045;\n\
+  color-scheme: light;\n\
+}\n\
+:root.gruvpine {\n\
+  --rp-base:            #25232b;\n\
+  --rp-surface:         #302d37;\n\
+  --rp-overlay:         #3a3642;\n\
+  --rp-muted:           #958b97;\n\
+  --rp-subtle:          #b1a4ac;\n\
+  --rp-text:            #e4d6be;\n\
+  --rp-love:            #eb6f92;\n\
+  --rp-gold:            #e9b86b;\n\
+  --rp-rose:            #ebbcba;\n\
+  /* A mid-dark fill, never ink: sage for success toasts and the like. */\n\
+  --rp-pine:            #427b58;\n\
+  --rp-foam:            #9ccfd8;\n\
+  --rp-iris:            #c4a7e7;\n\
+  --rp-olive:           #a7b879;\n\
+  --rp-orange:          #d99a6c;\n\
+  --rp-hl-low:          #2b2932;\n\
+  --rp-hl-med:          #48424f;\n\
+  --rp-hl-high:         #514a56;\n\
+  --rp-shadow:          rgba(0, 0, 0, .45);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .65);\n\
+  --rp-scrim:           rgba(18, 16, 22, .74);\n\
+  --rp-glass:           rgba(48, 45, 55, .84);\n\
+  --rp-quote:           #a7b879;\n\
+  --rp-heading:         #e9b86b;\n\
+  --rp-ink:             #e4d6be;\n\
+  --rp-stamp:           #eb6f92;\n\
+  --rp-grain:           .05;\n\
+  color-scheme: dark;\n\
+}\n\
+:root.gruvpine-light {\n\
+  --rp-base:            #f6eedc;\n\
+  --rp-surface:         #fbf5e8;\n\
+  --rp-overlay:         #ece1c9;\n\
+  --rp-muted:           #968b93;\n\
+  --rp-subtle:          #6e6676;\n\
+  --rp-text:            #3b3640;\n\
+  --rp-love:            #b4637a;\n\
+  /* Gruvbox gold: 4.6:1 on the cream page, so it reads as text too. */\n\
+  --rp-gold:            #b57614;\n\
+  --rp-rose:            #d7827e;\n\
+  --rp-pine:            #286983;\n\
+  --rp-foam:            #56949f;\n\
+  --rp-iris:            #907aa9;\n\
+  --rp-olive:           #6f7f2e;\n\
+  --rp-orange:          #af3a03;\n\
+  --rp-hl-low:          #f1e8d3;\n\
+  --rp-hl-med:          #e0d3b6;\n\
+  --rp-hl-high:         #d3c4a8;\n\
+  --rp-shadow:          rgba(59, 54, 64, .14);\n\
+  --rp-shadow-strong:   rgba(59, 54, 64, .26);\n\
+  --rp-scrim:           rgba(59, 54, 64, .40);\n\
+  --rp-glass:           rgba(251, 245, 232, .86);\n\
+  --rp-quote:           #6f7f2e;\n\
+  --rp-heading:         #b57614;\n\
+  --rp-ink:             #3b3640;\n\
+  --rp-stamp:           #b4637a;\n\
+  --rp-grain:           .04;\n\
+  color-scheme: light;\n\
+}\n\
+/* The site's own stylesheets, Yotsuba (cream) and Yotsuba B (blue), as\n\
+   palettes: classic maroon ink and blue links on cream, black on periwinkle.\n\
+   Both are light; they pair as a family so the toggle flips between them. */\n\
+:root.retro-yotsuba {\n\
+  --rp-base:            #ffffee;\n\
+  --rp-surface:         #f0e0d6;\n\
+  --rp-overlay:         #f5e8df;\n\
+  --rp-muted:           #80685b;\n\
+  --rp-subtle:          #70594c;\n\
+  --rp-text:            #800000;\n\
+  --rp-love:            #c00000;\n\
+  --rp-gold:            #a46a16;\n\
+  --rp-rose:            #b4637a;\n\
+  --rp-pine:            #006340;\n\
+  --rp-foam:            #117743;\n\
+  --rp-iris:            #0000ee;\n\
+  --rp-olive:           #789922;\n\
+  --rp-orange:          #c0652a;\n\
+  --rp-hl-low:          #f8efe5;\n\
+  --rp-hl-med:          #d9bfb7;\n\
+  --rp-hl-high:         #b89a8d;\n\
+  --rp-shadow:          rgba(0, 0, 0, .12);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .12);\n\
+  --rp-scrim:           rgba(0, 0, 0, .5);\n\
+  --rp-glass:           #f0e0d6;\n\
+  --rp-quote:           #789922;\n\
+  --rp-heading:         #800000;\n\
+  --rp-ink:             #800000;\n\
+  --rp-stamp:           #c00000;\n\
+  --rp-grain:           0;\n\
+  color-scheme: light;\n\
+}\n\
+:root.retro-yotsuba-b {\n\
+  --rp-base:            #eef2ff;\n\
+  --rp-surface:         #d6daf0;\n\
+  --rp-overlay:         #e4e8f7;\n\
+  --rp-muted:           #626883;\n\
+  --rp-subtle:          #535975;\n\
+  --rp-text:            #000000;\n\
+  --rp-love:            #c00000;\n\
+  --rp-gold:            #8a6417;\n\
+  --rp-rose:            #b4637a;\n\
+  --rp-pine:            #286983;\n\
+  --rp-foam:            #117743;\n\
+  --rp-iris:            #34345c;\n\
+  --rp-olive:           #789922;\n\
+  --rp-orange:          #b5541c;\n\
+  --rp-hl-low:          #e8ecfa;\n\
+  --rp-hl-med:          #b7c5d9;\n\
+  --rp-hl-high:         #8795ab;\n\
+  --rp-shadow:          rgba(0, 0, 0, .12);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .12);\n\
+  --rp-scrim:           rgba(0, 0, 0, .5);\n\
+  --rp-glass:           #d6daf0;\n\
+  --rp-quote:           #789922;\n\
+  --rp-heading:         #0f0c5d;\n\
+  --rp-ink:             #34345c;\n\
+  --rp-stamp:           #c00000;\n\
+  --rp-grain:           0;\n\
+  color-scheme: light;\n\
+}\n\
+/* Rosé Pine has no olive; its greentext green stands in so the accent option\n\
+   means something in every variant. */\n\
+:root.rose-pine      { --rp-olive: #a2c08a; --rp-orange: #f6c177; }\n\
+:root.rose-pine-dawn { --rp-olive: #5c8a55; --rp-orange: #ea9d34; }\n\
+/* Accent is user-selectable; iris is the default. */\n\
+:root.rp-theme                { --rp-accent: var(--rp-iris); }\n\
+:root.rp-theme.rp-accent-foam { --rp-accent: var(--rp-foam); }\n\
+:root.rp-theme.rp-accent-rose { --rp-accent: var(--rp-rose); }\n\
+:root.rp-theme.rp-accent-pine { --rp-accent: var(--rp-pine); }\n\
+:root.rp-theme.rp-accent-gold { --rp-accent: var(--rp-gold); }\n\
+:root.rp-theme.rp-accent-love { --rp-accent: var(--rp-love); }\n\
+:root.rp-theme.rp-accent-olive { --rp-accent: var(--rp-olive); }\n\
+/*\n\
+ * Themes for 4chan X: Rosé Pine and Gruvpine.\n\
+ * Two families, two variants each: `rose-pine-dawn` / `rose-pine` and\n\
+ * `gruvpine-light` / `gruvpine`. All four share the `rp-theme` class, which\n\
+ * carries every structural rule; the variant classes only redefine the palette\n\
+ * below. Rosé Pine values are the upstream specification. Gruvpine is the\n\
+ * user's own blend of Gruvbox warmth and Rosé Pine accents (source of truth:\n\
+ * ~/.config/kitty/themes/Gruvpine.conf for dark, the gruvpine-datasheet page\n\
+ * palette for light). Contrast law for Gruvpine: light fills (gold, rose,\n\
+ * olive) take base ink, never text; muted is for borders and disabled states.\n\
+ *\n\
+ * Three looks sit on top of the palette: `rp-retro` (the flat imageboard\n\
+ * layout at the end of this file), `rp-classic` (plain cards) and\n\
+ * `rp-dossier`, the Dossier Declassified layer at the end of this file: file\n\
+ * cards with corner brackets, rubber stamps, redaction bars and DM Mono.\n\
+ */\n\
+/* The palette (variant colours and accent classes) lives in palette.css so\n\
+   the 4chan.org site stylesheet can share it. */\n\
+/* Geometry and density, both user-selectable. */\n\
+:root.rp-theme {\n\
+  --rp-radius:      10px;\n\
+  --rp-radius-sm:   6px;\n\
+  --rp-gap:         12px;\n\
+  --rp-pad:         12px 14px;\n\
+  --rp-post-gap:    8px;\n\
+  --rp-font-ui:   -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif;\n\
+  /* DM Mono is bundled with the script (see src/css/fonts). */\n\
+  --rp-mono:      \"DM Mono\", ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace;\n\
+  --rp-font:      var(--rp-font-ui);\n\
+  --rp-font-size: 13.5px;\n\
+}\n\
+:root.rp-theme.rp-font-dm-mono {\n\
+  --rp-font:      var(--rp-mono);\n\
+  --rp-font-size: 13px;\n\
+}\n\
+:root.rp-theme.rp-square {\n\
+  --rp-radius:      0px;\n\
+  --rp-radius-sm:   0px;\n\
+}\n\
+:root.rp-theme.rp-compact {\n\
+  --rp-gap:         6px;\n\
+  --rp-pad:         6px 9px;\n\
+  --rp-post-gap:    4px;\n\
+}\n\
+:root.rp-theme.rp-roomy {\n\
+  --rp-gap:         18px;\n\
+  --rp-pad:         16px 20px;\n\
+  --rp-post-gap:    14px;\n\
+}\n\
+/* Page width. The site runs posts edge to edge; the column options centre the\n\
+   page and leave margins either side. Only the horizontal box changes, so the\n\
+   fixed header's body offset (padding-top from 4chan X) is untouched. */\n\
+:root.rp-theme.rp-width-wide body,\n\
+:root.rp-theme.rp-width-narrow body {\n\
+  box-sizing: border-box;\n\
+  margin-left: auto;\n\
+  margin-right: auto;\n\
+  padding-left: clamp(12px, 3vw, 48px);\n\
+  padding-right: clamp(12px, 3vw, 48px);\n\
+}\n\
+:root.rp-theme.rp-width-wide body {\n\
+  max-width: 1440px;\n\
+}\n\
+:root.rp-theme.rp-width-narrow body {\n\
+  max-width: 1080px;\n\
+}\n\
+/* ============================ Page ============================ */\n\
+:root.rp-theme,\n\
+:root.rp-theme body {\n\
+  background: var(--rp-base);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme body {\n\
+  background-image: none;\n\
+}\n\
+:root.rp-theme:not(.rp-font-board) body,\n\
+:root.rp-theme:not(.rp-font-board) .postMessage,\n\
+:root.rp-theme:not(.rp-font-board) .post,\n\
+:root.rp-theme:not(.rp-font-board) input,\n\
+:root.rp-theme:not(.rp-font-board) textarea,\n\
+:root.rp-theme:not(.rp-font-board) select,\n\
+:root.rp-theme:not(.rp-font-board) button {\n\
+  font-family: var(--rp-font);\n\
+}\n\
+:root.rp-theme:not(.rp-font-board) body {\n\
+  font-size: var(--rp-font-size);\n\
+  line-height: 1.5;\n\
+  -webkit-font-smoothing: antialiased;\n\
+}\n\
+:root.rp-theme pre,\n\
+:root.rp-theme code,\n\
+:root.rp-theme .prettyprint {\n\
+  font-family: var(--rp-mono);\n\
+}\n\
+:root.rp-theme a,\n\
+:root.rp-theme a:visited {\n\
+  color: var(--rp-accent);\n\
+  text-decoration: none;\n\
+}\n\
+:root.rp-theme a:hover {\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme hr {\n\
+  border: none;\n\
+  border-top: 1px solid var(--rp-hl-med);\n\
+  opacity: .6;\n\
+}\n\
+:root.rp-theme .board > hr {\n\
+  margin: var(--rp-gap) 0;\n\
+}\n\
+::selection {\n\
+  background: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme ::selection {\n\
+  background: var(--rp-hl-med);\n\
+  color: var(--rp-text);\n\
+}\n\
+/* Scrollbars */\n\
+:root.rp-theme * {\n\
+  scrollbar-color: var(--rp-hl-high) transparent;\n\
+  scrollbar-width: thin;\n\
+}\n\
+:root.rp-theme ::-webkit-scrollbar {\n\
+  width: 10px;\n\
+  height: 10px;\n\
+}\n\
+:root.rp-theme ::-webkit-scrollbar-track {\n\
+  background: transparent;\n\
+}\n\
+:root.rp-theme ::-webkit-scrollbar-thumb {\n\
+  background: var(--rp-hl-med);\n\
+  border: 2px solid var(--rp-base);\n\
+  border-radius: 8px;\n\
+}\n\
+:root.rp-theme ::-webkit-scrollbar-thumb:hover {\n\
+  background: var(--rp-hl-high);\n\
+}\n\
+/* ============================ Board header ============================ */\n\
+:root.rp-theme .boardBanner {\n\
+  margin: 18px auto 10px;\n\
+}\n\
+:root.rp-theme .boardBanner .boardTitle {\n\
+  color: var(--rp-text);\n\
+  font-family: var(--rp-font);\n\
+  font-weight: 700;\n\
+  letter-spacing: -.02em;\n\
+}\n\
+:root.rp-theme .boardBanner .boardSubtitle {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #bannerCnt {\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  overflow: hidden;\n\
+  box-shadow: 0 2px 10px var(--rp-shadow);\n\
+}\n\
+:root.rp-theme #boardNavDesktop,\n\
+:root.rp-theme #boardNavDesktopFoot,\n\
+:root.rp-theme .boardList {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme #boardNavDesktop a,\n\
+:root.rp-theme #boardNavDesktopFoot a,\n\
+:root.rp-theme .boardList a {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #boardNavDesktop a:hover,\n\
+:root.rp-theme #boardNavDesktopFoot a:hover,\n\
+:root.rp-theme .boardList a:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #globalMessage,\n\
+:root.rp-theme .globalMessage {\n\
+  display: block;\n\
+  background: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-left: 3px solid var(--rp-gold);\n\
+  border-radius: var(--rp-radius);\n\
+  padding: var(--rp-pad);\n\
+  color: var(--rp-text);\n\
+  margin: var(--rp-gap) auto;\n\
+  max-width: 68ch;\n\
+}\n\
+/* ============================ Posts ============================ */\n\
+:root.rp-theme .board {\n\
+  margin-top: var(--rp-gap);\n\
+}\n\
+:root.rp-theme .thread {\n\
+  margin-bottom: var(--rp-gap);\n\
+}\n\
+:root.rp-theme .postContainer {\n\
+  margin-bottom: var(--rp-post-gap);\n\
+}\n\
+/* The site draws the opening post as an inline box (div.op and div.opContainer\n\
+   are display: inline), which cannot hold a floated thumbnail: the card would\n\
+   wrap only the text and the image would hang out below it, pushing the first\n\
+   reply sideways. A flow-root box contains the float without clipping. */\n\
+:root.rp-theme .thread > .opContainer {\n\
+  display: block;\n\
+}\n\
+:root.rp-theme .thread > .opContainer > .post.op {\n\
+  display: flow-root;\n\
+}\n\
+:root.rp-theme .post {\n\
+  background: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  padding: var(--rp-pad);\n\
+  color: var(--rp-text);\n\
+  box-shadow: 0 1px 2px var(--rp-shadow);\n\
+}\n\
+:root.rp-theme .post.op {\n\
+  background: transparent;\n\
+  border-color: transparent;\n\
+  box-shadow: none;\n\
+  padding-left: 0;\n\
+  padding-right: 0;\n\
+}\n\
+:root.rp-theme.rp-card-op .post.op {\n\
+  background: var(--rp-surface);\n\
+  border-color: var(--rp-hl-med);\n\
+  box-shadow: 0 1px 2px var(--rp-shadow);\n\
+  padding: var(--rp-pad);\n\
+}\n\
+/* The site marks these with !important, so this has to as well. */\n\
+:root.rp-theme .post.reply:target,\n\
+:root.rp-theme .post.reply.highlight {\n\
+  background: var(--rp-overlay) !important;\n\
+  border: 1px solid var(--rp-accent) !important;\n\
+  box-shadow: 0 0 0 1px var(--rp-accent);\n\
+}\n\
+/* Post metadata */\n\
+:root.rp-theme .postInfo {\n\
+  color: var(--rp-muted);\n\
+}\n\
+/* The site styles names as div.post div.postInfo span.nameBlock span.name;\n\
+   these selectors carry one more class so they win without !important. */\n\
+:root.rp-theme .post .postInfo .nameBlock .name {\n\
+  color: var(--rp-foam);\n\
+  font-weight: 600;\n\
+}\n\
+:root.rp-theme .postInfo .subject {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 700;\n\
+}\n\
+:root.rp-theme .post .postInfo .nameBlock .postertrip {\n\
+  color: var(--rp-iris);\n\
+}\n\
+:root.rp-theme .postInfo .posteruid,\n\
+:root.rp-theme .postInfo .dateTime,\n\
+:root.rp-theme .postInfo .postNum a {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme .postInfo .postNum a:hover {\n\
+  color: var(--rp-accent) !important;\n\
+}\n\
+:root.rp-theme .postInfo .capcode,\n\
+:root.rp-theme .capcodeAdmin .name,\n\
+:root.rp-theme .capcodeMod .name,\n\
+:root.rp-theme .capcodeDeveloper .name,\n\
+:root.rp-theme .capcodeManager .name,\n\
+:root.rp-theme .capcodeFounder .name {\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme .sideArrows {\n\
+  color: var(--rp-muted);\n\
+  opacity: .5;\n\
+}\n\
+/* Comment body */\n\
+:root.rp-theme .postMessage {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .postMessage .quote,\n\
+:root.rp-theme blockquote .quote {\n\
+  color: var(--rp-quote);\n\
+}\n\
+/* The site colours quotelinks with !important, hence the same here. */\n\
+:root.rp-theme .quotelink,\n\
+:root.rp-theme .backlink {\n\
+  color: var(--rp-accent) !important;\n\
+  text-decoration: none;\n\
+  border-bottom: 1px solid transparent;\n\
+}\n\
+:root.rp-theme .quotelink:hover,\n\
+:root.rp-theme .backlink:hover {\n\
+  color: var(--rp-love) !important;\n\
+  border-bottom-color: currentColor;\n\
+}\n\
+:root.rp-theme .deadlink,\n\
+:root.rp-theme .quotelink.deadlink {\n\
+  color: var(--rp-muted) !important;\n\
+  text-decoration: line-through;\n\
+}\n\
+:root.rp-theme .backlink.deadlink {\n\
+  color: var(--rp-muted) !important;\n\
+}\n\
+:root.rp-theme s,\n\
+:root.rp-theme .spoiler {\n\
+  background: var(--rp-hl-high);\n\
+  color: transparent;\n\
+  border-radius: 3px;\n\
+}\n\
+:root.rp-theme s:hover,\n\
+:root.rp-theme .spoiler:hover {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .abbr,\n\
+:root.rp-theme .summary {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme .postMessage pre,\n\
+:root.rp-theme .postMessage code,\n\
+:root.rp-theme .prettyprint {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  padding: 8px 10px;\n\
+  color: var(--rp-text);\n\
+  display: block;\n\
+  overflow-x: auto;\n\
+}\n\
+/* Files */\n\
+:root.rp-theme .fileText,\n\
+:root.rp-theme .fileInfo {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme .fileText a {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme .fileText a:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme .fileThumb,\n\
+:root.rp-theme .fileThumb img {\n\
+  border-radius: var(--rp-radius-sm);\n\
+}\n\
+/* Pagination and footer */\n\
+:root.rp-theme .pagelist {\n\
+  background: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  color: var(--rp-subtle);\n\
+  padding: 6px 10px;\n\
+}\n\
+/* .pages nests inside .pagelist; only the outer element carries the frame. */\n\
+:root.rp-theme .pagelist .pages {\n\
+  background: transparent;\n\
+  border: none;\n\
+  padding: 0;\n\
+}\n\
+:root.rp-theme .pages strong {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #absbot,\n\
+:root.rp-theme .absBotText {\n\
+  color: var(--rp-muted);\n\
+}\n\
+/* ============================ 4chan X interface ============================ */\n\
+/* Generic dialogs */\n\
+:root.rp-theme .dialog {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  color: var(--rp-text);\n\
+  box-shadow: 0 8px 24px var(--rp-shadow);\n\
+}\n\
+:root.rp-theme .dialog:not(#qr):not(#thread-watcher):not(#header-bar) {\n\
+  box-shadow: 0 8px 24px var(--rp-shadow);\n\
+}\n\
+:root.rp-theme .move,\n\
+:root.rp-theme .drag {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+/* Header bar */\n\
+:root.rp-theme #header-bar.dialog {\n\
+  background-color: var(--rp-glass);\n\
+  border-width: 0 0 1px;\n\
+  border-color: var(--rp-hl-med);\n\
+  border-radius: 0;\n\
+  box-shadow: 0 1px 12px var(--rp-shadow);\n\
+}\n\
+:root.rp-theme.rp-blur #header-bar.dialog {\n\
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);\n\
+  backdrop-filter: saturate(1.4) blur(12px);\n\
+}\n\
+:root.rp-theme #header-bar,\n\
+:root.rp-theme #notifications {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #header-bar a,\n\
+:root.rp-theme #notifications a {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #header-bar a:hover {\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme #shortcuts .shortcut {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #shortcuts .shortcut:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #board-list .current {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 700;\n\
+}\n\
+/* Notifications */\n\
+:root.rp-theme .notification {\n\
+  border-radius: var(--rp-radius);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  box-shadow: 0 6px 18px var(--rp-shadow);\n\
+  color: var(--rp-base);\n\
+  /* The stock white-on-saturated look needs a shadow to stay legible; these\n\
+     tints are picked for contrast, so the shadow only muddies them. */\n\
+  text-shadow: none;\n\
+}\n\
+:root.rp-theme .notification.error   { background-color: var(--rp-love); }\n\
+:root.rp-theme .notification.warning { background-color: var(--rp-gold); }\n\
+:root.rp-theme .notification.info    { background-color: var(--rp-foam); }\n\
+:root.rp-theme .notification.success { background-color: var(--rp-pine); color: var(--rp-text); }\n\
+:root.rp-theme .notification a { color: inherit; text-decoration: underline; }\n\
+/* Settings */\n\
+:root.rp-theme #overlay {\n\
+  background-color: var(--rp-scrim);\n\
+}\n\
+:root.rp-theme.rp-blur #overlay {\n\
+  -webkit-backdrop-filter: blur(4px);\n\
+  backdrop-filter: blur(4px);\n\
+}\n\
+:root.rp-theme #fourchanx-settings {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 20px 60px var(--rp-shadow-strong);\n\
+  color: var(--rp-text);\n\
+}\n\
+/* Settings as a sidebar layout: tabs down the left with the search box on\n\
+   top, the open tab filling the rest, the close button pinned top right. */\n\
+:root.rp-theme #fourchanx-settings {\n\
+  flex-direction: row;\n\
+  padding: 0;\n\
+  width: 980px;\n\
+  height: 660px;\n\
+  overflow: hidden;\n\
+}\n\
+:root.rp-theme #fourchanx-settings > nav {\n\
+  flex-direction: column;\n\
+  width: 208px;\n\
+  flex: none;\n\
+  padding: 16px 12px 12px;\n\
+  gap: 10px;\n\
+  border-right: 1px solid var(--rp-hl-med);\n\
+  background: var(--rp-overlay);\n\
+  border-radius: var(--rp-radius) 0 0 var(--rp-radius);\n\
+}\n\
+:root.rp-theme #fourchanx-settings > nav a {\n\
+  text-decoration: none;\n\
+}\n\
+:root.rp-theme .settings-search {\n\
+  width: 100%;\n\
+  max-width: none;\n\
+  margin: 0;\n\
+  padding: 6px 9px;\n\
+  font-family: var(--rp-font);\n\
+  font-size: 12px;\n\
+}\n\
+:root.rp-theme .settings-search-count {\n\
+  margin: -4px 0 0 2px;\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  letter-spacing: .08em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-muted);\n\
+  align-self: flex-start;\n\
+}\n\
+:root.rp-theme .sections-list {\n\
+  display: flex;\n\
+  flex-direction: column;\n\
+  gap: 2px;\n\
+  flex: 1;\n\
+  border-bottom: 0;\n\
+}\n\
+:root.rp-theme .sections-list a {\n\
+  padding: 6px 10px;\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-subtle);\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme .sections-list a + a::before {\n\
+  content: none;\n\
+}\n\
+:root.rp-theme .sections-list a:hover {\n\
+  background: var(--rp-hl-med);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .sections-list a.tab-selected {\n\
+  background: var(--rp-accent);\n\
+  color: var(--rp-base) !important;\n\
+  font-weight: 700;\n\
+}\n\
+:root.rp-theme .searching .sections-list a.tab-selected {\n\
+  background: transparent;\n\
+  color: var(--rp-subtle) !important;\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme #fourchanx-settings .credits {\n\
+  display: flex;\n\
+  flex-wrap: wrap;\n\
+  gap: 2px 6px;\n\
+  font-size: 11px;\n\
+  color: var(--rp-muted);\n\
+  line-height: 1.6;\n\
+}\n\
+:root.rp-theme #fourchanx-settings .credits a {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #fourchanx-settings .credits a:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #fourchanx-settings > nav a.close {\n\
+  position: absolute;\n\
+  z-index: 2;\n\
+  top: 10px;\n\
+  right: 12px;\n\
+  font-size: 16px;\n\
+  color: var(--rp-muted);\n\
+  padding: 4px 6px;\n\
+  border-radius: var(--rp-radius-sm);\n\
+}\n\
+:root.rp-theme #fourchanx-settings > nav a.close:hover {\n\
+  color: var(--rp-love);\n\
+  background: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme #fourchanx-settings .imp-exp-result {\n\
+  margin: 0;\n\
+  font-size: 11px;\n\
+}\n\
+:root.rp-theme #fourchanx-settings .section-container {\n\
+  padding: 18px 28px 18px 22px;\n\
+}\n\
+:root.rp-theme #fourchanx-settings .search-section-title {\n\
+  color: var(--rp-heading);\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  letter-spacing: .14em;\n\
+  margin: 18px 0 8px;\n\
+}\n\
+:root.rp-theme #fourchanx-settings .search-section-title:first-child {\n\
+  margin-top: 0;\n\
+}\n\
+:root.rp-theme #fourchanx-settings fieldset,\n\
+:root.rp-theme .section-main div::before {\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+}\n\
+:root.rp-theme #fourchanx-settings legend {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 600;\n\
+}\n\
+:root.rp-theme .sections-list {\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme .tab-selected {\n\
+  color: var(--rp-heading) !important;\n\
+  font-weight: 700;\n\
+}\n\
+:root.rp-theme .suboption-list > div:last-of-type {\n\
+  background-color: var(--rp-overlay);\n\
+}\n\
+:root.rp-theme .description,\n\
+:root.rp-theme .note {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme .warning {\n\
+  color: var(--rp-love);\n\
+}\n\
+/* Form controls */\n\
+:root.rp-theme .field,\n\
+:root.rp-theme #fourchanx-settings input[type=\"text\"],\n\
+:root.rp-theme #fourchanx-settings input[type=\"number\"],\n\
+:root.rp-theme #fourchanx-settings textarea,\n\
+:root.rp-theme #fourchanx-settings select,\n\
+:root.rp-theme #qr .field,\n\
+:root.rp-theme #qr select,\n\
+:root.rp-theme #qr textarea {\n\
+  background-color: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .field:focus,\n\
+:root.rp-theme .field.focus,\n\
+:root.rp-theme #fourchanx-settings input:focus,\n\
+:root.rp-theme #fourchanx-settings textarea:focus,\n\
+:root.rp-theme #fourchanx-settings select:focus,\n\
+:root.rp-theme #qr .field:focus,\n\
+:root.rp-theme #qr .field.focus {\n\
+  border-color: var(--rp-accent) !important;\n\
+  outline: none;\n\
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rp-accent) 30%, transparent);\n\
+}\n\
+:root.rp-theme input::placeholder,\n\
+:root.rp-theme textarea::placeholder {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme button,\n\
+:root.rp-theme .persona button,\n\
+:root.rp-theme #fourchanx-settings button {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-text);\n\
+  padding: 3px 10px;\n\
+  outline: none;\n\
+}\n\
+:root.rp-theme button:hover,\n\
+:root.rp-theme .persona button:hover {\n\
+  background: var(--rp-hl-med);\n\
+  border-color: var(--rp-hl-high);\n\
+}\n\
+:root.rp-theme button:disabled {\n\
+  opacity: .5;\n\
+}\n\
+:root.rp-theme .persona button::-moz-focus-inner {\n\
+  border: none;\n\
+}\n\
+:root.rp-theme .persona button:focus {\n\
+  border-color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme input[type=\"checkbox\"],\n\
+:root.rp-theme input[type=\"radio\"] {\n\
+  accent-color: var(--rp-accent);\n\
+}\n\
+/* Native post form */\n\
+:root.rp-theme #postForm,\n\
+:root.rp-theme .postblock {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .postblock {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme .postarea input,\n\
+:root.rp-theme .postarea textarea,\n\
+:root.rp-theme .postarea select,\n\
+:root.rp-theme #postForm input,\n\
+:root.rp-theme #postForm textarea,\n\
+:root.rp-theme #postForm select {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .rules {\n\
+  color: var(--rp-muted);\n\
+}\n\
+/* Quick reply */\n\
+:root.rp-theme #qr {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 12px 32px var(--rp-shadow-strong);\n\
+}\n\
+:root.rp-theme #qr .move {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme .qr-preview {\n\
+  background-color: var(--rp-overlay);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #qr-filename,\n\
+:root.rp-theme #char-count {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme #char-count.warning {\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme .qr-link {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .qr-link:hover {\n\
+  background: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme #dump-list::-webkit-scrollbar-thumb {\n\
+  background-color: var(--rp-hl-med);\n\
+  border-color: var(--rp-surface);\n\
+}\n\
+:root.rp-theme #qr.sjis-preview #sjis-toggle,\n\
+:root.rp-theme #qr.tex-preview #tex-preview-button {\n\
+  background: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme #file-n-submit > input,\n\
+:root.rp-theme #qr-draw-button {\n\
+  border-color: var(--rp-hl-med);\n\
+}\n\
+/* Menu */\n\
+/* No overflow clipping here: .submenu is a child of .entry and flies out at\n\
+   left:100%, so hiding overflow would swallow every submenu. The 4px padding\n\
+   keeps focused entries clear of the rounded corners instead. */\n\
+:root.rp-theme #menu,\n\
+:root.rp-theme .submenu {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 10px 28px var(--rp-shadow-strong);\n\
+  color: var(--rp-text);\n\
+  padding: 4px;\n\
+}\n\
+:root.rp-theme .entry {\n\
+  border-radius: var(--rp-radius-sm);\n\
+  padding: 4px 8px;\n\
+}\n\
+:root.rp-theme .focused.entry {\n\
+  background: var(--rp-overlay);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .menu-button {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme .menu-button:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+/* Quote preview and image hover */\n\
+:root.rp-theme #qp,\n\
+:root.rp-theme #ihover {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 12px 32px var(--rp-shadow-strong);\n\
+}\n\
+:root.rp-theme #qp .post {\n\
+  border: none;\n\
+  box-shadow: none;\n\
+  background: transparent;\n\
+}\n\
+:root.rp-theme .inline {\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  background-color: var(--rp-overlay);\n\
+}\n\
+:root.rp-theme .qphl {\n\
+  outline: 2px solid var(--rp-accent);\n\
+  outline-offset: 1px;\n\
+}\n\
+/* Thread updater, stats, watcher */\n\
+:root.rp-theme #updater,\n\
+:root.rp-theme #thread-stats,\n\
+:root.rp-theme #thread-watcher {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  color: var(--rp-text);\n\
+  box-shadow: 0 6px 20px var(--rp-shadow);\n\
+}\n\
+:root.rp-theme #update-status.new  { color: var(--rp-foam); }\n\
+:root.rp-theme #update-status.warning { color: var(--rp-heading); }\n\
+:root.rp-theme #update-status.error   { color: var(--rp-love); }\n\
+:root.rp-theme #thread-stats .warning { color: var(--rp-love); }\n\
+:root.rp-theme .watcher-item > a,\n\
+:root.rp-theme #watcher-link {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme .watcher-item:hover {\n\
+  background: var(--rp-overlay);\n\
+}\n\
+:root.rp-theme .replies-quoting-you > a,\n\
+:root.rp-theme #watcher-link.replies-quoting-you,\n\
+:root.rp-theme .last-page > a > .watcher-page {\n\
+  color: var(--rp-love) !important;\n\
+}\n\
+:root.rp-theme .unread-line {\n\
+  border-color: var(--rp-love);\n\
+}\n\
+:root.rp-theme .unread-mark-read {\n\
+  background-color: color-mix(in srgb, var(--rp-surface) 60%, transparent);\n\
+}\n\
+/* Index and catalog */\n\
+:root.rp-theme #index-options,\n\
+:root.rp-theme #index-search {\n\
+  background-color: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .catalog-thread {\n\
+  border-radius: var(--rp-radius);\n\
+}\n\
+:root.rp-theme .catalog-post,\n\
+:root.rp-theme.catalog-hover-expand .catalog-container:hover > .post {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .catalog-thumb {\n\
+  border-radius: var(--rp-radius-sm);\n\
+}\n\
+:root.rp-theme .catalog-stats {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme.werkTyme .catalog-thread:not(:hover),\n\
+:root.rp-theme.werkTyme:not(.catalog-hover-expand) .catalog-thread,\n\
+:root.rp-theme.catalog-hover-expand .catalog-container:hover > .post,\n\
+:root.rp-theme.catalog-hover-expand .catalog-container:hover .catalog-reply {\n\
+  border-color: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme .indicator {\n\
+  color: var(--rp-surface);\n\
+}\n\
+:root.rp-theme #arc-list span.quote {\n\
+  color: var(--rp-quote);\n\
+}\n\
+/* Gallery */\n\
+:root.rp-theme #a-gallery {\n\
+  background-color: var(--rp-scrim);\n\
+}\n\
+:root.rp-theme .gal-buttons a,\n\
+:root.rp-theme #gal-buttons a {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .gal-thumbnails {\n\
+  background-color: var(--rp-surface);\n\
+  border-top: 1px solid var(--rp-hl-med);\n\
+}\n\
+/* ============================ Highlighting ============================ */\n\
+:root.rp-theme.highlight-you .quotesYou$site$highlightable$op,\n\
+:root.rp-theme.highlight-you .quotesYou$site$highlightable$reply {\n\
+  border-left: 3px solid var(--rp-love) !important;\n\
+}\n\
+:root.rp-theme.highlight-own .yourPost$site$highlightable$op,\n\
+:root.rp-theme.highlight-own .yourPost$site$highlightable$reply {\n\
+  border-left: 3px dashed var(--rp-gold) !important;\n\
+}\n\
+:root.rp-theme .filter-highlight$site$highlightable$op,\n\
+:root.rp-theme .filter-highlight$site$highlightable$reply {\n\
+  box-shadow: inset 4px 0 var(--rp-iris);\n\
+}\n\
+:root.rp-theme.highlight-own .yourPost > $site$sideArrows,\n\
+:root.rp-theme.highlight-you .quotesYou > $site$sideArrows,\n\
+:root.rp-theme .filter-highlight > $site$sideArrows {\n\
+  color: var(--rp-accent);\n\
+  opacity: 1;\n\
+}\n\
+:root.rp-theme .catalog-thread.filter-highlight .catalog-thumb,\n\
+:root.rp-theme.werkTyme .catalog-thread.filter-highlight:not(:hover),\n\
+:root.rp-theme.werkTyme:not(.catalog-hover-expand) .catalog-thread.filter-highlight,\n\
+:root.rp-theme.werkTyme.catalog-hover-expand .catalog-thread.filter-highlight > .catalog-container:hover > .catalog-post {\n\
+  box-shadow: 0 0 0 2px var(--rp-iris);\n\
+}\n\
+:root.rp-theme .catalog-thread.watched .catalog-thumb,\n\
+:root.rp-theme.werkTyme .catalog-thread.watched:not(:hover),\n\
+:root.rp-theme.werkTyme:not(.catalog-hover-expand) .catalog-thread.watched,\n\
+:root.rp-theme.werkTyme.catalog-hover-expand .catalog-thread.watched > .catalog-container:hover > .catalog-post {\n\
+  border: 2px solid var(--rp-foam);\n\
+}\n\
+/* Watcher heart, tinted per variant. */\n\
+:root.rose-pine .watch-thread-link {\n\
+  background-image: url(\"data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(224,222,244)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>\");\n\
+}\n\
+:root.rose-pine-dawn .watch-thread-link {\n\
+  background-image: url(\"data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(87,82,121)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>\");\n\
+}\n\
+:root.gruvpine .watch-thread-link {\n\
+  background-image: url(\"data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(228,214,190)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>\");\n\
+}\n\
+:root.gruvpine-light .watch-thread-link {\n\
+  background-image: url(\"data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(59,54,64)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>\");\n\
+}\n\
+:root.rp-theme .watch-thread-link.watched {\n\
+  background-image: url(\"data:image/svg+xml,<svg viewBox='0 0 26 26' preserveAspectRatio='true' xmlns='http://www.w3.org/2000/svg'><path fill='rgb(235,111,146)' d='M24.132,7.971c-2.203-2.205-5.916-2.098-8.25,0.235L15.5,8.588l-0.382-0.382c-2.334-2.333-6.047-2.44-8.25-0.235c-2.204,2.203-2.098,5.916,0.235,8.249l8.396,8.396l8.396-8.396C26.229,13.887,26.336,10.174,24.132,7.971z'/></svg>\");\n\
+}\n\
+/* Shortcut icon for the native settings link, matched to the variant. */\n\
+:root.rp-theme.shortcut-icons .native-settings {\n\
+  background-image: url('//s.4cdn.org/image/favicon-ws.ico');\n\
+}\n\
+:root.rose-pine-dawn.shortcut-icons .native-settings,\n\
+:root.gruvpine-light.shortcut-icons .native-settings {\n\
+  background-image: url('//s.4cdn.org/image/favicon.ico');\n\
+}\n\
+/* ============================ Miscellaneous ============================ */\n\
+:root.rp-theme .hide-thread-button,\n\
+:root.rp-theme .hide-reply-button,\n\
+:root.rp-theme .stub {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme .stub:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #embedding {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+}\n\
+:root.rp-theme .fa,\n\
+:root.rp-theme .fourchanx-icon {\n\
+  color: inherit;\n\
+}\n\
+:root.rp-theme table.flashListing,\n\
+:root.rp-theme table.flashListing td {\n\
+  border-color: var(--rp-hl-med);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #arc-list td,\n\
+:root.rp-theme #arc-list th {\n\
+  border-color: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme #arc-list tr:nth-child(even) {\n\
+  background-color: var(--rp-overlay);\n\
+}\n\
+/* Code block tools */\n\
+:root.rp-theme .code-block {\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  background: var(--rp-overlay);\n\
+  overflow: hidden;\n\
+}\n\
+:root.rp-theme .code-tools {\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  letter-spacing: .1em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-muted);\n\
+  background: var(--rp-surface);\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+  padding: 5px 9px;\n\
+  opacity: 1;\n\
+}\n\
+:root.rp-theme .code-tools .code-copy {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme .code-tools .code-copy:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme .code-body > pre.prettyprint {\n\
+  border: 0;\n\
+  border-radius: 0;\n\
+  background: transparent;\n\
+}\n\
+:root.rp-theme .code-gutter {\n\
+  font-family: var(--rp-mono);\n\
+  color: var(--rp-muted);\n\
+  background: var(--rp-surface);\n\
+  border-right: 1px solid var(--rp-hl-med);\n\
+  opacity: 1;\n\
+  padding: 8px 8px;\n\
+}\n\
+/* Prettify syntax colours on the palette. */\n\
+:root.rp-theme .prettyprint .kwd { color: var(--rp-iris); }\n\
+:root.rp-theme .prettyprint .str { color: var(--rp-quote); }\n\
+:root.rp-theme .prettyprint .com { color: var(--rp-muted); font-style: italic; }\n\
+:root.rp-theme .prettyprint .typ { color: var(--rp-foam); }\n\
+:root.rp-theme .prettyprint .lit { color: var(--rp-gold); }\n\
+:root.rp-theme .prettyprint .pun { color: var(--rp-subtle); }\n\
+:root.rp-theme .prettyprint .tag { color: var(--rp-rose); }\n\
+:root.rp-theme .prettyprint .atn { color: var(--rp-gold); }\n\
+:root.rp-theme .prettyprint .atv { color: var(--rp-quote); }\n\
+/* Thread search bar */\n\
+:root.rp-theme #thread-search {\n\
+  background: var(--rp-glass);\n\
+  border-color: var(--rp-hl-med);\n\
+  border-radius: 0 0 var(--rp-radius) var(--rp-radius);\n\
+  box-shadow: 0 8px 24px var(--rp-shadow);\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme.rp-blur #thread-search {\n\
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);\n\
+  backdrop-filter: saturate(1.4) blur(12px);\n\
+}\n\
+:root.rp-theme #thread-search .ts-count {\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme #thread-search a {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #thread-search a:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme .ts-current {\n\
+  outline-color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme ::highlight(thread-search) {\n\
+  background-color: var(--rp-gold);\n\
+  color: var(--rp-base);\n\
+}\n\
+/* Pinned posts */\n\
+:root.rp-theme #pins-panel {\n\
+  background-color: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 12px 32px var(--rp-shadow-strong);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #pins-panel .move {\n\
+  padding: 6px 10px;\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+  color: var(--rp-subtle);\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  letter-spacing: .12em;\n\
+  text-transform: uppercase;\n\
+}\n\
+:root.rp-theme .pins-item {\n\
+  border-radius: var(--rp-radius-sm);\n\
+}\n\
+:root.rp-theme .pins-item:hover {\n\
+  background: var(--rp-overlay);\n\
+}\n\
+:root.rp-theme .pins-item .pins-board {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 700;\n\
+}\n\
+:root.rp-theme .pins-item .pins-target {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .pins-item .pins-rm {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme .pins-item .pins-rm:hover {\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme .pinned-post > .post::after,\n\
+:root.rp-theme .pinned-post > .post.op::after {\n\
+  content: \"\";\n\
+}\n\
+:root.rp-theme .pinned-post > .post {\n\
+  border-left: 3px solid var(--rp-gold) !important;\n\
+}\n\
+:root.rp-theme .pins-link.has-pins {\n\
+  color: var(--rp-gold) !important;\n\
+}\n\
+/* Command palette */\n\
+:root.rp-theme #cmd-palette {\n\
+  background: var(--rp-scrim);\n\
+}\n\
+:root.rp-theme.rp-blur #cmd-palette {\n\
+  -webkit-backdrop-filter: blur(4px);\n\
+  backdrop-filter: blur(4px);\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-box {\n\
+  background: var(--rp-surface);\n\
+  border-color: var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 24px 64px var(--rp-shadow-strong);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-input-row {\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-input {\n\
+  font-family: var(--rp-font);\n\
+}\n\
+:root.rp-theme #cmd-palette kbd {\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  color: var(--rp-muted);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: 3px;\n\
+  padding: 2px 5px;\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-item {\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-item.selected {\n\
+  background: var(--rp-accent);\n\
+  color: var(--rp-base);\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-item.selected .cmd-hint-tag {\n\
+  color: var(--rp-base);\n\
+  opacity: .8;\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-hint-tag {\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme #cmd-palette .cmd-hint,\n\
+:root.rp-theme #cmd-palette .cmd-empty {\n\
+  color: var(--rp-muted);\n\
+  font: var(--rp-label, 500 10px/1 var(--rp-mono));\n\
+  letter-spacing: .08em;\n\
+  text-transform: uppercase;\n\
+  border-top: 1px solid var(--rp-hl-med);\n\
+}\n\
+/* Repost markers and thread pulse */\n\
+:root.rp-theme .repost-mark { color: var(--rp-muted); }\n\
+:root.rp-theme .repost-count { color: var(--rp-gold); }\n\
+:root.rp-theme #thread-pulse { color: var(--rp-subtle); }\n\
+:root.rp-theme #thread-pulse.warning { color: var(--rp-love); }\n\
+/* Inlined quotes render inside a container that already draws the frame. */\n\
+:root.rp-theme .inline .post {\n\
+  background: transparent;\n\
+  border: none;\n\
+  box-shadow: none;\n\
+  padding: 4px 6px;\n\
+}\n\
+/* ============================ Dossier Declassified ============================ */\n\
+/*\n\
+ * The `rp-dossier` look: every post is an entry in a case file. File cards with\n\
+ * hanging tabs, corner brackets on the opening post, rubber stamps, redaction\n\
+ * bars that wipe away under the cursor, mono metadata everywhere. All of it is\n\
+ * scoped to `rp-theme.rp-dossier`, so `rp-classic` keeps the plain cards above.\n\
+ * Labels use DM Mono here even when the body font is the system stack.\n\
+ */\n\
+:root.rp-theme.rp-dossier {\n\
+  --rp-radius:    4px;\n\
+  --rp-radius-sm: 2px;\n\
+  --rp-label:     500 10px/1 var(--rp-mono);\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-square {\n\
+  --rp-radius:    0px;\n\
+  --rp-radius-sm: 0px;\n\
+}\n\
+:root.rp-theme.rp-dossier ::selection {\n\
+  background: var(--rp-accent);\n\
+  color: var(--rp-base);\n\
+}\n\
+/* Paper grain: a fixed film of noise over the page, faint enough to read through. */\n\
+:root.rp-theme.rp-dossier.rp-grain body::before {\n\
+  content: \"\";\n\
+  position: fixed;\n\
+  top: 0;\n\
+  right: 0;\n\
+  bottom: 0;\n\
+  left: 0;\n\
+  z-index: 0;\n\
+  pointer-events: none;\n\
+  opacity: var(--rp-grain);\n\
+  background-image: url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\");\n\
+  background-size: 180px 180px;\n\
+}\n\
+/* Board header as a letterhead. */\n\
+:root.rp-theme.rp-dossier .boardBanner .boardTitle {\n\
+  font-family: var(--rp-mono);\n\
+  font-weight: 500;\n\
+  font-size: 19px;\n\
+  letter-spacing: .14em;\n\
+  text-transform: uppercase;\n\
+}\n\
+:root.rp-theme.rp-dossier .boardBanner .boardSubtitle {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 11px;\n\
+  letter-spacing: .12em;\n\
+  text-transform: uppercase;\n\
+}\n\
+:root.rp-theme.rp-dossier .boardBanner .boardSubtitle::before {\n\
+  content: \"// \";\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme.rp-dossier #globalMessage,\n\
+:root.rp-theme.rp-dossier .globalMessage {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 12px;\n\
+}\n\
+/* ---- Entries ---- */\n\
+:root.rp-theme.rp-dossier .post {\n\
+  position: relative;\n\
+  box-shadow: none;\n\
+}\n\
+/* Entries run the full width of the file, like pages in a folder, instead of\n\
+   shrinking to their text the way the site's own inline-block replies do. The\n\
+   decorative side arrows go with that; the highlight rails carry their job. */\n\
+:root.rp-theme.rp-dossier .thread > $site$replyOriginal > .post.reply {\n\
+  display: block;\n\
+}\n\
+:root.rp-theme.rp-dossier .thread > $site$replyOriginal > $site$sideArrows {\n\
+  display: none;\n\
+}\n\
+:root.rp-theme.rp-dossier .post.reply {\n\
+  border-color: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme.rp-dossier .thread {\n\
+  counter-reset: rp-entry;\n\
+}\n\
+:root.rp-theme.rp-dossier $site$replyOriginal {\n\
+  counter-increment: rp-entry;\n\
+}\n\
+/* The hanging tab in the top-right corner. Clones (quote previews, inlined\n\
+   quotes) carry data-clone and get no tab, so the numbering stays honest. */\n\
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply::before {\n\
+  content: \"Entry \" counter(rp-entry, decimal-leading-zero);\n\
+  position: absolute;\n\
+  top: -1px;\n\
+  right: 14px;\n\
+  font: var(--rp-label);\n\
+  letter-spacing: .16em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-muted);\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-top: 0;\n\
+  border-radius: 0 0 var(--rp-radius-sm) var(--rp-radius-sm);\n\
+  padding: 4px 7px 3px 9px;\n\
+  pointer-events: none;\n\
+}\n\
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply > .postInfo {\n\
+  padding-right: 96px;\n\
+}\n\
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply:target::before,\n\
+:root.rp-theme.rp-dossier $site$replyOriginal > .post.reply.highlight::before {\n\
+  color: var(--rp-base);\n\
+  background: var(--rp-accent);\n\
+  border-color: var(--rp-accent);\n\
+}\n\
+/* The opening post is the case file itself: a labelled tab and corner brackets. */\n\
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op {\n\
+  border-color: var(--rp-hl-high);\n\
+  padding-top: 22px;\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op::before {\n\
+  content: \"Case file\";\n\
+  position: absolute;\n\
+  top: -1px;\n\
+  left: 14px;\n\
+  font: var(--rp-label);\n\
+  letter-spacing: .18em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-heading);\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-high);\n\
+  border-top: 0;\n\
+  border-radius: 0 0 var(--rp-radius-sm) var(--rp-radius-sm);\n\
+  padding: 4px 8px 3px 10px;\n\
+  pointer-events: none;\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op:has($site$icons$isSticky)::before {\n\
+  content: \"Case file // Pinned\";\n\
+  color: var(--rp-gold);\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op:has($site$icons$isClosed)::before {\n\
+  content: \"Case file // Closed\";\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op:has($site$icons$isArchived)::before {\n\
+  content: \"Case file // Archived\";\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-card-op.rp-stamps .thread > .yourPost.opContainer > .post.op::before {\n\
+  content: \"Case file // Opened by you\";\n\
+  color: var(--rp-gold);\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-card-op .thread > .opContainer > .post.op::after,\n\
+:root.rp-theme #rp-dossier::after,\n\
+:root.rp-theme.rp-dossier #fourchanx-settings::after {\n\
+  content: \"\";\n\
+  position: absolute;\n\
+  top: 5px;\n\
+  right: 5px;\n\
+  bottom: 5px;\n\
+  left: 5px;\n\
+  pointer-events: none;\n\
+  --rp-b: var(--rp-accent);\n\
+  background:\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) top left / 14px 1px,\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) top left / 1px 14px,\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) top right / 14px 1px,\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) top right / 1px 14px,\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom left / 14px 1px,\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom left / 1px 14px,\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom right / 14px 1px,\n\
+    linear-gradient(var(--rp-b), var(--rp-b)) bottom right / 1px 14px;\n\
+  background-repeat: no-repeat;\n\
+  opacity: .85;\n\
+}\n\
+/* Metadata in mono. */\n\
+:root.rp-theme.rp-dossier .postInfo {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 11.5px;\n\
+  letter-spacing: .01em;\n\
+}\n\
+:root.rp-theme.rp-dossier .postInfo .subject {\n\
+  font-weight: 500;\n\
+  font-size: 11.5px;\n\
+  letter-spacing: .08em;\n\
+  text-transform: uppercase;\n\
+}\n\
+:root.rp-theme.rp-dossier .post .postInfo .nameBlock .name {\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme.rp-dossier .postInfo .dateTime {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme.rp-dossier .postInfo .postNum a {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme.rp-dossier .postInfo .postNum a:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme.rp-dossier .postMessage {\n\
+  margin-top: 6px;\n\
+}\n\
+:root.rp-theme.rp-dossier .fileText,\n\
+:root.rp-theme.rp-dossier .fileInfo {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 11px;\n\
+}\n\
+:root.rp-theme.rp-dossier .fileThumb img {\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  background: var(--rp-overlay);\n\
+  padding: 2px;\n\
+}\n\
+:root.rp-theme.rp-dossier .fileThumb img[data-expanded] {\n\
+  padding: 0;\n\
+}\n\
+:root.rp-theme.rp-dossier .postMessage pre,\n\
+:root.rp-theme.rp-dossier .postMessage code,\n\
+:root.rp-theme.rp-dossier .prettyprint {\n\
+  border-left: 3px solid var(--rp-accent);\n\
+}\n\
+/* Rubber stamps, inline after the post info so they never sit on the text. */\n\
+:root.rp-theme.rp-dossier.rp-stamps .yourPost > .post.reply > .postInfo::after,\n\
+:root.rp-theme.rp-dossier.rp-stamps .quotesYou > .post.reply > .postInfo::after,\n\
+:root.rp-theme #rp-dossier .rp-stamp {\n\
+  display: inline-block;\n\
+  font: 500 9.5px/1 var(--rp-mono);\n\
+  letter-spacing: .24em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-stamp);\n\
+  border: 3px double var(--rp-stamp);\n\
+  border-radius: 2px;\n\
+  padding: 3px 5px 3px 8px;\n\
+  margin-left: 10px;\n\
+  vertical-align: middle;\n\
+  transform: rotate(-4deg);\n\
+  opacity: .8;\n\
+  pointer-events: none;\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-stamps .yourPost > .post.reply > .postInfo::after {\n\
+  content: \"You\";\n\
+  color: var(--rp-gold);\n\
+  border-color: var(--rp-gold);\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-stamps .quotesYou > .post.reply > .postInfo::after {\n\
+  content: \"Re: you\";\n\
+  color: var(--rp-love);\n\
+  border-color: var(--rp-love);\n\
+}\n\
+:root.rp-theme.rp-dossier.rp-stamps .yourPost.quotesYou > .post.reply > .postInfo::after {\n\
+  content: \"You // Re: you\";\n\
+}\n\
+/* Redaction bars. Spoilers are inked over and wipe open under the cursor. */\n\
+:root.rp-theme.rp-dossier s,\n\
+:root.rp-theme.rp-dossier .spoiler {\n\
+  color: transparent;\n\
+  background-color: transparent;\n\
+  background-image: linear-gradient(var(--rp-ink), var(--rp-ink));\n\
+  background-repeat: no-repeat;\n\
+  background-size: 100% 100%;\n\
+  background-position: right center;\n\
+  border-radius: 1px;\n\
+  padding: 0 .2em;\n\
+  text-decoration: none;\n\
+  -webkit-box-decoration-break: clone;\n\
+  box-decoration-break: clone;\n\
+}\n\
+:root.rp-theme.rp-dossier s:hover,\n\
+:root.rp-theme.rp-dossier .spoiler:hover {\n\
+  color: var(--rp-text);\n\
+  background-size: 0% 100%;\n\
+}\n\
+/* ---- Chrome ---- */\n\
+:root.rp-theme.rp-dossier #header-bar {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 12px;\n\
+  letter-spacing: .02em;\n\
+}\n\
+:root.rp-theme.rp-dossier.top-header #header-bar.dialog {\n\
+  border-top: 2px solid var(--rp-accent);\n\
+}\n\
+:root.rp-theme.rp-dossier.bottom-header #header-bar.dialog {\n\
+  border-bottom: 2px solid var(--rp-accent);\n\
+}\n\
+:root.rp-theme.rp-dossier #board-list .current {\n\
+  color: var(--rp-heading);\n\
+}\n\
+:root.rp-theme.rp-dossier #shortcuts .shortcut > a {\n\
+  position: relative;\n\
+}\n\
+:root.rp-theme.rp-dossier .pagelist,\n\
+:root.rp-theme.rp-dossier .navLinks,\n\
+:root.rp-theme.rp-dossier #index-options,\n\
+:root.rp-theme.rp-dossier #index-search {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 12px;\n\
+}\n\
+:root.rp-theme.rp-dossier .dialog,\n\
+:root.rp-theme.rp-dossier .notification,\n\
+:root.rp-theme.rp-dossier #menu,\n\
+:root.rp-theme.rp-dossier .submenu {\n\
+  font-family: var(--rp-mono);\n\
+}\n\
+:root.rp-theme.rp-dossier #qr,\n\
+:root.rp-theme.rp-dossier #thread-watcher,\n\
+:root.rp-theme.rp-dossier #updater,\n\
+:root.rp-theme.rp-dossier #thread-stats,\n\
+:root.rp-theme.rp-dossier #menu,\n\
+:root.rp-theme.rp-dossier .submenu,\n\
+:root.rp-theme.rp-dossier #qp,\n\
+:root.rp-theme.rp-dossier #ihover,\n\
+:root.rp-theme.rp-dossier .notification,\n\
+:root.rp-theme.rp-dossier #embedding {\n\
+  box-shadow: 0 10px 30px var(--rp-shadow-strong), 0 0 0 1px var(--rp-base);\n\
+}\n\
+:root.rp-theme.rp-dossier .dialog > .move {\n\
+  font-size: 10.5px;\n\
+  font-weight: 500;\n\
+  letter-spacing: .14em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-subtle);\n\
+  background: var(--rp-overlay);\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius) var(--rp-radius) 0 0;\n\
+}\n\
+:root.rp-theme.rp-dossier #header-bar > .move {\n\
+  display: none;\n\
+}\n\
+:root.rp-theme.rp-dossier #qr {\n\
+  border-top: 2px solid var(--rp-accent);\n\
+}\n\
+:root.rp-theme.rp-dossier #qr .field,\n\
+:root.rp-theme.rp-dossier #qr textarea,\n\
+:root.rp-theme.rp-dossier #qr select,\n\
+:root.rp-theme.rp-dossier #fourchanx-settings input[type=\"text\"],\n\
+:root.rp-theme.rp-dossier #fourchanx-settings input[type=\"number\"],\n\
+:root.rp-theme.rp-dossier #fourchanx-settings textarea,\n\
+:root.rp-theme.rp-dossier #fourchanx-settings select {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 12px;\n\
+}\n\
+:root.rp-theme.rp-dossier button,\n\
+:root.rp-theme.rp-dossier .qr-link,\n\
+:root.rp-theme.rp-dossier #fourchanx-settings button {\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 11px;\n\
+  letter-spacing: .08em;\n\
+  text-transform: uppercase;\n\
+}\n\
+:root.rp-theme.rp-dossier .notification {\n\
+  border-left: 4px solid var(--rp-base);\n\
+  font-size: 12px;\n\
+}\n\
+:root.rp-theme.rp-dossier .watcher-item,\n\
+:root.rp-theme.rp-dossier #watcher-link {\n\
+  font-size: 11.5px;\n\
+}\n\
+:root.rp-theme.rp-dossier #thread-stats,\n\
+:root.rp-theme.rp-dossier #updater {\n\
+  font-size: 11.5px;\n\
+  letter-spacing: .04em;\n\
+}\n\
+:root.rp-theme.rp-dossier .entry {\n\
+  font-size: 12px;\n\
+}\n\
+/* Catalog: index cards. */\n\
+:root.rp-theme.rp-dossier .catalog-thread {\n\
+  font-family: var(--rp-mono);\n\
+}\n\
+:root.rp-theme.rp-dossier .catalog-stats {\n\
+  font-size: 10.5px;\n\
+  letter-spacing: .06em;\n\
+}\n\
+:root.rp-theme.rp-dossier .catalog-thread .catalog-thumb {\n\
+  padding: 2px;\n\
+  background: var(--rp-overlay);\n\
+}\n\
+/* Watched threads keep their foam frame from the highlighting section. */\n\
+:root.rp-theme.rp-dossier .catalog-thread:not(.watched) .catalog-thumb {\n\
+  border: 1px solid var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme.rp-dossier .catalog-thread:not(.watched):hover .catalog-thumb {\n\
+  border-color: var(--rp-accent);\n\
+}\n\
+/* Settings: a folder with tabs. */\n\
+:root.rp-theme.rp-dossier #fourchanx-settings {\n\
+  position: relative;\n\
+  border-color: var(--rp-hl-high);\n\
+}\n\
+:root.rp-theme.rp-dossier #fourchanx-settings::after {\n\
+  top: 4px;\n\
+  right: 4px;\n\
+  bottom: 4px;\n\
+  left: 4px;\n\
+  opacity: .6;\n\
+}\n\
+:root.rp-theme.rp-dossier #fourchanx-settings > nav {\n\
+  margin: -5px -5px 8px;\n\
+  padding: 10px 14px 0;\n\
+  align-items: flex-end;\n\
+  background: var(--rp-overlay);\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius) var(--rp-radius) 0 0;\n\
+  font-family: var(--rp-mono);\n\
+  font-size: 11px;\n\
+}\n\
+:root.rp-theme.rp-dossier .sections-list {\n\
+  border-bottom: 0;\n\
+}\n\
+:root.rp-theme.rp-dossier .sections-list a {\n\
+  display: inline-block;\n\
+  position: relative;\n\
+  top: 1px;\n\
+  padding: 7px 9px 6px;\n\
+  margin-right: 1px;\n\
+  border: 1px solid transparent;\n\
+  border-bottom: 0;\n\
+  border-radius: var(--rp-radius) var(--rp-radius) 0 0;\n\
+  font-size: 10px;\n\
+  font-weight: 500;\n\
+  letter-spacing: .08em;\n\
+  text-transform: uppercase;\n\
+  text-decoration: none !important;\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme.rp-dossier .sections-list a:hover {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme.rp-dossier .sections-list a.tab-selected {\n\
+  background: var(--rp-surface);\n\
+  border-color: var(--rp-hl-med);\n\
+  color: var(--rp-heading) !important;\n\
+}\n\
+:root.rp-theme.rp-dossier #fourchanx-settings > nav .credits {\n\
+  padding-bottom: 8px;\n\
+  color: var(--rp-muted);\n\
+  font-size: 10px;\n\
+  white-space: nowrap;\n\
+}\n\
+:root.rp-theme.rp-dossier #fourchanx-settings fieldset {\n\
+  border-color: var(--rp-hl-med);\n\
+  margin: 6px 2px;\n\
+  padding: 8px 12px 12px;\n\
+}\n\
+:root.rp-theme.rp-dossier #fourchanx-settings legend {\n\
+  font: var(--rp-label);\n\
+  font-size: 10.5px;\n\
+  letter-spacing: .18em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-heading);\n\
+  padding: 0 6px;\n\
+}\n\
+:root.rp-theme.rp-dossier #fourchanx-settings legend::before {\n\
+  content: \"// \";\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme.rp-dossier .section-keybinds .field {\n\
+  font-family: var(--rp-mono);\n\
+}\n\
+/* Navigation extras. */\n\
+:root.rp-theme.rp-dossier #scroll-to-top {\n\
+  border-radius: var(--rp-radius);\n\
+}\n\
+:root.rp-theme.rp-dossier #reading-progress > .progress-fill {\n\
+  box-shadow: 0 0 8px var(--rp-accent);\n\
+}\n\
+/* ============================ Case file header ============================ */\n\
+/* Built by Theme.dossier at the top of a thread. Shown in both looks. */\n\
+:root.rp-theme #rp-dossier {\n\
+  position: relative;\n\
+  overflow: hidden;\n\
+  margin: var(--rp-gap) 0;\n\
+  padding: 12px 16px 14px;\n\
+  padding-right: 200px;\n\
+  background: var(--rp-surface);\n\
+  border: 1px solid var(--rp-hl-high);\n\
+  border-radius: var(--rp-radius);\n\
+  color: var(--rp-text);\n\
+  font-family: var(--rp-mono);\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-dossier-head {\n\
+  display: flex;\n\
+  flex-wrap: wrap;\n\
+  align-items: baseline;\n\
+  gap: 6px 14px;\n\
+  font-size: 11px;\n\
+  letter-spacing: .12em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-tag {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-tag::before {\n\
+  content: \"// \";\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-tag::after {\n\
+  content: \"_\";\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-dossier-no {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-status {\n\
+  padding: 2px 8px;\n\
+  border: 1px solid currentColor;\n\
+  border-radius: 2px;\n\
+  font-size: 10px;\n\
+  color: var(--rp-foam);\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-status[data-status=\"pinned\"]   { color: var(--rp-gold); }\n\
+:root.rp-theme #rp-dossier .rp-status[data-status=\"closed\"],\n\
+:root.rp-theme #rp-dossier .rp-status[data-status=\"archived\"] { color: var(--rp-love); }\n\
+:root.rp-theme #rp-dossier .rp-status[data-status=\"expired\"]  { color: var(--rp-muted); }\n\
+:root.rp-theme #rp-dossier dl {\n\
+  display: grid;\n\
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));\n\
+  gap: 10px 18px;\n\
+  margin: 12px 0 0;\n\
+}\n\
+:root.rp-theme #rp-dossier dl > div {\n\
+  border-left: 1px solid var(--rp-hl-med);\n\
+  padding-left: 10px;\n\
+}\n\
+:root.rp-theme #rp-dossier dt {\n\
+  margin: 0 0 3px;\n\
+  font-size: 9.5px;\n\
+  letter-spacing: .16em;\n\
+  text-transform: uppercase;\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme #rp-dossier dd {\n\
+  margin: 0;\n\
+  font-size: 13px;\n\
+}\n\
+:root.rp-theme #rp-dossier .rp-stamp {\n\
+  position: absolute;\n\
+  top: 14px;\n\
+  right: 22px;\n\
+  margin: 0;\n\
+  font-size: 12px;\n\
+  letter-spacing: .32em;\n\
+  padding: 6px 8px 6px 14px;\n\
+  border-width: 3px;\n\
+  transform: rotate(-8deg);\n\
+  opacity: .7;\n\
+}\n\
+@media (max-width: 720px) {\n\
+  :root.rp-theme #rp-dossier {\n\
+    padding-right: 16px;\n\
+  }\n\
+  :root.rp-theme #rp-dossier .rp-stamp {\n\
+    display: none;\n\
+  }\n\
+}\n\
+/* ============================ Redaction ============================ */\n\
+/*\n\
+ * `rp-redacted` inks over every post, name, file and thumbnail on the page.\n\
+ * It is a privacy screen, so it works with or without a theme; the bar colour\n\
+ * falls back to plain ink when no palette is loaded.\n\
+ */\n\
+:root.rp-redacted {\n\
+  --rp-bar: var(--rp-ink, #1a1826);\n\
+}\n\
+:root.rp-redacted .postMessage,\n\
+:root.rp-redacted .postMessage *,\n\
+:root.rp-redacted .postInfo .subject,\n\
+:root.rp-redacted .postInfo .name,\n\
+:root.rp-redacted .postInfo .postertrip,\n\
+:root.rp-redacted .postInfo .posteruid,\n\
+:root.rp-redacted .fileText,\n\
+:root.rp-redacted .fileText *,\n\
+:root.rp-redacted .catalog-post .subject,\n\
+:root.rp-redacted .catalog-post .comment,\n\
+:root.rp-redacted .catalog-post .teaser,\n\
+:root.rp-redacted .watcher-item > a,\n\
+:root.rp-redacted #rp-dossier dd,\n\
+:root.rp-redacted .boardTitle,\n\
+:root.rp-redacted .boardSubtitle,\n\
+:root.rp-redacted #globalMessage,\n\
+:root.rp-redacted .globalMessage,\n\
+:root.rp-redacted .qr-preview,\n\
+:root.rp-redacted #qr textarea {\n\
+  color: transparent !important;\n\
+  text-shadow: none !important;\n\
+}\n\
+:root.rp-redacted .postInfo .subject,\n\
+:root.rp-redacted .postInfo .name,\n\
+:root.rp-redacted .postInfo .postertrip,\n\
+:root.rp-redacted .postInfo .posteruid,\n\
+:root.rp-redacted .fileText,\n\
+:root.rp-redacted .catalog-post .subject,\n\
+:root.rp-redacted .catalog-post .comment,\n\
+:root.rp-redacted .catalog-post .teaser,\n\
+:root.rp-redacted .watcher-item > a,\n\
+:root.rp-redacted #rp-dossier dd,\n\
+:root.rp-redacted .boardTitle,\n\
+:root.rp-redacted .boardSubtitle {\n\
+  background: var(--rp-bar) !important;\n\
+  border-radius: 1px;\n\
+  -webkit-box-decoration-break: clone;\n\
+  box-decoration-break: clone;\n\
+}\n\
+/* Comment bodies keep their line rhythm: one bar per line, a gap between. */\n\
+:root.rp-redacted .postMessage,\n\
+:root.rp-redacted #globalMessage,\n\
+:root.rp-redacted .globalMessage,\n\
+:root.rp-redacted .qr-preview,\n\
+:root.rp-redacted #qr textarea {\n\
+  background-image: repeating-linear-gradient(var(--rp-bar) 0 1.1em, transparent 1.1em 1.5em) !important;\n\
+  background-attachment: local !important;\n\
+}\n\
+:root.rp-redacted .postMessage * {\n\
+  background: transparent !important;\n\
+}\n\
+/* Bar the title's text, not the whole banner width. */\n\
+:root.rp-redacted .boardTitle,\n\
+:root.rp-redacted .boardSubtitle {\n\
+  display: inline-block;\n\
+}\n\
+:root.rp-redacted .fileThumb img,\n\
+:root.rp-redacted .fileThumb video,\n\
+:root.rp-redacted .catalog-thumb,\n\
+:root.rp-redacted #ihover img,\n\
+:root.rp-redacted #ihover video,\n\
+:root.rp-redacted .gal-image img,\n\
+:root.rp-redacted .gal-image video,\n\
+:root.rp-redacted .inline img,\n\
+:root.rp-redacted #qp img,\n\
+:root.rp-redacted .boardBanner img,\n\
+:root.rp-redacted #qr .qr-preview,\n\
+:root.rp-redacted #embedding .media {\n\
+  filter: contrast(0) brightness(.25) !important;\n\
+}\n\
+:root.rp-redacted .redact-link {\n\
+  color: var(--rp-love, #d33) !important;\n\
+}\n\
+/* ============================ Spotlight ============================ */\n\
+/* Dim the rest of a thread while the cursor rests on one entry. */\n\
+:root.rp-theme.rp-spotlight .thread:has(> $site$postContainer:hover) > $site$postContainer:not(:hover) {\n\
+  opacity: .5;\n\
+}\n\
+/* ============================ Theme tab extras ============================ */\n\
+.rp-presets {\n\
+  display: flex;\n\
+  flex-wrap: wrap;\n\
+  gap: 6px;\n\
+  margin: 4px 0 10px;\n\
+}\n\
+.rp-presets button {\n\
+  cursor: pointer;\n\
+}\n\
+.rp-preset-family {\n\
+  min-width: 72px;\n\
+  align-self: center;\n\
+  font-size: 11px;\n\
+  letter-spacing: .08em;\n\
+  text-transform: uppercase;\n\
+  opacity: .8;\n\
+}\n\
+:root.rp-theme .rp-presets button.rp-preset-on {\n\
+  border-color: var(--rp-accent);\n\
+  color: var(--rp-accent);\n\
+}\n\
+.rp-preview {\n\
+  margin: 6px 0 10px;\n\
+  padding: 10px;\n\
+  border: 1px dashed;\n\
+  border-radius: 6px;\n\
+  counter-reset: rp-entry 6;\n\
+}\n\
+:root.rp-theme .rp-preview {\n\
+  border-color: var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  background: var(--rp-base);\n\
+}\n\
+.rp-preview .replyContainer {\n\
+  margin-top: 6px;\n\
+}\n\
+.rp-preview .post.reply {\n\
+  display: block;\n\
+}\n\
+.rp-preview .quotelink {\n\
+  text-decoration: underline;\n\
+}\n\
+.rp-preview-note {\n\
+  font-size: 11px;\n\
+  margin: 0 0 8px;\n\
+}\n\
+.rp-keybind-note code {\n\
+  font-family: var(--rp-mono, monospace);\n\
+}\n\
+/* Scanline that sweeps the page when the variant flips. Created by Theme.sweep\n\
+   only while animations are on, and removed when the animation ends. */\n\
+#rp-scan {\n\
+  position: fixed;\n\
+  top: 0;\n\
+  left: 0;\n\
+  right: 0;\n\
+  height: 3px;\n\
+  z-index: 200;\n\
+  pointer-events: none;\n\
+  background: var(--rp-accent, #c4a7e7);\n\
+  box-shadow: 0 0 18px 3px color-mix(in srgb, var(--rp-accent, #c4a7e7) 55%, transparent);\n\
+}\n\
+#rp-scan::after {\n\
+  content: \"\";\n\
+  position: absolute;\n\
+  left: 0;\n\
+  right: 0;\n\
+  bottom: 100%;\n\
+  height: 90px;\n\
+  background: linear-gradient(to top, color-mix(in srgb, var(--rp-accent, #c4a7e7) 22%, transparent), transparent);\n\
+}\n\
+/* ======================= Retro imageboard look =======================\n\
+ * `rp-retro`: flat replies, compact metadata, unboxed OPs, no shadows. The\n\
+ * density and width options still apply; the preset sets compact and full. */\n\
+:root.rp-theme.rp-retro {\n\
+  --rp-radius: 0px;\n\
+  --rp-radius-sm: 0px;\n\
+  --rp-gap: 8px;\n\
+  --rp-pad: 5px 8px;\n\
+  --rp-post-gap: 4px;\n\
+  --rp-font-size: 13px;\n\
+}\n\
+:root.rp-theme.rp-retro.rp-roomy { --rp-pad: 10px 12px; --rp-post-gap: 8px; }\n\
+:root.rp-theme.rp-retro body { line-height: 1.4; }\n\
+:root.rp-theme.rp-retro .post,\n\
+:root.rp-theme.rp-retro .dialog,\n\
+:root.rp-theme.rp-retro .dialog:not(#qr):not(#thread-watcher):not(#header-bar),\n\
+:root.rp-theme.rp-retro #fourchanx-settings,\n\
+:root.rp-theme.rp-retro #qr,\n\
+:root.rp-theme.rp-retro #thread-watcher,\n\
+:root.rp-theme.rp-retro #updater,\n\
+:root.rp-theme.rp-retro #thread-stats,\n\
+:root.rp-theme.rp-retro #embedding,\n\
+:root.rp-theme.rp-retro #menu,\n\
+:root.rp-theme.rp-retro .submenu,\n\
+:root.rp-theme.rp-retro #qp,\n\
+:root.rp-theme.rp-retro #ihover,\n\
+:root.rp-theme.rp-retro .notification,\n\
+:root.rp-theme.rp-retro .catalog-thumb {\n\
+  box-shadow: none;\n\
+  border-radius: 0;\n\
+}\n\
+:root.rp-theme.rp-retro .post.reply { border-width: 0 1px 1px 0; }\n\
+:root.rp-theme.rp-retro:not(.rp-card-op) .post.op {\n\
+  background: transparent;\n\
+  border: 0;\n\
+  padding: 5px 0;\n\
+}\n\
+:root.rp-theme.rp-retro .postMessage { margin: 8px 12px; }\n\
+:root.rp-theme.rp-retro .postInfo,\n\
+:root.rp-theme.rp-retro .postInfo .dateTime,\n\
+:root.rp-theme.rp-retro .postInfo .posteruid,\n\
+:root.rp-theme.rp-retro .postInfo .postNum a {\n\
+  color: var(--rp-text);\n\
+  font-size: 12px;\n\
+}\n\
+:root.rp-theme.rp-retro .description,\n\
+:root.rp-theme.rp-retro .fileText,\n\
+:root.rp-theme.rp-retro .fileInfo { color: var(--rp-subtle); }\n\
+:root.rp-theme.rp-retro .boardBanner { margin: 20px auto; }\n\
+:root.rp-theme.rp-retro .boardBanner .boardTitle {\n\
+  color: var(--rp-heading);\n\
+  font-size: 24px;\n\
+  letter-spacing: 0;\n\
+}\n\
+:root.rp-theme.rp-retro #header-bar.dialog {\n\
+  background: var(--rp-base);\n\
+  box-shadow: none;\n\
+  backdrop-filter: none;\n\
+}\n\
+:root.rp-theme.rp-retro a:hover { text-decoration: underline; }\n\
+:root.rp-theme.rp-retro hr { opacity: 1; }\n\
+:root.rp-theme.rp-retro .pagelist,\n\
+:root.rp-theme.rp-retro .navLinks { padding: 4px; }\n\
+:root.rp-theme.rp-retro button { padding: 2px 8px; }\n\
+:root.rp-theme.rp-retro .field:focus,\n\
+:root.rp-theme.rp-retro button:focus-visible,\n\
+:root.rp-theme.rp-retro a:focus-visible {\n\
+  outline: 1px dotted var(--rp-accent);\n\
+  outline-offset: 2px;\n\
+}\n\
+/* Font Awesome keeps its icon font; header theme labels use readable text. */\n\
+:root.rp-theme.rp-retro .theme-toggle-link::before { display: none; }\n\
+:root.rp-theme.rp-font-dm-mono .theme-toggle-link { font-family: var(--rp-mono); }\n\
+:root.rp-theme.rp-retro #shortcuts .theme-toggle-link {\n\
+  font-size: 11px;\n\
+  visibility: visible;\n\
+}\n\
+:root.rp-theme.rp-retro #board-list { background: var(--rp-base); }\n\
+/* A compact keyboard hint alongside the gallery's filename and controls. */\n\
+.gal-vim-keys {\n\
+  display: block;\n\
+  width: fit-content;\n\
+  max-width: 100%;\n\
+  margin: 4px 0 0 auto;\n\
+  padding: 2px 6px;\n\
+  background: #282828;\n\
+  color: #ebdbb2;\n\
+  font: 11px/1.5 \"DM Mono\", monospace;\n\
+  white-space: normal;\n\
+}\n\
+.gal-vim-keys[hidden] { display: none; }\n\
+:root.rp-theme .gal-vim-keys {\n\
+  background: var(--rp-surface);\n\
+  color: var(--rp-text);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+}\n\
+/*\n\
+ * Motion layer for 4chan X.\n\
+ * Everything is gated behind `fourchanx-animations` on <html>, so the layer is\n\
+ * inert unless the user opts in, and independent of which theme is active.\n\
+ * Durations come from custom properties so the speed setting is a class swap.\n\
+ */\n\
+:root.fourchanx-animations {\n\
+  --fx-fast:  110ms;\n\
+  --fx-dur:   190ms;\n\
+  --fx-slow:  320ms;\n\
+  --fx-ease:  cubic-bezier(.2, .7, .3, 1);\n\
+  --fx-lift:  cubic-bezier(.34, 1.4, .5, 1);\n\
+}\n\
+:root.fourchanx-animations.fx-speed-fast {\n\
+  --fx-fast:  60ms;\n\
+  --fx-dur:   110ms;\n\
+  --fx-slow:  180ms;\n\
+}\n\
+:root.fourchanx-animations.fx-speed-slow {\n\
+  --fx-fast:  180ms;\n\
+  --fx-dur:   320ms;\n\
+  --fx-slow:  520ms;\n\
+}\n\
+/* ============================ Keyframes ============================ */\n\
+@keyframes fx-post-in {\n\
+  from { opacity: 0; transform: translateY(-6px); }\n\
+  to   { opacity: 1; transform: none; }\n\
+}\n\
+@keyframes fx-pop-in {\n\
+  from { opacity: 0; transform: scale(.97); }\n\
+  to   { opacity: 1; transform: none; }\n\
+}\n\
+@keyframes fx-fade-in {\n\
+  from { opacity: 0; }\n\
+  to   { opacity: 1; }\n\
+}\n\
+@keyframes fx-slide-down {\n\
+  from { opacity: 0; transform: translateY(-10px); }\n\
+  to   { opacity: 1; transform: none; }\n\
+}\n\
+@keyframes fx-highlight-pulse {\n\
+  0%   { outline-color: transparent; }\n\
+  35%  { outline-color: currentColor; }\n\
+  100% { outline-color: transparent; }\n\
+}\n\
+@keyframes fx-spin {\n\
+  to { transform: rotate(360deg); }\n\
+}\n\
+/* ============================ Arrival ============================ */\n\
+/* Posts fetched by the thread updater; the class is removed once it plays. */\n\
+:root.fourchanx-animations .fx-new-post {\n\
+  animation: fx-post-in var(--fx-slow) var(--fx-ease) both;\n\
+}\n\
+/* Floating surfaces that get created on demand. */\n\
+:root.fourchanx-animations #qp,\n\
+:root.fourchanx-animations #ihover,\n\
+:root.fourchanx-animations #menu,\n\
+:root.fourchanx-animations .notification {\n\
+  animation: fx-pop-in var(--fx-dur) var(--fx-lift) both;\n\
+}\n\
+:root.fourchanx-animations #overlay {\n\
+  animation: fx-fade-in var(--fx-dur) var(--fx-ease) both;\n\
+}\n\
+:root.fourchanx-animations #fourchanx-settings {\n\
+  animation: fx-pop-in var(--fx-slow) var(--fx-lift) both;\n\
+}\n\
+:root.fourchanx-animations #qr {\n\
+  animation: fx-slide-down var(--fx-dur) var(--fx-lift) both;\n\
+}\n\
+:root.fourchanx-animations .inline {\n\
+  animation: fx-fade-in var(--fx-dur) var(--fx-ease) both;\n\
+}\n\
+/* ============================ Interaction ============================ */\n\
+:root.fourchanx-animations a,\n\
+:root.fourchanx-animations .shortcut,\n\
+:root.fourchanx-animations .menu-button,\n\
+:root.fourchanx-animations .entry,\n\
+:root.fourchanx-animations button,\n\
+:root.fourchanx-animations .qr-link,\n\
+:root.fourchanx-animations .watcher-item {\n\
+  transition:\n\
+    color var(--fx-fast) var(--fx-ease),\n\
+    background-color var(--fx-fast) var(--fx-ease),\n\
+    border-color var(--fx-fast) var(--fx-ease),\n\
+    opacity var(--fx-fast) var(--fx-ease);\n\
+}\n\
+:root.fourchanx-animations .field,\n\
+:root.fourchanx-animations input,\n\
+:root.fourchanx-animations textarea,\n\
+:root.fourchanx-animations select {\n\
+  transition:\n\
+    border-color var(--fx-fast) var(--fx-ease),\n\
+    box-shadow var(--fx-fast) var(--fx-ease),\n\
+    background-color var(--fx-fast) var(--fx-ease);\n\
+}\n\
+:root.fourchanx-animations button:active {\n\
+  transform: translateY(1px);\n\
+}\n\
+/* Post cards lift very slightly on hover. */\n\
+:root.fourchanx-animations.fx-hover-lift .post.reply {\n\
+  transition:\n\
+    box-shadow var(--fx-dur) var(--fx-ease),\n\
+    border-color var(--fx-dur) var(--fx-ease),\n\
+    transform var(--fx-dur) var(--fx-ease);\n\
+}\n\
+:root.fourchanx-animations.fx-hover-lift .postContainer:hover > .post.reply {\n\
+  transform: translateY(-1px);\n\
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .18);\n\
+}\n\
+/* Thumbnails. */\n\
+:root.fourchanx-animations .fileThumb img,\n\
+:root.fourchanx-animations .catalog-thumb {\n\
+  transition: transform var(--fx-dur) var(--fx-ease), opacity var(--fx-dur) var(--fx-ease);\n\
+}\n\
+:root.fourchanx-animations.fx-hover-lift .fileThumb:hover img:not([data-expanded]),\n\
+:root.fourchanx-animations.fx-hover-lift .catalog-thread:hover .catalog-thumb {\n\
+  transform: scale(1.03);\n\
+}\n\
+/* Catalog cards. */\n\
+:root.fourchanx-animations .catalog-thread {\n\
+  transition: transform var(--fx-dur) var(--fx-ease), box-shadow var(--fx-dur) var(--fx-ease);\n\
+}\n\
+:root.fourchanx-animations.fx-hover-lift .catalog-thread:hover {\n\
+  transform: translateY(-2px);\n\
+}\n\
+/* Expanded images ease open instead of snapping. */\n\
+:root.fourchanx-animations .fileThumb > img[data-expanded] {\n\
+  animation: fx-fade-in var(--fx-dur) var(--fx-ease) both;\n\
+}\n\
+/* Header auto-hide already transitions; keep it on the shared curve. */\n\
+:root.fourchanx-animations #header-bar {\n\
+  transition: transform var(--fx-dur) var(--fx-ease), opacity var(--fx-dur) var(--fx-ease), background-color var(--fx-dur) var(--fx-ease);\n\
+}\n\
+/* Quote-preview highlight gets a pulse rather than a hard outline. */\n\
+:root.fourchanx-animations .qphl {\n\
+  animation: fx-highlight-pulse calc(var(--fx-slow) * 3) var(--fx-ease) both;\n\
+}\n\
+/* Updater activity. */\n\
+:root.fourchanx-animations #update-timer.loading::before,\n\
+:root.fourchanx-animations .fa-spinner {\n\
+  display: inline-block;\n\
+  animation: fx-spin 900ms linear infinite;\n\
+}\n\
+/* Newly marked-unread line. */\n\
+:root.fourchanx-animations .unread-line {\n\
+  transition: border-color var(--fx-slow) var(--fx-ease);\n\
+}\n\
+/* Hidden-post stubs collapse smoothly. */\n\
+:root.fourchanx-animations .stub {\n\
+  transition: opacity var(--fx-fast) var(--fx-ease);\n\
+}\n\
+/* ============================ Accessibility ============================ */\n\
+/*\n\
+ * Honour the OS \"reduce motion\" setting unless the user has explicitly asked\n\
+ * for motion anyway. Transitions are kept but shortened; keyframes are dropped.\n\
+ */\n\
+@media (prefers-reduced-motion: reduce) {\n\
+  :root.fourchanx-animations:not(.fx-force-motion) {\n\
+    --fx-fast: 1ms;\n\
+    --fx-dur:  1ms;\n\
+    --fx-slow: 1ms;\n\
+  }\n\
+  :root.fourchanx-animations:not(.fx-force-motion) *,\n\
+  :root.fourchanx-animations:not(.fx-force-motion) *::before,\n\
+  :root.fourchanx-animations:not(.fx-force-motion) *::after {\n\
+    animation-duration: 1ms !important;\n\
+    animation-iteration-count: 1 !important;\n\
+    transition-duration: 1ms !important;\n\
+    scroll-behavior: auto !important;\n\
+  }\n\
+}\n\
+/* ============================ Dossier motion ============================ */\n\
+/*\n\
+ * Extra keyframes for the Dossier Declassified look and the navigation extras.\n\
+ * Same gate as everything above: nothing here runs without\n\
+ * `fourchanx-animations`, and the reduced-motion block at the end still wins.\n\
+ */\n\
+@keyframes fx-stamp-in {\n\
+  0%   { opacity: 0; transform: scale(1.16) rotate(-1.5deg); }\n\
+  55%  { opacity: 1; transform: scale(.985) rotate(.25deg); }\n\
+  100% { opacity: 1; transform: none; }\n\
+}\n\
+@keyframes fx-stamp-thud {\n\
+  0%   { opacity: 0;  transform: rotate(-8deg) scale(1.7); }\n\
+  65%  { opacity: .8; transform: rotate(-8deg) scale(.94); }\n\
+  100% { opacity: .7; transform: rotate(-8deg) scale(1); }\n\
+}\n\
+@keyframes fx-reveal {\n\
+  from { opacity: 0; transform: translateY(10px); }\n\
+  to   { opacity: 1; transform: none; }\n\
+}\n\
+@keyframes fx-scan {\n\
+  from { transform: translateY(-6px); opacity: 1; }\n\
+  85%  { opacity: 1; }\n\
+  to   { transform: translateY(100vh); opacity: 0; }\n\
+}\n\
+@keyframes fx-blink {\n\
+  0%, 49%   { opacity: 1; }\n\
+  50%, 100% { opacity: 0; }\n\
+}\n\
+@keyframes fx-pulse {\n\
+  0%, 100% { transform: scale(1);    opacity: 1; }\n\
+  50%      { transform: scale(1.45); opacity: .45; }\n\
+}\n\
+/* New entries are stamped in rather than faded in. */\n\
+:root.fourchanx-animations.rp-dossier .fx-new-post {\n\
+  animation: fx-stamp-in var(--fx-slow) var(--fx-lift) both;\n\
+}\n\
+/* Staggered reveal of the first screen of posts or catalog cards on load.\n\
+   Theme.reveal sets --fx-i per node and removes the class once it has played. */\n\
+:root.fourchanx-animations .fx-reveal {\n\
+  animation: fx-reveal var(--fx-slow) var(--fx-ease) both;\n\
+  animation-delay: calc(var(--fx-i, 0) * 45ms);\n\
+}\n\
+/* Variant flip: a scanline runs down the page. */\n\
+:root.fourchanx-animations #rp-scan {\n\
+  animation: fx-scan 720ms cubic-bezier(.4, 0, .2, 1) both;\n\
+}\n\
+/* Case file header: the panel slides in and the stamp lands on it. */\n\
+:root.fourchanx-animations #rp-dossier {\n\
+  animation: fx-reveal var(--fx-slow) var(--fx-ease) both;\n\
+}\n\
+:root.fourchanx-animations #rp-dossier .rp-stamp {\n\
+  animation: fx-stamp-thud 560ms var(--fx-lift) both;\n\
+  animation-delay: 220ms;\n\
+}\n\
+:root.fourchanx-animations #rp-dossier .rp-tag::after {\n\
+  animation: fx-blink 1.1s steps(1) infinite;\n\
+}\n\
+/* Redaction bars wipe open under the cursor. */\n\
+:root.fourchanx-animations.rp-dossier s,\n\
+:root.fourchanx-animations.rp-dossier .spoiler {\n\
+  transition:\n\
+    background-size var(--fx-slow) var(--fx-ease),\n\
+    color var(--fx-dur) var(--fx-ease);\n\
+}\n\
+/* Spotlight: neighbours dim smoothly. */\n\
+:root.fourchanx-animations.rp-spotlight $site$postContainer {\n\
+  transition: opacity var(--fx-dur) var(--fx-ease);\n\
+}\n\
+/* Header shortcuts get a sliding underline in the dossier look. */\n\
+:root.fourchanx-animations.rp-dossier #shortcuts .shortcut > a::after {\n\
+  content: \"\";\n\
+  position: absolute;\n\
+  left: 0;\n\
+  right: 0;\n\
+  bottom: -3px;\n\
+  height: 1px;\n\
+  background: var(--rp-accent);\n\
+  transform: scaleX(0);\n\
+  transform-origin: left center;\n\
+  transition: transform var(--fx-dur) var(--fx-ease);\n\
+}\n\
+:root.fourchanx-animations.rp-dossier #shortcuts .shortcut > a:hover::after {\n\
+  transform: scaleX(1);\n\
+}\n\
+/* Live dot beside the updater countdown while it is ticking. */\n\
+:root.fourchanx-animations.rp-theme #update-timer:not(.empty):not(.loading)::before {\n\
+  content: \"\";\n\
+  display: inline-block;\n\
+  width: 6px;\n\
+  height: 6px;\n\
+  margin-right: 6px;\n\
+  border-radius: 50%;\n\
+  vertical-align: middle;\n\
+  background: var(--rp-foam);\n\
+  animation: fx-pulse 2.2s ease-in-out infinite;\n\
+}\n\
+/* Redaction toggles fade rather than snap. */\n\
+:root.fourchanx-animations .postMessage,\n\
+:root.fourchanx-animations .postInfo .name,\n\
+:root.fourchanx-animations .postInfo .subject,\n\
+:root.fourchanx-animations .fileText,\n\
+:root.fourchanx-animations .fileThumb img,\n\
+:root.fourchanx-animations .catalog-thumb {\n\
+  transition:\n\
+    color var(--fx-dur) var(--fx-ease),\n\
+    background-color var(--fx-dur) var(--fx-ease),\n\
+    filter var(--fx-dur) var(--fx-ease);\n\
+}\n\
 /* Link Title Favicons */\n\
 .linkify.audio::before {\n\
   content: \"\";\n\
@@ -4702,6 +7473,816 @@ a:only-of-type > .remove {\n\
     -moz-text-decoration-style: dashed;\n\
     text-decoration-style: dashed;\n\
     border-bottom: none;\n\
+  }\n\
+}\n",
+
+// DM Mono, kept apart from the board bundle so the 4chan.org site pages can
+// load it without the script carrying the font data twice.
+fonts:
+"/* DM Mono, Copyright 2020 The DM Mono Project Authors (https://www.github.com/googlefonts/dm-mono), SIL Open Font License 1.1 */\n\
+@font-face {\n\
+  font-family: \"DM Mono\";\n\
+  src: url('data:font/woff2;base64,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') format('woff2');\n\
+  font-weight: 400;\n\
+  font-style: normal;\n\
+  font-display: swap;\n\
+}\n\
+@font-face {\n\
+  font-family: \"DM Mono\";\n\
+  src: url('data:font/woff2;base64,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') format('woff2');\n\
+  font-weight: 500;\n\
+  font-style: normal;\n\
+  font-display: swap;\n\
+}\n\
+@font-face {\n\
+  font-family: \"DM Mono\";\n\
+  src: url('data:font/woff2;base64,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') format('woff2');\n\
+  font-weight: 400;\n\
+  font-style: italic;\n\
+  font-display: swap;\n\
+}\n",
+
+// The 4chan.org site pages: front page, FAQ, rules, news, pass, and the rest.
+home:
+"/*\n\
+ * Palette for the Rose-chan themes, shared by the board stylesheet\n\
+ * (rose-pine.css) and the 4chan.org site stylesheet (home.css). Six variants\n\
+ * in three families: `rose-pine-dawn` / `rose-pine`, `gruvpine-light` /\n\
+ * `gruvpine`, and the site's own `retro-yotsuba` / `retro-yotsuba-b` (cream\n\
+ * and blue). Every variant sets the same --rp-* custom properties on <html>;\n\
+ * the accent classes at the end pick which of them --rp-accent points at.\n\
+ */\n\
+/* ============================ Palette ============================ */\n\
+:root.rose-pine {\n\
+  --rp-base:            #191724;\n\
+  --rp-surface:         #1f1d2e;\n\
+  --rp-overlay:         #26233a;\n\
+  --rp-muted:           #6e6a86;\n\
+  --rp-subtle:          #908caa;\n\
+  --rp-text:            #e0def4;\n\
+  --rp-love:            #eb6f92;\n\
+  --rp-gold:            #f6c177;\n\
+  --rp-rose:            #ebbcba;\n\
+  --rp-pine:            #31748f;\n\
+  --rp-foam:            #9ccfd8;\n\
+  --rp-iris:            #c4a7e7;\n\
+  --rp-hl-low:          #21202e;\n\
+  --rp-hl-med:          #403d52;\n\
+  --rp-hl-high:         #524f67;\n\
+  --rp-shadow:          rgba(0, 0, 0, .45);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .65);\n\
+  --rp-scrim:           rgba(9, 8, 15, .72);\n\
+  --rp-glass:           rgba(31, 29, 46, .82);\n\
+  --rp-quote:           #a2c08a;\n\
+  --rp-heading:         #f6c177;\n\
+  /* Redaction bars and stamps. On the dark variant a black bar would vanish\n\
+     into the page, so the ink is the text colour instead. */\n\
+  --rp-ink:             #e0def4;\n\
+  --rp-stamp:           #eb6f92;\n\
+  --rp-grain:           .055;\n\
+  color-scheme: dark;\n\
+}\n\
+:root.rose-pine-dawn {\n\
+  --rp-base:            #faf4ed;\n\
+  --rp-surface:         #fffaf3;\n\
+  --rp-overlay:         #f2e9e1;\n\
+  --rp-muted:           #9893a5;\n\
+  --rp-subtle:          #797593;\n\
+  --rp-text:            #575279;\n\
+  --rp-love:            #b4637a;\n\
+  --rp-gold:            #ea9d34;\n\
+  --rp-rose:            #d7827e;\n\
+  --rp-pine:            #286983;\n\
+  --rp-foam:            #56949f;\n\
+  --rp-iris:            #907aa9;\n\
+  --rp-hl-low:          #f4ede8;\n\
+  --rp-hl-med:          #dfdad9;\n\
+  --rp-hl-high:         #cecacd;\n\
+  --rp-shadow:          rgba(87, 82, 121, .16);\n\
+  --rp-shadow-strong:   rgba(87, 82, 121, .28);\n\
+  --rp-scrim:           rgba(87, 82, 121, .38);\n\
+  --rp-glass:           rgba(255, 250, 243, .84);\n\
+  --rp-quote:           #5c8a55;\n\
+  /* Dawn's gold measures 2.05:1 on the cream background, unreadable as text, so\n\
+     headings use a deepened gold (4.32:1 — better, though still under the 4.5:1\n\
+     AA threshold) while --rp-gold keeps the spec value for borders and fills. */\n\
+  --rp-heading:         #9a6a16;\n\
+  --rp-ink:             #2a273f;\n\
+  --rp-stamp:           #b4637a;\n\
+  --rp-grain:           .045;\n\
+  color-scheme: light;\n\
+}\n\
+:root.gruvpine {\n\
+  --rp-base:            #25232b;\n\
+  --rp-surface:         #302d37;\n\
+  --rp-overlay:         #3a3642;\n\
+  --rp-muted:           #958b97;\n\
+  --rp-subtle:          #b1a4ac;\n\
+  --rp-text:            #e4d6be;\n\
+  --rp-love:            #eb6f92;\n\
+  --rp-gold:            #e9b86b;\n\
+  --rp-rose:            #ebbcba;\n\
+  /* A mid-dark fill, never ink: sage for success toasts and the like. */\n\
+  --rp-pine:            #427b58;\n\
+  --rp-foam:            #9ccfd8;\n\
+  --rp-iris:            #c4a7e7;\n\
+  --rp-olive:           #a7b879;\n\
+  --rp-orange:          #d99a6c;\n\
+  --rp-hl-low:          #2b2932;\n\
+  --rp-hl-med:          #48424f;\n\
+  --rp-hl-high:         #514a56;\n\
+  --rp-shadow:          rgba(0, 0, 0, .45);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .65);\n\
+  --rp-scrim:           rgba(18, 16, 22, .74);\n\
+  --rp-glass:           rgba(48, 45, 55, .84);\n\
+  --rp-quote:           #a7b879;\n\
+  --rp-heading:         #e9b86b;\n\
+  --rp-ink:             #e4d6be;\n\
+  --rp-stamp:           #eb6f92;\n\
+  --rp-grain:           .05;\n\
+  color-scheme: dark;\n\
+}\n\
+:root.gruvpine-light {\n\
+  --rp-base:            #f6eedc;\n\
+  --rp-surface:         #fbf5e8;\n\
+  --rp-overlay:         #ece1c9;\n\
+  --rp-muted:           #968b93;\n\
+  --rp-subtle:          #6e6676;\n\
+  --rp-text:            #3b3640;\n\
+  --rp-love:            #b4637a;\n\
+  /* Gruvbox gold: 4.6:1 on the cream page, so it reads as text too. */\n\
+  --rp-gold:            #b57614;\n\
+  --rp-rose:            #d7827e;\n\
+  --rp-pine:            #286983;\n\
+  --rp-foam:            #56949f;\n\
+  --rp-iris:            #907aa9;\n\
+  --rp-olive:           #6f7f2e;\n\
+  --rp-orange:          #af3a03;\n\
+  --rp-hl-low:          #f1e8d3;\n\
+  --rp-hl-med:          #e0d3b6;\n\
+  --rp-hl-high:         #d3c4a8;\n\
+  --rp-shadow:          rgba(59, 54, 64, .14);\n\
+  --rp-shadow-strong:   rgba(59, 54, 64, .26);\n\
+  --rp-scrim:           rgba(59, 54, 64, .40);\n\
+  --rp-glass:           rgba(251, 245, 232, .86);\n\
+  --rp-quote:           #6f7f2e;\n\
+  --rp-heading:         #b57614;\n\
+  --rp-ink:             #3b3640;\n\
+  --rp-stamp:           #b4637a;\n\
+  --rp-grain:           .04;\n\
+  color-scheme: light;\n\
+}\n\
+/* The site's own stylesheets, Yotsuba (cream) and Yotsuba B (blue), as\n\
+   palettes: classic maroon ink and blue links on cream, black on periwinkle.\n\
+   Both are light; they pair as a family so the toggle flips between them. */\n\
+:root.retro-yotsuba {\n\
+  --rp-base:            #ffffee;\n\
+  --rp-surface:         #f0e0d6;\n\
+  --rp-overlay:         #f5e8df;\n\
+  --rp-muted:           #80685b;\n\
+  --rp-subtle:          #70594c;\n\
+  --rp-text:            #800000;\n\
+  --rp-love:            #c00000;\n\
+  --rp-gold:            #a46a16;\n\
+  --rp-rose:            #b4637a;\n\
+  --rp-pine:            #006340;\n\
+  --rp-foam:            #117743;\n\
+  --rp-iris:            #0000ee;\n\
+  --rp-olive:           #789922;\n\
+  --rp-orange:          #c0652a;\n\
+  --rp-hl-low:          #f8efe5;\n\
+  --rp-hl-med:          #d9bfb7;\n\
+  --rp-hl-high:         #b89a8d;\n\
+  --rp-shadow:          rgba(0, 0, 0, .12);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .12);\n\
+  --rp-scrim:           rgba(0, 0, 0, .5);\n\
+  --rp-glass:           #f0e0d6;\n\
+  --rp-quote:           #789922;\n\
+  --rp-heading:         #800000;\n\
+  --rp-ink:             #800000;\n\
+  --rp-stamp:           #c00000;\n\
+  --rp-grain:           0;\n\
+  color-scheme: light;\n\
+}\n\
+:root.retro-yotsuba-b {\n\
+  --rp-base:            #eef2ff;\n\
+  --rp-surface:         #d6daf0;\n\
+  --rp-overlay:         #e4e8f7;\n\
+  --rp-muted:           #626883;\n\
+  --rp-subtle:          #535975;\n\
+  --rp-text:            #000000;\n\
+  --rp-love:            #c00000;\n\
+  --rp-gold:            #8a6417;\n\
+  --rp-rose:            #b4637a;\n\
+  --rp-pine:            #286983;\n\
+  --rp-foam:            #117743;\n\
+  --rp-iris:            #34345c;\n\
+  --rp-olive:           #789922;\n\
+  --rp-orange:          #b5541c;\n\
+  --rp-hl-low:          #e8ecfa;\n\
+  --rp-hl-med:          #b7c5d9;\n\
+  --rp-hl-high:         #8795ab;\n\
+  --rp-shadow:          rgba(0, 0, 0, .12);\n\
+  --rp-shadow-strong:   rgba(0, 0, 0, .12);\n\
+  --rp-scrim:           rgba(0, 0, 0, .5);\n\
+  --rp-glass:           #d6daf0;\n\
+  --rp-quote:           #789922;\n\
+  --rp-heading:         #0f0c5d;\n\
+  --rp-ink:             #34345c;\n\
+  --rp-stamp:           #c00000;\n\
+  --rp-grain:           0;\n\
+  color-scheme: light;\n\
+}\n\
+/* Rosé Pine has no olive; its greentext green stands in so the accent option\n\
+   means something in every variant. */\n\
+:root.rose-pine      { --rp-olive: #a2c08a; --rp-orange: #f6c177; }\n\
+:root.rose-pine-dawn { --rp-olive: #5c8a55; --rp-orange: #ea9d34; }\n\
+/* Accent is user-selectable; iris is the default. */\n\
+:root.rp-theme                { --rp-accent: var(--rp-iris); }\n\
+:root.rp-theme.rp-accent-foam { --rp-accent: var(--rp-foam); }\n\
+:root.rp-theme.rp-accent-rose { --rp-accent: var(--rp-rose); }\n\
+:root.rp-theme.rp-accent-pine { --rp-accent: var(--rp-pine); }\n\
+:root.rp-theme.rp-accent-gold { --rp-accent: var(--rp-gold); }\n\
+:root.rp-theme.rp-accent-love { --rp-accent: var(--rp-love); }\n\
+:root.rp-theme.rp-accent-olive { --rp-accent: var(--rp-olive); }\n\
+/*\n\
+ * The 4chan.org site pages, themed: the front page, FAQ, rules, news, pass,\n\
+ * press, legal, contact, feedback and the Japanese page. Loaded together with\n\
+ * palette.css by Theme.home, so every --rp-* colour below comes from there.\n\
+ * The site's own stylesheets (yui, global, and one per page) stay loaded; the\n\
+ * rules here win on specificity (:root.rp-theme is always in front) and never\n\
+ * use !important unless the site does.\n\
+ *\n\
+ * Rules that must look right while the theme is off (the switcher) are the\n\
+ * only ones not scoped to rp-theme.\n\
+ */\n\
+/* ---- Switcher (always on, so the theme can be turned on from here) ---- */\n\
+#rp-switch {\n\
+  display: flex;\n\
+  align-items: center;\n\
+  justify-content: center;\n\
+  flex-wrap: wrap;\n\
+  gap: 8px;\n\
+  margin: 6px auto 14px;\n\
+  font: 11px/1 arial, helvetica, sans-serif;\n\
+  line-height: 1;\n\
+}\n\
+#rp-switch .rp-switch-label {\n\
+  letter-spacing: .12em;\n\
+  text-transform: uppercase;\n\
+  opacity: .75;\n\
+}\n\
+#rp-switch .rp-switch-group {\n\
+  display: inline-flex;\n\
+}\n\
+#rp-switch button {\n\
+  margin: 0;\n\
+  padding: 5px 10px;\n\
+  border: 1px solid #fca;\n\
+  background: transparent;\n\
+  color: #800;\n\
+  font: inherit;\n\
+  cursor: pointer;\n\
+  white-space: nowrap;\n\
+}\n\
+#rp-switch .rp-switch-group button + button {\n\
+  border-left: none;\n\
+}\n\
+#rp-switch .rp-switch-group button:first-child {\n\
+  border-radius: 999px 0 0 999px;\n\
+  padding-left: 13px;\n\
+}\n\
+#rp-switch .rp-switch-group button:last-child {\n\
+  border-radius: 0 999px 999px 0;\n\
+  padding-right: 13px;\n\
+}\n\
+#rp-switch .rp-switch-auto {\n\
+  border-radius: 999px;\n\
+  padding: 5px 12px;\n\
+}\n\
+#rp-switch button:hover {\n\
+  background: #fed;\n\
+}\n\
+#rp-switch button.rp-on {\n\
+  background: #fca;\n\
+  font-weight: bold;\n\
+}\n\
+#rp-switch button:disabled {\n\
+  opacity: .4;\n\
+  cursor: default;\n\
+}\n\
+#rp-switch button:focus-visible {\n\
+  outline: 2px solid currentColor;\n\
+  outline-offset: 1px;\n\
+}\n\
+/* ---- Geometry, fonts and a few derived colours ---- */\n\
+:root.rp-theme {\n\
+  --rp-radius:    10px;\n\
+  --rp-radius-sm: 6px;\n\
+  --rp-font-ui:   -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", sans-serif;\n\
+  --rp-mono:      \"DM Mono\", ui-monospace, SFMono-Regular, \"SF Mono\", Menlo, Consolas, \"Liberation Mono\", monospace;\n\
+  --rp-font:      var(--rp-font-ui);\n\
+  --rp-link:      var(--rp-accent);\n\
+  background: var(--rp-base);\n\
+  color-scheme: light dark;\n\
+}\n\
+:root.rp-theme.rp-font-dm-mono {\n\
+  --rp-font: var(--rp-mono);\n\
+}\n\
+:root.rp-theme.rp-square {\n\
+  --rp-radius:    0;\n\
+  --rp-radius-sm: 0;\n\
+}\n\
+:root.rp-theme body {\n\
+  background: var(--rp-base);\n\
+  color: var(--rp-text);\n\
+  font-size: 13px;\n\
+  line-height: 1.5;\n\
+}\n\
+:root.rp-theme:not(.rp-font-board) body,\n\
+:root.rp-theme:not(.rp-font-board) input,\n\
+:root.rp-theme:not(.rp-font-board) textarea,\n\
+:root.rp-theme:not(.rp-font-board) select,\n\
+:root.rp-theme:not(.rp-font-board) button,\n\
+:root.rp-theme:not(.rp-font-board) h1 {\n\
+  font-family: var(--rp-font);\n\
+}\n\
+:root.rp-theme pre,\n\
+:root.rp-theme code,\n\
+:root.rp-theme .code {\n\
+  font-family: var(--rp-mono);\n\
+}\n\
+:root.rp-theme ::selection {\n\
+  background: var(--rp-hl-high);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme a,\n\
+:root.rp-theme a:visited,\n\
+:root.rp-theme .boxcontent a,\n\
+:root.rp-theme .boxcontent h3 a {\n\
+  color: var(--rp-link);\n\
+  text-decoration: none;\n\
+}\n\
+:root.rp-theme a:hover {\n\
+  text-decoration: underline;\n\
+  text-underline-offset: 2px;\n\
+}\n\
+:root.rp-theme hr,\n\
+:root.rp-theme .right-box hr,\n\
+:root.rp-theme .left-box hr,\n\
+:root.rp-theme .bluehr {\n\
+  border: 0;\n\
+  height: 1px;\n\
+  background: var(--rp-hl-med);\n\
+  color: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme strong,\n\
+:root.rp-theme b {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme .warning,\n\
+:root.rp-theme .redb,\n\
+:root.rp-theme .error {\n\
+  color: var(--rp-love);\n\
+}\n\
+:root.rp-theme .success {\n\
+  color: var(--rp-quote);\n\
+}\n\
+:root.rp-theme img {\n\
+  border-color: var(--rp-hl-high);\n\
+}\n\
+/* The switcher takes the theme's colours once one is on. */\n\
+:root.rp-theme #rp-switch {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #rp-switch button {\n\
+  border-color: var(--rp-hl-med);\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme #rp-switch button:hover {\n\
+  background: var(--rp-hl-low);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #rp-switch button.rp-on {\n\
+  background: var(--rp-accent);\n\
+  border-color: var(--rp-accent);\n\
+  color: var(--rp-base);\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme #rp-switch button:disabled {\n\
+  background: transparent;\n\
+  color: var(--rp-muted);\n\
+}\n\
+/* ---- Page frame ---- */\n\
+:root.rp-theme #doc {\n\
+  width: 66em;\n\
+  max-width: calc(100vw - 32px);\n\
+  min-width: 0;\n\
+  padding-bottom: 12px;\n\
+}\n\
+:root.rp-theme #hd {\n\
+  padding-top: 18px;\n\
+}\n\
+/* The logo is maroon on transparent, drawn for a cream page. On the dark\n\
+   variants it is inverted and spun back round, which keeps the clover green\n\
+   and lifts the wordmark to a readable rose. */\n\
+:root.rose-pine #logo-fp img,\n\
+:root.gruvpine #logo-fp img {\n\
+  filter: invert(1) hue-rotate(180deg) saturate(.85) brightness(1.05);\n\
+}\n\
+:root.rp-theme #logo-fp {\n\
+  margin-bottom: 4px;\n\
+}\n\
+/* ---- Boxes ---- */\n\
+:root.rp-theme .box-outer,\n\
+:root.rp-theme .top-box,\n\
+:root.rp-theme .left-box,\n\
+:root.rp-theme .right-box,\n\
+:root.rp-theme #announce {\n\
+  background: var(--rp-surface);\n\
+  color: var(--rp-text);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 1px 2px var(--rp-shadow);\n\
+  margin-bottom: 12px;\n\
+  padding-bottom: 8px;\n\
+  overflow: hidden;\n\
+}\n\
+:root.rp-theme .boxbar,\n\
+:root.rp-theme .left-box .boxbar,\n\
+:root.rp-theme .right-box .boxbar,\n\
+:root.rp-theme #announce .boxbar {\n\
+  background: var(--rp-overlay);\n\
+  color: var(--rp-heading);\n\
+  padding: 2px 12px;\n\
+  line-height: 2.2em;\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme #announce .boxbar {\n\
+  background: var(--rp-accent);\n\
+  color: var(--rp-base);\n\
+}\n\
+:root.rp-theme #announce .boxbar h2 {\n\
+  color: inherit;\n\
+}\n\
+:root.rp-theme .boxbar h2,\n\
+:root.rp-theme .boxbar h2 a {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 500;\n\
+  letter-spacing: .01em;\n\
+}\n\
+:root.rp-theme .boxcontent,\n\
+:root.rp-theme .boxcontent > ul,\n\
+:root.rp-theme .content {\n\
+  color: var(--rp-text);\n\
+  padding: 10px 12px 4px;\n\
+}\n\
+:root.rp-theme h1,\n\
+:root.rp-theme h2,\n\
+:root.rp-theme h3,\n\
+:root.rp-theme h4,\n\
+:root.rp-theme dt,\n\
+:root.rp-theme dt.first,\n\
+:root.rp-theme h1 a {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme .boxcontent dd {\n\
+  border-bottom-color: var(--rp-hl-low);\n\
+}\n\
+/* Close button: the site draws it from a red sprite. */\n\
+:root.rp-theme .closebutton,\n\
+:root.rp-theme #disclaimer-dialog .container-close {\n\
+  background: var(--rp-love) none;\n\
+  border-radius: 4px;\n\
+  width: 16px;\n\
+  height: 16px;\n\
+  margin-top: 4px;\n\
+  margin-right: 6px;\n\
+  color: var(--rp-base);\n\
+  font: 500 13px/16px var(--rp-mono);\n\
+  text-align: center;\n\
+}\n\
+:root.rp-theme .closebutton::before,\n\
+:root.rp-theme #disclaimer-dialog .container-close::before {\n\
+  content: \"\\00d7\";\n\
+}\n\
+:root.rp-theme .closebutton:hover {\n\
+  background: var(--rp-rose);\n\
+}\n\
+/* ---- Front page: boards, popular threads, stats ---- */\n\
+:root.rp-theme #boards .boxcontent {\n\
+  padding-top: 12px;\n\
+}\n\
+:root.rp-theme #boards .column {\n\
+  width: 20%;\n\
+  padding-right: 8px;\n\
+  box-sizing: border-box;\n\
+}\n\
+:root.rp-theme #boards h3 {\n\
+  color: var(--rp-heading);\n\
+  text-decoration-color: var(--rp-hl-high);\n\
+  text-underline-offset: 3px;\n\
+}\n\
+:root.rp-theme #boards ul {\n\
+  margin: 2px 0 12px;\n\
+}\n\
+:root.rp-theme #boards a {\n\
+  color: var(--rp-text);\n\
+  text-decoration: none;\n\
+}\n\
+:root.rp-theme #boards a:hover {\n\
+  color: var(--rp-accent);\n\
+  text-decoration: underline;\n\
+}\n\
+:root.rp-theme #boards a.boardlink:empty {\n\
+  display: none;\n\
+}\n\
+:root.rp-theme #filter-btn,\n\
+:root.rp-theme #opts-btn {\n\
+  color: var(--rp-subtle);\n\
+  padding-right: 12px;\n\
+  font-size: 11px;\n\
+}\n\
+:root.rp-theme #filter-btn:hover,\n\
+:root.rp-theme #opts-btn:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme .c-thread {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  margin: 6px 4px 8px;\n\
+  padding: 8px 0 6px;\n\
+  box-sizing: border-box;\n\
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;\n\
+}\n\
+:root.rp-theme.fx-hover-lift .c-thread:hover {\n\
+  transform: translateY(-2px);\n\
+  border-color: var(--rp-accent);\n\
+  box-shadow: 0 6px 18px var(--rp-shadow);\n\
+}\n\
+:root.rp-theme .c-board {\n\
+  color: var(--rp-heading);\n\
+  font-weight: 500;\n\
+}\n\
+:root.rp-theme .c-thread img {\n\
+  border: 1px solid var(--rp-hl-high);\n\
+  border-radius: 4px;\n\
+}\n\
+:root.rp-theme .c-teaser {\n\
+  color: var(--rp-subtle);\n\
+  font-size: 12px;\n\
+}\n\
+:root.rp-theme .c-teaser b {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme .stat-cell {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme .stat-cell b {\n\
+  color: var(--rp-heading);\n\
+}\n\
+/* Filter / options popup menu on the front page. */\n\
+:root.rp-theme #fp-menu {\n\
+  background: var(--rp-surface);\n\
+  color: var(--rp-text);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  box-shadow: 0 8px 24px var(--rp-shadow-strong);\n\
+}\n\
+:root.rp-theme #fp-menu li:hover {\n\
+  background: var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme #fp-menu .fp-menu-sel {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #fp-menu .fp-menu-sep {\n\
+  border-bottom-color: var(--rp-hl-med);\n\
+}\n\
+/* Disclaimer dialog (NSFW boards) and its backdrop. */\n\
+:root.rp-theme #disclaimer-dialog {\n\
+  background: var(--rp-surface);\n\
+  color: var(--rp-text);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 16px 40px var(--rp-shadow-strong);\n\
+  overflow: hidden;\n\
+}\n\
+:root.rp-theme #disclaimer-dialog .hd {\n\
+  background: var(--rp-overlay);\n\
+  color: var(--rp-heading);\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+  padding-left: 12px;\n\
+}\n\
+:root.rp-theme #disclaimer-dialog .bd {\n\
+  padding: 12px;\n\
+}\n\
+:root.rp-theme #backdrop,\n\
+:root.rp-theme #modal-bg {\n\
+  background-color: var(--rp-scrim);\n\
+}\n\
+:root.rp-theme .disclaimer-footer button,\n\
+:root.rp-theme .button-group button,\n\
+:root.rp-theme button.submit-button,\n\
+:root.rp-theme #form-submit {\n\
+  background: var(--rp-accent);\n\
+  color: var(--rp-base);\n\
+  border: 1px solid var(--rp-accent);\n\
+  border-radius: 999px;\n\
+  padding: 6px 16px;\n\
+  font: 500 12px/1.2 var(--rp-font);\n\
+  cursor: pointer;\n\
+}\n\
+:root.rp-theme .disclaimer-footer button:hover,\n\
+:root.rp-theme button.submit-button:hover,\n\
+:root.rp-theme #form-submit:hover {\n\
+  filter: brightness(1.08);\n\
+}\n\
+/* ---- Forms (pass, feedback) ---- */\n\
+:root.rp-theme input[type=text],\n\
+:root.rp-theme input[type=password],\n\
+:root.rp-theme input[type=email],\n\
+:root.rp-theme input:not([type]),\n\
+:root.rp-theme textarea,\n\
+:root.rp-theme select {\n\
+  background: var(--rp-base);\n\
+  color: var(--rp-text);\n\
+  border: 1px solid var(--rp-hl-high);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  padding: 4px 8px;\n\
+  font-family: var(--rp-font);\n\
+  font-size: 13px;\n\
+}\n\
+:root.rp-theme input[type=text]:focus,\n\
+:root.rp-theme input[type=password]:focus,\n\
+:root.rp-theme input[type=email]:focus,\n\
+:root.rp-theme input:not([type]):focus,\n\
+:root.rp-theme textarea:focus,\n\
+:root.rp-theme select:focus {\n\
+  outline: none;\n\
+  border-color: var(--rp-accent) !important;\n\
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rp-accent) 30%, transparent);\n\
+}\n\
+:root.rp-theme label {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme legend {\n\
+  color: var(--rp-heading);\n\
+}\n\
+/* ---- News ---- */\n\
+:root.rp-theme .content h3 {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-heading);\n\
+  padding: 8px 12px;\n\
+}\n\
+:root.rp-theme .content h3 .newssub {\n\
+  color: var(--rp-subtle);\n\
+  font-weight: normal;\n\
+}\n\
+:root.rp-theme .permalink a {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme .content img,\n\
+:root.rp-theme .content a img {\n\
+  border: 1px solid var(--rp-hl-high);\n\
+  border-radius: 4px;\n\
+}\n\
+:root.rp-theme blockquote {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+/* ---- Press, legal, contact, Japanese ---- */\n\
+:root.rp-theme .postblock {\n\
+  background: var(--rp-overlay);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius-sm);\n\
+  color: var(--rp-heading);\n\
+}\n\
+:root.rp-theme .morelink {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+:root.rp-theme span.trip {\n\
+  color: var(--rp-quote);\n\
+}\n\
+/* ---- Feedback page (its own layout: header / #form / footer) ---- */\n\
+:root.rp-theme #title {\n\
+  color: var(--rp-heading);\n\
+  letter-spacing: 0;\n\
+}\n\
+:root.rp-theme #form {\n\
+  background: var(--rp-surface);\n\
+  color: var(--rp-text);\n\
+  border: 1px solid var(--rp-hl-med);\n\
+  border-radius: var(--rp-radius);\n\
+  box-shadow: 0 1px 2px var(--rp-shadow);\n\
+  overflow: hidden;\n\
+}\n\
+:root.rp-theme #form h2 {\n\
+  background: var(--rp-overlay);\n\
+  border-bottom: 1px solid var(--rp-hl-med);\n\
+  color: var(--rp-heading);\n\
+}\n\
+:root.rp-theme #form input[type=text],\n\
+:root.rp-theme #form textarea {\n\
+  box-sizing: border-box;\n\
+}\n\
+:root.rp-theme input,\n\
+:root.rp-theme select {\n\
+  height: auto;\n\
+}\n\
+:root.rp-theme header #rp-switch {\n\
+  margin-top: 14px;\n\
+}\n\
+/* ---- Footer tabs and copyright (both layouts) ---- */\n\
+:root.rp-theme #ft ul,\n\
+:root.rp-theme footer {\n\
+  border-top: 1px solid var(--rp-hl-med);\n\
+}\n\
+:root.rp-theme #ft li,\n\
+:root.rp-theme footer li {\n\
+  background: var(--rp-overlay);\n\
+  border-color: var(--rp-hl-med);\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #ft li.first,\n\
+:root.rp-theme footer li:first-child {\n\
+  border-radius: 0 0 0 var(--rp-radius-sm);\n\
+}\n\
+:root.rp-theme #ft li:last-child,\n\
+:root.rp-theme footer li:last-child {\n\
+  border-radius: 0 0 var(--rp-radius-sm) 0;\n\
+}\n\
+:root.rp-theme #ft li a,\n\
+:root.rp-theme footer li a {\n\
+  color: var(--rp-text);\n\
+}\n\
+:root.rp-theme #ft li a:hover,\n\
+:root.rp-theme footer li a:hover {\n\
+  color: var(--rp-accent);\n\
+}\n\
+:root.rp-theme #ft li.current,\n\
+:root.rp-theme #ft li.fill,\n\
+:root.rp-theme .current-page {\n\
+  background: var(--rp-base);\n\
+  color: var(--rp-text);\n\
+  border-top-color: var(--rp-base);\n\
+}\n\
+:root.rp-theme #copyright {\n\
+  color: var(--rp-muted);\n\
+}\n\
+:root.rp-theme #copyright a {\n\
+  color: var(--rp-subtle);\n\
+}\n\
+/* ---- Scanline when the variant flips (see Theme.sweep) ---- */\n\
+#rp-scan {\n\
+  position: fixed;\n\
+  top: 0;\n\
+  left: 0;\n\
+  right: 0;\n\
+  height: 3px;\n\
+  z-index: 200;\n\
+  pointer-events: none;\n\
+  background: var(--rp-accent, #c4a7e7);\n\
+  box-shadow: 0 0 18px 3px color-mix(in srgb, var(--rp-accent, #c4a7e7) 55%, transparent);\n\
+}\n\
+#rp-scan::after {\n\
+  content: \"\";\n\
+  position: absolute;\n\
+  left: 0;\n\
+  right: 0;\n\
+  bottom: 100%;\n\
+  height: 90px;\n\
+  background: linear-gradient(to top, color-mix(in srgb, var(--rp-accent, #c4a7e7) 22%, transparent), transparent);\n\
+}\n\
+@keyframes fx-scan {\n\
+  from { transform: translateY(-6px); opacity: 1; }\n\
+  85%  { opacity: 1; }\n\
+  to   { transform: translateY(100vh); opacity: 0; }\n\
+}\n\
+:root.fourchanx-animations #rp-scan {\n\
+  animation: fx-scan 720ms cubic-bezier(.4, 0, .2, 1) both;\n\
+}\n\
+@media (prefers-reduced-motion: reduce) {\n\
+  :root.fourchanx-animations:not(.fx-force-motion) #rp-scan {\n\
+    animation: none;\n\
+  }\n\
+}\n\
+/* ---- Narrow screens ---- */\n\
+@media all and (max-width: 760px) {\n\
+  :root.rp-theme #doc {\n\
+    width: auto;\n\
+    max-width: none;\n\
+    padding: 0 10px 12px;\n\
+  }\n\
+  :root.rp-theme #boards .column {\n\
+    width: 50%;\n\
+  }\n\
+  :root.rp-theme #ft li,\n\
+  :root.rp-theme footer li {\n\
+    border-radius: 0;\n\
   }\n\
 }\n",
 
@@ -6156,7 +9737,7 @@ DataBoard = (function() {
     bind = function(fn, me){ return function(){ return fn.apply(me, arguments); }; };
 
   DataBoard = (function() {
-    DataBoard.keys = ['hiddenThreads', 'hiddenPosts', 'lastReadPosts', 'yourPosts', 'watchedThreads', 'watcherLastModified', 'customTitles'];
+    DataBoard.keys = ['hiddenThreads', 'hiddenPosts', 'lastReadPosts', 'yourPosts', 'watchedThreads', 'watcherLastModified', 'customTitles', 'pinnedPosts'];
 
     function DataBoard(key1, sync, dontClean) {
       var init;
@@ -8073,7 +11654,8 @@ SW = {};
 }).call(this);
 
 (function() {
-  var slice = [].slice;
+  var indexOf = [].indexOf || function(item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; },
+    slice = [].slice;
 
   SW.yotsuba = {
     isOPContainerThread: false,
@@ -8240,7 +11822,7 @@ SW = {};
     regexp: {
       quotelink: /^https?:\/\/boards\.4chan(?:nel)?\.org\/+([^\/]+)\/+thread\/+(\d+)(?:[\/?][^#]*)?(?:#p(\d+))?$/,
       quotelinkHTML: /<a [^>]*\bhref="(?:(?:\/\/boards\.4chan(?:nel)?\.org)?\/([^\/]+)\/thread\/)?(\d+)?(?:#p(\d+))?"/g,
-      pass: /^https?:\/\/www\.4chan(?:nel)?\.org\/+pass(?:$|[?#])/,
+      pass: /^https?:\/\/(?:www\.)?4chan(?:nel)?\.org\/+pass(?:$|[?#])/,
       captcha: /^https?:\/\/sys\.4chan(?:nel)?\.org\/+captcha(?:$|[?#])/
     },
     bgColoredEl: function() {
@@ -8260,9 +11842,10 @@ SW = {};
       var ref;
       return ((ref = g.VIEW) === 'index' || ref === 'thread') && !$('.board + *');
     },
+    sitePages: ['4chan.org', '4channel.org', 'www.4chan.org', 'www.4channel.org'],
     isBoardlessPage: function(url) {
       var ref;
-      return (ref = url.hostname) === 'www.4chan.org' || ref === 'www.4channel.org';
+      return ref = url.hostname, indexOf.call(SW.yotsuba.sitePages, ref) >= 0;
     },
     isAuxiliaryPage: function(url) {
       var ref;
@@ -8274,8 +11857,11 @@ SW = {};
     initAuxiliary: function() {
       var match, pathname;
       switch (location.hostname) {
+        case '4chan.org':
+        case '4channel.org':
         case 'www.4chan.org':
         case 'www.4channel.org':
+          Theme.home.init();
           if (SW.yotsuba.regexp.pass.test(location.href)) {
             PassMessage.init();
           } else {
@@ -10567,6 +14153,369 @@ BoardConfig = (function() {
 
 }).call(this);
 
+CommandPalette = (function() {
+  var CommandPalette;
+
+  CommandPalette = {
+    limit: 14,
+    init: function() {
+      var link;
+      if (!Conf['Command Palette']) {
+        return;
+      }
+      if (typeof Header !== "undefined" && Header !== null ? Header.addShortcut : void 0) {
+        link = $.el('a', {
+          className: 'palette-link fa fa-terminal',
+          textContent: 'Palette',
+          title: "Command palette (" + (Conf['Command palette'] || 'no keybind') + ")",
+          href: 'javascript:;'
+        });
+        $.on(link, 'click', CommandPalette.toggle);
+        return Header.addShortcut('palette', link, 815);
+      }
+    },
+    build: function() {
+      var el;
+      el = CommandPalette.el = $.el('div', {
+        id: 'cmd-palette',
+        hidden: true
+      });
+      $.extend(el, {innerHTML: "<div class=\"cmd-box\"><div class=\"cmd-input-row\"><i class=\"fa fa-terminal\" aria-hidden=\"true\"></i><input class=\"field cmd-input\" type=\"text\" placeholder=\"Type a command, a board, a thread or &gt;&gt;No.\" spellcheck=\"false\" autocomplete=\"off\"><kbd>Esc</kbd></div><ul class=\"cmd-list\"></ul><div class=\"cmd-hint\">&uarr;&darr; move &middot; Enter run &middot; / boards &middot; &gt;&gt; post</div></div>"});
+      CommandPalette.input = $('.cmd-input', el);
+      CommandPalette.list = $('.cmd-list', el);
+      $.on(CommandPalette.input, 'input', CommandPalette.render);
+      $.on(CommandPalette.input, 'keydown', CommandPalette.onKey);
+      $.on(el, 'click', function(e) {
+        if (e.target === el) {
+          return CommandPalette.close();
+        }
+      });
+      $.on(el, 'click', function(e) {
+        var li;
+        if (!(li = $.x('ancestor-or-self::li', e.target))) {
+          return;
+        }
+        return CommandPalette.run(+li.dataset.index);
+      });
+      return $.add(d.body, el);
+    },
+    toggle: function() {
+      if (CommandPalette.el && !CommandPalette.el.hidden) {
+        return CommandPalette.close();
+      } else {
+        return CommandPalette.open();
+      }
+    },
+    open: function() {
+      if (!CommandPalette.el) {
+        CommandPalette.build();
+      }
+      CommandPalette.items = CommandPalette.collect();
+      CommandPalette.el.hidden = false;
+      CommandPalette.input.value = '';
+      CommandPalette.render();
+      return CommandPalette.input.focus();
+    },
+    close: function() {
+      if (!CommandPalette.el) {
+        return;
+      }
+      CommandPalette.el.hidden = true;
+      return CommandPalette.input.blur();
+    },
+    onKey: function(e) {
+      switch (e.keyCode) {
+        case 27:
+          CommandPalette.close();
+          break;
+        case 13:
+          CommandPalette.run(CommandPalette.selected);
+          break;
+        case 38:
+          CommandPalette.move(-1);
+          break;
+        case 40:
+          CommandPalette.move(+1);
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      return e.stopPropagation();
+    },
+    collect: function() {
+      var add, board, boardID, data, fam, family, fn, fn1, fn2, format, go, items, k, label, len, len1, len2, look, name, o, p, ref, ref1, ref2, ref3, ref4, ref5, ref6, section, thread, threadID, variant, watched;
+      items = [];
+      add = function(label, hint, run, kind) {
+        if (kind == null) {
+          kind = 'action';
+        }
+        return items.push({
+          label: label,
+          hint: hint,
+          run: run,
+          kind: kind
+        });
+      };
+      go = function(url) {
+        return function() {
+          return location.href = url;
+        };
+      };
+      if (Theme.enabled()) {
+        family = Theme.familyOf(Theme.current());
+        add("Switch to " + (Theme.isDark(Theme.current()) ? family.lightName : family.darkName), 'theme', Theme.toggleVariant);
+      }
+      fn = function(name) {
+        return add(label, 'preset', (function() {
+          return Theme.applyPreset(name);
+        }));
+      };
+      for (name in Theme.presets) {
+        label = (function() {
+          var ref;
+          switch (false) {
+            case name !== 'off':
+              return 'Theme off';
+            default:
+              ref = name.slice(0, 5) === 'gruv-' ? ['Gruvpine', name.split('-')[1], name.split('-')[2]] : ['Rosé Pine', name.split('-')[0], name.split('-')[1]], fam = ref[0], look = ref[1], variant = ref[2];
+              return "Theme: " + fam + " " + (look[0].toUpperCase() + look.slice(1)) + " " + (variant[0].toUpperCase() + variant.slice(1));
+          }
+        })();
+        fn(name);
+      }
+      add('Toggle redaction', 'privacy', Theme.redact.toggle);
+      if (Conf['Blur Thumbnails'] != null) {
+        add((Conf['Blur Thumbnails'] ? 'Unblur thumbnails' : 'Blur thumbnails'), 'privacy', BlurThumbs.toggle);
+      }
+      ref = Settings.sections;
+      fn1 = function(section) {
+        return add("Settings: " + section.title, 'settings', (function() {
+          return Settings.open(section.title);
+        }));
+      };
+      for (k = 0, len = ref.length; k < len; k++) {
+        section = ref[k];
+        fn1(section);
+      }
+      if (g.BOARD) {
+        add("Catalog of /" + g.BOARD.ID + "/", 'go', go(location.origin + "/" + g.BOARD.ID + "/catalog"));
+        add("Index of /" + g.BOARD.ID + "/", 'go', go(location.origin + "/" + g.BOARD.ID + "/"));
+      }
+      if (g.VIEW === 'thread') {
+        if (ThreadSearch.el) {
+          add('Search this thread', 'thread', ThreadSearch.open);
+        }
+        if (typeof ExportLink.thread === "function" ? ExportLink.thread() : void 0) {
+          ref1 = [['Markdown', 'md'], ['JSON', 'json'], ['HTML', 'html']];
+          fn2 = function(label, format) {
+            return add("Export thread as " + label, 'thread', (function() {
+              return ExportLink.save(format);
+            }));
+          };
+          for (o = 0, len1 = ref1.length; o < len1; o++) {
+            ref2 = ref1[o], label = ref2[0], format = ref2[1];
+            fn2(label, format);
+          }
+        }
+        if (ThreadUpdater.enabled) {
+          add('Update thread', 'thread', ThreadUpdater.update);
+        }
+        if (ThreadWatcher.enabled && (thread = g.threads.get(g.BOARD.ID + "." + g.THREADID))) {
+          watched = !!ThreadWatcher.db.get({
+            boardID: g.BOARD.ID,
+            threadID: g.THREADID
+          });
+          add((watched ? 'Unwatch thread' : 'Watch thread'), 'thread', (function() {
+            return ThreadWatcher.toggle(thread, true);
+          }));
+        }
+        if (Unread.lastReadPost != null) {
+          add('Mark all unread', 'thread', Unread.reset);
+        }
+      }
+      if (Gallery.enabled) {
+        add('Open gallery', 'images', Gallery.cb.toggle);
+      }
+      if (ImageExpand.enabled) {
+        add('Expand all images', 'images', ImageExpand.cb.toggleAll);
+      }
+      if (ThreadWatcher.enabled) {
+        add('Toggle thread watcher', 'panels', ThreadWatcher.toggleWatcher);
+      }
+      if (Pins.db) {
+        add('Pinned posts', 'panels', Pins.togglePanel);
+      }
+      add('Toggle header auto-hide', 'header', Header.toggleBarVisibility);
+      if (Conf['Custom Board Navigation']) {
+        add('Toggle board list', 'header', Header.toggleBoardList);
+      }
+      if (ThreadWatcher.db) {
+        ref3 = ThreadWatcher.getAll();
+        for (p = 0, len2 = ref3.length; p < len2; p++) {
+          ref4 = ref3[p], boardID = ref4.boardID, threadID = ref4.threadID, data = ref4.data;
+          label = data.excerpt || ("/" + boardID + "/ - No." + threadID);
+          add(label, 'watched', go(location.origin + "/" + boardID + "/thread/" + threadID), 'thread');
+        }
+      }
+      ref6 = ((ref5 = Conf['boardConfig']) != null ? ref5.boards : void 0) || {};
+      for (boardID in ref6) {
+        board = ref6[boardID];
+        add("/" + boardID + "/ " + (board.title || ''), 'board', go(location.origin + "/" + boardID + "/"), 'board');
+      }
+      return items;
+    },
+    score: function(query, label) {
+      var ch, i, j, k, l, len, prev, q, score;
+      q = query.toLowerCase();
+      l = label.toLowerCase();
+      if (!q) {
+        return 1;
+      }
+      i = 0;
+      score = 0;
+      prev = -2;
+      for (k = 0, len = q.length; k < len; k++) {
+        ch = q[k];
+        j = l.indexOf(ch, i);
+        if (j === -1) {
+          return null;
+        }
+        if (j === prev + 1) {
+          score += 3;
+        }
+        if (j === 0 || /[\s\/\-:]/.test(l[j - 1] || ' ')) {
+          score += 2;
+        }
+        score += 1;
+        score -= (j - i) * 0.05;
+        prev = j;
+        i = j + 1;
+      }
+      return score + (l.indexOf(q) === 0 ? 6 : l.indexOf(q) !== -1 ? 3 : 0);
+    },
+    filter: function(query) {
+      var item, items, k, len, len1, m, o, post, postID, ref, result, results, s, scored, x;
+      items = CommandPalette.items;
+      if ((m = query.match(/^>>?(\d{3,})$/))) {
+        postID = +m[1];
+        result = [];
+        if (g.VIEW === 'thread' && (post = g.posts.get(g.BOARD.ID + "." + postID))) {
+          result.push({
+            label: "Jump to No." + postID,
+            hint: 'post',
+            kind: 'action',
+            run: function() {
+              return Header.scrollTo(post.nodes.root);
+            }
+          });
+        } else if (g.BOARD) {
+          result.push({
+            label: "Open No." + postID + " on /" + g.BOARD.ID + "/",
+            hint: 'post',
+            kind: 'action',
+            run: function() {
+              return location.href = location.origin + "/" + g.BOARD.ID + "/thread/" + postID;
+            }
+          });
+        }
+        return result;
+      }
+      if (query[0] === '/') {
+        items = (function() {
+          var k, len, results;
+          results = [];
+          for (k = 0, len = items.length; k < len; k++) {
+            item = items[k];
+            if (item.kind === 'board') {
+              results.push(item);
+            }
+          }
+          return results;
+        })();
+        query = query.replace(/^\/+/, '').replace(/\/+$/, '');
+      }
+      scored = [];
+      for (k = 0, len = items.length; k < len; k++) {
+        item = items[k];
+        s = CommandPalette.score(query, item.label);
+        if (s != null) {
+          scored.push({
+            item: item,
+            s: s
+          });
+        }
+      }
+      scored.sort(function(a, b) {
+        return b.s - a.s;
+      });
+      ref = scored.slice(0, CommandPalette.limit);
+      results = [];
+      for (o = 0, len1 = ref.length; o < len1; o++) {
+        x = ref[o];
+        results.push(x.item);
+      }
+      return results;
+    },
+    render: function() {
+      var i, item, k, len, li, list, query, shown;
+      query = CommandPalette.input.value.trim();
+      shown = CommandPalette.shown = CommandPalette.filter(query);
+      list = CommandPalette.list;
+      $.rmAll(list);
+      for (i = k = 0, len = shown.length; k < len; i = ++k) {
+        item = shown[i];
+        li = $.el('li', {
+          className: "cmd-item cmd-" + item.kind
+        });
+        li.dataset.index = i;
+        $.extend(li, {innerHTML: "<span class=\"cmd-label\">" + E(item.label) + "</span><span class=\"cmd-hint-tag\">" + E(item.hint) + "</span>"});
+        $.add(list, li);
+      }
+      if (!shown.length) {
+        $.add(list, $.el('li', {
+          className: 'cmd-empty',
+          textContent: 'No matches'
+        }));
+      }
+      return CommandPalette.select(0);
+    },
+    select: function(i) {
+      var j, k, len, li, ref;
+      CommandPalette.selected = i;
+      ref = $$('.cmd-item', CommandPalette.list);
+      for (j = k = 0, len = ref.length; k < len; j = ++k) {
+        li = ref[j];
+        li.classList.toggle('selected', j === i);
+        if (j === i) {
+          li.scrollIntoView({
+            block: 'nearest'
+          });
+        }
+      }
+    },
+    move: function(dir) {
+      var n, ref;
+      n = ((ref = CommandPalette.shown) != null ? ref.length : void 0) || 0;
+      if (!n) {
+        return;
+      }
+      return CommandPalette.select(((CommandPalette.selected || 0) + dir + n) % n);
+    },
+    run: function(i) {
+      var item, ref;
+      if (!(item = (ref = CommandPalette.shown) != null ? ref[i] : void 0)) {
+        return;
+      }
+      CommandPalette.close();
+      return item.run();
+    }
+  };
+
+  return CommandPalette;
+
+}).call(this);
+
 Get = (function() {
   var Get,
     slice = [].slice,
@@ -12726,6 +16675,7 @@ Settings = (function() {
       add('Main', this.main);
       add('Filter', this.filter);
       add('Sauce', this.sauce);
+      add('Theme', this.theme);
       add('Advanced', this.advanced);
       add('Keybinds', this.keybinds);
       $.on(d, 'AddSettingsSection', Settings.addSection);
@@ -12770,11 +16720,11 @@ Settings = (function() {
       $.event('CloseMenu');
       Settings.dialog = dialog = $.el('div', {
         id: 'overlay'
-      }, {innerHTML: "<div id=\"fourchanx-settings\" class=\"dialog\"><nav><div class=\"sections-list\"></div><p class=\"imp-exp-result warning\"></p><div class=\"credits\"><a class=\"export\">Export</a>&nbsp|&nbsp<a class=\"import\">Import</a>&nbsp|&nbsp<a class=\"reset\">Reset Settings</a>&nbsp|&nbsp<input type=\"file\" hidden><a href=\"https://www.4chan-x.net/\" target=\"_blank\">4chan X</a>&nbsp|&nbsp<a href=\"https://github.com/ccd0/4chan-x/blob/master/CHANGELOG.md\" target=\"_blank\">" + E(g.VERSION) + "</a>&nbsp|&nbsp<a href=\"https://github.com/ccd0/4chan-x/issues\" target=\"_blank\">Issues</a>&nbsp|&nbsp<a href=\"javascript:;\" class=\"close fa fa-times\" title=\"Close\"></a></div></nav><div class=\"section-container\"><section></section></div></div>"});
+      }, {innerHTML: "<div id=\"fourchanx-settings\" class=\"dialog\"><nav><input class=\"settings-search field\" type=\"search\" placeholder=\"Search settings\" spellcheck=\"false\" autocomplete=\"off\"><div class=\"sections-list\"></div><p class=\"imp-exp-result warning\"></p><div class=\"credits\"><a class=\"export\">Export</a>&nbsp|&nbsp<a class=\"import\">Import</a>&nbsp|&nbsp<a class=\"reset\">Reset Settings</a>&nbsp|&nbsp<input type=\"file\" hidden><a href=\"https://rose-chan-ff0462.gitlab.io/\" target=\"_blank\">4chan X</a>&nbsp|&nbsp<a href=\"https://gitlab.com/DAEMON-404/rose-chan/-/blob/master/CHANGELOG.md\" target=\"_blank\">" + E(g.VERSION) + "</a>&nbsp|&nbsp<a href=\"https://gitlab.com/DAEMON-404/rose-chan/-/issues\" target=\"_blank\">Issues</a>&nbsp|&nbsp<a href=\"javascript:;\" class=\"close fa fa-times\" title=\"Close\"></a></div></nav><div class=\"section-container\"><section></section></div></div>"});
       $.on($('.export', dialog), 'click', Settings["export"]);
       $.on($('.import', dialog), 'click', Settings["import"]);
       $.on($('.reset', dialog), 'click', Settings.reset);
-      $.on($('input', dialog), 'change', Settings.onImport);
+      $.on($('input[type=file]', dialog), 'change', Settings.onImport);
       links = [];
       ref = Settings.sections;
       for (j = 0, len = ref.length; j < len; j++) {
@@ -12785,16 +16735,16 @@ Settings = (function() {
           href: 'javascript:;'
         });
         $.on(link, 'click', Settings.openSection.bind(section));
-        links.push(link, $.tn(' | '));
+        links.push(link);
         if (section.title === openSection) {
           sectionToOpen = link;
         }
       }
-      links.pop();
       $.add($('.sections-list', dialog), links);
       if (openSection !== 'none') {
         (sectionToOpen ? sectionToOpen : links[0]).click();
       }
+      Settings.search.init(dialog);
       $.on($('.close', dialog), 'click', Settings.close);
       $.on(window, 'beforeunload', Settings.close);
       $.on(dialog, 'click', Settings.close);
@@ -12830,6 +16780,7 @@ Settings = (function() {
     },
     openSection: function() {
       var section, selected;
+      Settings.search.clear();
       if (selected = $('.tab-selected', Settings.dialog)) {
         $.rmClass(selected, 'tab-selected');
       }
@@ -12840,6 +16791,115 @@ Settings = (function() {
       this.open(section, g);
       section.scrollTop = 0;
       return $.event('OpenSettings', null, section);
+    },
+    search: {
+      init: function(dialog) {
+        var input;
+        input = $('.settings-search', dialog);
+        if (!input) {
+          return;
+        }
+        Settings.search.input = input;
+        $.on(input, 'input', Settings.search.onInput);
+        return $.on(input, 'keydown', function(e) {
+          if (!(e.keyCode === 27 && this.value)) {
+            return;
+          }
+          this.value = '';
+          Settings.search.onInput();
+          return e.stopPropagation();
+        });
+      },
+      rows: 'fieldset > div, .suboption-list > div, tbody > tr, fieldset > ul > li, fieldset > p',
+      visibleRows: 'fieldset > div:not([hidden]), .suboption-list > div:not([hidden]), tbody > tr:not([hidden]), fieldset > ul > li:not([hidden]), fieldset > p:not([hidden])',
+      onInput: function() {
+        var count, dialog, el, err, fs, hit, j, k, l, len, len1, len2, len3, m, query, ref, ref1, ref2, results, row, rows, section, shown, total;
+        query = Settings.search.input.value.trim().toLowerCase();
+        if (!query) {
+          Settings.search.clear(true);
+          return;
+        }
+        dialog = Settings.dialog;
+        if (!(results = Settings.search.results)) {
+          results = Settings.search.results = $.el('div', {
+            className: 'section-container settings-search-results'
+          });
+          $.addClass(dialog.firstElementChild, 'searching');
+          $.after($('.section-container', dialog), results);
+          ref = Settings.sections;
+          for (j = 0, len = ref.length; j < len; j++) {
+            section = ref[j];
+            el = $.el('section', {
+              className: "section-" + section.hyphenatedTitle + " search-section"
+            });
+            $.add(el, $.el('h3', {
+              className: 'search-section-title',
+              textContent: section.title
+            }));
+            try {
+              section.open.call(section, el, g);
+            } catch (error) {
+              err = error;
+              c.error(err);
+            }
+            $.add(results, el);
+          }
+        }
+        total = 0;
+        ref1 = $$('.search-section', results);
+        for (k = 0, len1 = ref1.length; k < len1; k++) {
+          section = ref1[k];
+          rows = $$(Settings.search.rows, section);
+          if (rows.length) {
+            shown = 0;
+            for (l = 0, len2 = rows.length; l < len2; l++) {
+              row = rows[l];
+              hit = row.textContent.toLowerCase().indexOf(query) !== -1;
+              row.hidden = !hit;
+              if (hit) {
+                shown++;
+              }
+            }
+            ref2 = $$('fieldset, table', section);
+            for (m = 0, len3 = ref2.length; m < len3; m++) {
+              fs = ref2[m];
+              fs.hidden = !$(Settings.search.visibleRows, fs);
+            }
+            section.hidden = !shown;
+            total += shown;
+          } else {
+            hit = section.textContent.toLowerCase().indexOf(query) !== -1;
+            section.hidden = !hit;
+            if (hit) {
+              total++;
+            }
+          }
+        }
+        if (!(count = $('.settings-search-count', dialog))) {
+          count = $.el('p', {
+            className: 'settings-search-count'
+          });
+          $.after(Settings.search.input, count);
+        }
+        return count.textContent = total ? total + " match" + (total === 1 ? '' : 'es') : 'No matches';
+      },
+      clear: function(keepFocus) {
+        var count, dialog, results;
+        if (!(dialog = Settings.dialog)) {
+          return;
+        }
+        if ((results = Settings.search.results)) {
+          $.rm(results);
+          delete Settings.search.results;
+        }
+        if ((count = $('.settings-search-count', dialog))) {
+          $.rm(count);
+        }
+        $.rmClass(dialog.firstElementChild, 'searching');
+        if (Settings.search.input && !keepFocus) {
+          return Settings.search.input.value = '';
+        }
+      }
     },
     warnings: {
       localStorage: function(cb) {
@@ -12882,9 +16942,9 @@ Settings = (function() {
       items = $.dict();
       inputs = $.dict();
       addCheckboxes = function(root, obj) {
-        var arr, container, containers, description, div, input, level, results;
+        var arr, container, containers, description, div, input, level, results1;
         containers = [root];
-        results = [];
+        results1 = [];
         for (key in obj) {
           arr = obj[key];
           if (!(arr instanceof Array)) {
@@ -12910,9 +16970,9 @@ Settings = (function() {
           } else if (containers.length > level + 1) {
             containers.splice(level + 1, containers.length - (level + 1));
           }
-          results.push($.add(containers[level], div));
+          results1.push($.add(containers[level], div));
         }
-        return results;
+        return results1;
       };
       ref1 = Config.main;
       for (keyFS in ref1) {
@@ -13600,6 +17660,70 @@ Settings = (function() {
       });
       return $.on(ta, 'change', $.cb.value);
     },
+    theme: function(section) {
+      var button, fill, input, inputs, items, j, k, len, len1, name, presets, ref, updateDisabled;
+      $.extend(section, {innerHTML: "<fieldset><legend>Presets</legend><p class=\"rp-preview-note description\">One click sets the variant, look and font together. Everything below stays adjustable afterwards.</p><div class=\"rp-presets\"><span class=\"rp-preset-family\">Gruvpine</span><button type=\"button\" data-preset=\"gruv-dossier-dark\">Dossier &middot; Dark</button><button type=\"button\" data-preset=\"gruv-dossier-light\">Dossier &middot; Light</button><button type=\"button\" data-preset=\"gruv-classic-dark\">Classic &middot; Dark</button><button type=\"button\" data-preset=\"gruv-classic-light\">Classic &middot; Light</button><button type=\"button\" data-preset=\"gruv-retro-dark\">Retro &middot; Dark</button><button type=\"button\" data-preset=\"gruv-retro-light\">Retro &middot; Light</button></div><div class=\"rp-presets\"><span class=\"rp-preset-family\">Ros&eacute; Pine</span><button type=\"button\" data-preset=\"dossier-dark\">Dossier &middot; Dark</button><button type=\"button\" data-preset=\"dossier-dawn\">Dossier &middot; Dawn</button><button type=\"button\" data-preset=\"classic-dark\">Classic &middot; Dark</button><button type=\"button\" data-preset=\"classic-dawn\">Classic &middot; Dawn</button><button type=\"button\" data-preset=\"retro-dark\">Retro &middot; Dark</button><button type=\"button\" data-preset=\"retro-dawn\">Retro &middot; Dawn</button></div><div class=\"rp-presets\"><span class=\"rp-preset-family\">Yotsuba</span><button type=\"button\" data-preset=\"yotsuba\">Yotsuba</button><button type=\"button\" data-preset=\"yotsuba-b\">Yotsuba B</button><button type=\"button\" data-preset=\"off\">Off</button></div><div class=\"rp-preview\"><div class=\"replyContainer quotesYou\"><div class=\"post reply\"><div class=\"postInfo\"><span class=\"nameBlock\"><span class=\"name\">Anonymous</span></span> <span class=\"dateTime\">09/01/26(Tue)18:40:12</span> <span class=\"postNum\">No.1000007</span></div><blockquote class=\"postMessage\">This is a live preview of the current look.<br><span class=\"quote\">&gt;greentext keeps its colour</span><br>A <span class=\"quotelink\">&gt;&gt;1000001</span> quotelink, and a <s>redacted spoiler</s> to hover over.</blockquote></div></div></div></fieldset><fieldset><legend>Theme</legend><div><label>Theme:<select name=\"Theme\"><option value=\"none\">None (use the site&#039;s own theme)</option><option value=\"gruvpine\">Gruvpine Dark</option><option value=\"gruvpine-light\">Gruvpine Light</option><option value=\"rose-pine\">Ros&eacute; Pine (dark)</option><option value=\"rose-pine-dawn\">Ros&eacute; Pine Dawn (light)</option><option value=\"retro-yotsuba\">Yotsuba (the site&#039;s cream)</option><option value=\"retro-yotsuba-b\">Yotsuba B (the site&#039;s blue)</option></select></label><span class=\"description\">: Replaces the board&#039;s styling as well as 4chan X&#039;s own interface.</span></div><div><label><input type=\"checkbox\" name=\"Auto Theme\"> Follow system light/dark setting</label><span class=\"description\">: Picks the light or dark variant of the family chosen above from your OS preference. Yotsuba has no dark variant, so a dark OS gets Yotsuba B.</span></div><div><label>Look:<select name=\"Theme Style\"><option value=\"dossier\">Dossier Declassified</option><option value=\"classic\">Classic cards</option><option value=\"retro\">Retro imageboard</option></select></label><span class=\"description\">: Dossier turns each post into a numbered entry in a case file, with stamps, brackets and redaction bars. Classic is the plain card layout. Retro is the flat imageboard layout: compact square replies, an unboxed OP, no shadows.</span></div><div><label>Font:<select name=\"Theme Font\"><option value=\"dm-mono\">DM Mono (bundled)</option><option value=\"system\">System UI font</option><option value=\"board\">Board default</option></select></label><span class=\"description\">: DM Mono ships inside the script, so nothing is fetched from a font service.</span></div><div><label>Accent:<select name=\"Theme Accent\"><option value=\"iris\">Iris (default)</option><option value=\"foam\">Foam</option><option value=\"rose\">Rose</option><option value=\"pine\">Pine</option><option value=\"gold\">Gold</option><option value=\"love\">Love</option><option value=\"olive\">Olive</option></select></label><span class=\"description\">: Colour used for links, brackets, focus rings and highlights. Gold is Gruvpine&#039;s own accent; iris is Ros&eacute; Pine&#039;s.</span></div><div><label>Density:<select name=\"Theme Density\"><option value=\"compact\">Compact</option><option value=\"normal\">Normal</option><option value=\"roomy\">Roomy</option></select></label><span class=\"description\">: Spacing and padding around posts.</span></div><div><label>Page width:<select name=\"Theme Width\"><option value=\"full\">Full width</option><option value=\"wide\">Wide column</option><option value=\"narrow\">Narrow column</option></select></label><span class=\"description\">: Full runs edge to edge like the site does. The columns centre the page with margins either side.</span></div><div><label><input type=\"checkbox\" name=\"Card OP\"> Cards for OPs</label><span class=\"description\">: Give opening posts the same panel treatment as replies. In the dossier look this is also where the case file tab and corner brackets go.</span></div><div><label><input type=\"checkbox\" name=\"Stamps\"> Rubber stamps</label><span class=\"description\">: Stamp your own posts and replies to you, and label pinned, closed and archived threads. Dossier look only.</span></div><div><label><input type=\"checkbox\" name=\"Paper Grain\"> Paper grain</label><span class=\"description\">: A faint film of grain over the page. Dossier look only.</span></div><div><label><input type=\"checkbox\" name=\"Spotlight\"> Spotlight on hover</label><span class=\"description\">: Dim the rest of a thread while the cursor rests on one post.</span></div><div><label><input type=\"checkbox\" name=\"Square Corners\"> Square corners</label><span class=\"description\">: Turn off rounded corners.</span></div><div><label><input type=\"checkbox\" name=\"Blur Effects\"> Background blur</label><span class=\"description\">: Frost the header bar and the settings backdrop. Costs a little performance.</span></div></fieldset><fieldset><legend>Animations</legend><div><label><input type=\"checkbox\" name=\"Animations\"> Enable animations</label><span class=\"description\">: Stamp new posts in, ease menus and dialogs open, wipe redaction bars away on hover, and sweep a scanline down the page when the variant flips.</span></div><div><label>Speed:<select name=\"Animation Speed\"><option value=\"fast\">Fast</option><option value=\"normal\">Normal</option><option value=\"slow\">Slow</option></select></label></div><div><label><input type=\"checkbox\" name=\"Hover Effects\"> Hover effects</label><span class=\"description\">: Lift posts, thumbnails and catalog cards slightly under the cursor.</span></div><div><label><input type=\"checkbox\" name=\"Reveal on Load\"> Reveal on load</label><span class=\"description\">: The first screen of posts or catalog cards slides in one after another when a page opens.</span></div><div><label><input type=\"checkbox\" name=\"Smooth Scrolling\"> Smooth scrolling</label></div><div><label><input type=\"checkbox\" name=\"Force Motion\"> Animate even with &quot;reduce motion&quot; set</label><span class=\"description\">: By default animations are shortened when your system asks for reduced motion.</span></div></fieldset><fieldset><legend>Navigation and tools</legend><div><label><input type=\"checkbox\" name=\"Dossier Header\"> Case file header</label><span class=\"description\">: A panel at the top of every thread with its number, when it was opened, entries, files, posters and status. Dossier look only.</span></div><div><label><input type=\"checkbox\" name=\"Scroll to Top\"> Back-to-top button</label><span class=\"description\">: Show a button in the corner once you have scrolled down.</span></div><div><label><input type=\"checkbox\" name=\"Reading Progress\"> Reading progress bar</label><span class=\"description\">: Thin bar along the edge of the page showing how far you have scrolled.</span></div><div><label><input type=\"checkbox\" name=\"Redaction Shortcut\"> Redaction button in the header</label><span class=\"description rp-keybind-note\">: One click inks over every post, name, file and thumbnail on the page until clicked again. The keybind (<code class=\"rp-redact-key\"></code>) works either way and can be changed in the Keybinds tab.</span></div></fieldset>"});
+      inputs = $.dict();
+      ref = $$('[name]', section);
+      for (j = 0, len = ref.length; j < len; j++) {
+        input = ref[j];
+        inputs[input.name] = input;
+      }
+      presets = $$('[data-preset]', section);
+      updateDisabled = function() {
+        var active, button, k, l, len1, len2, len3, m, name, ref1, ref2;
+        inputs['Theme'].disabled = !!Conf['Auto Theme'];
+        ref1 = ['Animation Speed', 'Hover Effects', 'Reveal on Load', 'Force Motion'];
+        for (k = 0, len1 = ref1.length; k < len1; k++) {
+          name = ref1[k];
+          inputs[name].disabled = !Conf['Animations'];
+        }
+        ref2 = Theme.dossierOnly;
+        for (l = 0, len2 = ref2.length; l < len2; l++) {
+          name = ref2[l];
+          inputs[name].disabled = Theme.style() !== 'dossier';
+        }
+        active = Theme.activePreset();
+        for (m = 0, len3 = presets.length; m < len3; m++) {
+          button = presets[m];
+          $[button.dataset.preset === active ? 'addClass' : 'rmClass'](button, 'rp-preset-on');
+        }
+        $('.rp-redact-key', section).textContent = Conf['Toggle redaction'] || 'unbound';
+      };
+      fill = function() {
+        var name;
+        for (name in inputs) {
+          input = inputs[name];
+          input[input.type === 'checkbox' ? 'checked' : 'value'] = Conf[name];
+        }
+        updateDisabled();
+      };
+      items = $.dict();
+      for (name in inputs) {
+        input = inputs[name];
+        items[name] = Conf[name];
+        $.on(input, 'change', $.cb[input.type === 'checkbox' ? 'checked' : 'value']);
+        $.on(input, 'change', function() {
+          updateDisabled();
+          return Theme.apply();
+        });
+      }
+      for (k = 0, len1 = presets.length; k < len1; k++) {
+        button = presets[k];
+        $.on(button, 'click', function() {
+          Theme.applyPreset(this.dataset.preset);
+          return fill();
+        });
+      }
+      return $.get(items, function(items) {
+        var key, val;
+        for (key in items) {
+          val = items[key];
+          Conf[key] = val;
+        }
+        fill();
+      });
+    },
     advanced: function(section) {
       var applyCSS, boardSelect, customCSS, event, input, inputs, interval, items, itemsArchive, j, k, l, len, len1, len2, len3, listImageHost, m, name, ref, ref1, ref2, ref3, ref4, table, textContent, updateArchives, warning;
       $.extend(section, {innerHTML: "<fieldset><legend>Archives</legend><div class=\"warning\" data-feature=\"404 Redirect\"><code>404 Redirect</code> is disabled.</div><select id=\"archive-board-select\"></select><table id=\"archive-table\"><thead><th>Thread redirection</th><th>Post fetching</th><th>File redirection</th></thead><tbody></tbody></table><br><div><b>Archive Lists</b>: Each line below should be an archive list in <a href=\"https://github.com/4chenz/archives.json/blob/gh-pages/CONTRIBUTING.md\" target=\"_blank\">this format</a> or a URL to load an archive list from.<br>Archive properties can be overriden by another item with the same <code>uid</code> (or if absent, its <code>name</code>).</div><textarea hidden name=\"archiveLists\" class=\"field\" spellcheck=\"false\"></textarea><button id=\"update-archives\">Update now</button> Last updated: <time id=\"lastarchivecheck\"></time> <label><input type=\"checkbox\" name=\"archiveAutoUpdate\"> Auto-update</label></fieldset><fieldset><legend>External Catalog</legend><div class=\"warning\" data-feature=\"External Catalog\"><code>External Catalog</code> is disabled. This will be used only as a fallback.</div><div>URLs of external catalog sites, where <code>%board</code> is to be replaced by the board name.<br>Each URL should be followed by <code>;boards:</code> and optionally <code>;exclude:</code> and a list of supported/excluded boards in the format explained in the Filter guide.</div><textarea hidden name=\"externalCatalogURLs\" class=\"field\" spellcheck=\"false\"></textarea></fieldset><fieldset><legend>Override 4chan Image Host</legend><div>Change 4chan image links to this domain. Leave blank for no change.</div><div><input name=\"fourchanImageHost\" class=\"field\" spellcheck=\"false\" list=\"list-fourchanImageHost\"></div><datalist id=\"list-fourchanImageHost\"></datalist></fieldset><fieldset><legend>Captcha Language</legend><div>Choose from <a href=\"https://developers.google.com/recaptcha/docs/language\" target=\"_blank\">list of language codes</a>. Leave blank to autoselect.</div><div><input name=\"captchaLanguage\" class=\"field\" spellcheck=\"false\"></div></fieldset><fieldset><legend>Custom Board Navigation</legend><div><textarea hidden name=\"boardnav\" class=\"field\" spellcheck=\"false\"></textarea></div><span class=\"note\">New lines will be converted into spaces.</span><br><br><div class=\"note\">In the following examples for /g/, <code>g</code> can be changed to a different board ID (<code>a</code>, <code>b</code>, etc...), the current board (<code>current</code>), or the Twitter link (<code>@</code>).</div><div>Board link: <code>g</code></div><div>Archive link: <code>g-archive</code></div><div>Internal archive link: <code>g-expired</code></div><div>Title link: <code>g-title</code></div><div>Board link (Replace with title when on that board): <code>g-replace</code></div><div>Full text link: <code>g-full</code></div><div>Custom text link: <code>g-text:&quot;Install Gentoo&quot;</code></div><div>Index-only link: <code>g-index</code></div><div>Catalog-only link: <code>g-catalog</code></div><div>Index mode: <code>g-mode:&quot;infinite scrolling&quot;</code></div><div>Index sort: <code>g-sort:&quot;creation date rev&quot;</code></div><div>External link: <code>external-text:&quot;Google&quot;,&quot;http://www.google.com&quot;</code></div><div>Open in new tab: <code>g-nt</code></div><div>Combinations are possible: <code>g-index-text:&quot;Technology Index&quot;</code></div><div>Full board list toggle: <code>toggle-all</code></div><br><div class=\"note\"><code>[ toggle-all ] [current-title] [g-title / a-title / jp-title] [x / wsg / h] [t-text:&quot;Piracy&quot;]</code><br>will give you<br><code>[ + ] [Technology] [Technology / Anime & Manga / Otaku Culture] [x / wsg / h] [Piracy]</code><br>if you are on /g/.</div></fieldset><fieldset><legend>Time Formatting <span class=\"warning\" data-feature=\"Time Formatting\">is disabled.</span></legend><div><input name=\"time\" class=\"field\" spellcheck=\"false\">: <span class=\"time-preview\"></span></div><div>Supported <a href=\"http://man7.org/linux/man-pages/man1/date.1.html\" target=\"_blank\">format specifiers</a>:</div><div>Day: <code>%a</code>, <code>%A</code>, <code>%d</code>, <code>%e</code></div><div>Month: <code>%m</code>, <code>%b</code>, <code>%B</code></div><div>Year: <code>%y</code>, <code>%Y</code></div><div>Hour: <code>%k</code>, <code>%H</code>, <code>%l</code>, <code>%I</code>, <code>%p</code>, <code>%P</code></div><div>Minute: <code>%M</code></div><div>Second: <code>%S</code></div><div>Literal <code>%</code>: <code>%%</code></div><div><a href=\"https://www.w3.org/International/articles/language-tags/\" target=\"_blank\">Language tag</a>: <input name=\"timeLocale\" class=\"field\" spellcheck=\"false\"></div></fieldset><fieldset><legend>Quote Backlinks formatting <span class=\"warning\" data-feature=\"Quote Backlinks\">is disabled.</span></legend><div><input name=\"backlink\" class=\"field\" spellcheck=\"false\">: <span class=\"backlink-preview\"></span></div></fieldset><fieldset><legend>Default pasted content filename</legend><div><input name=\"pastedname\" class=\"field\" spellcheck=\"false\">.png</div></fieldset><fieldset><legend>File Info Formatting <span class=\"warning\" data-feature=\"File Info Formatting\">is disabled.</span></legend><div><input name=\"fileInfo\" class=\"field\" spellcheck=\"false\">: <span class=\"file-info file-info-preview\"></span></div><div>Link: <code>%l</code> (truncated), <code>%L</code> (untruncated), <code>%T</code> (4chan filename)</div><div>Filename: <code>%n</code> (truncated), <code>%N</code> (untruncated), <code>%t</code> (4chan filename)</div><div>Download button: <code>%d</code></div><div>Quick filter MD5: <code>%f</code></div><div>Spoiler indicator: <code>%p</code></div><div>Size: <code>%B</code> (Bytes), <code>%K</code> (KB), <code>%M</code> (MB), <code>%s</code> (4chan default)</div><div>Resolution: <code>%r</code> (Displays &#039;PDF&#039; for PDF files)</div><div>Tag: <code>%g</code><div>Literal <code>%</code>: <code>%%</code></div></fieldset><fieldset><legend>Quick Reply Personas</legend><textarea hidden class=\"personafield field\" name=\"QR.personas\" spellcheck=\"false\"></textarea><p>One item per line.<br>Items will be added in the relevant input&#039;s auto-completion list.<br>Password items will always be used, since there is no password input.<br>Lines starting with a <code>#</code> will be ignored.</p><ul>You can use these settings with each item, separate them with semicolons:<li>Possible items are: <code>name</code>, <code>options</code> (or equivalently <code>email</code>), <code>subject</code> and <code>password</code>.</li><li>Wrap values of items with quotes, like this: <code>options:&quot;sage&quot;</code>.</li><li>Force values as defaults with the <code>always</code> keyword, for example: <code>options:&quot;sage&quot;;always</code>.</li><li>Select specific boards for an item, separated with commas, for example: <code>options:&quot;sage&quot;;boards:jp;always</code>.</li></ul></fieldset><fieldset><legend>Unread Favicon <span class=\"warning\" data-feature=\"Unread Favicon\">is disabled.</span></legend><select name=\"favicon\"><option value=\"ferongr\">ferongr</option><option value=\"xat-\">xat-</option><option value=\"4chanJS\">4chanJS</option><option value=\"Mayhem\">Mayhem</option><option value=\"Original\">Original</option><option value=\"Metro\">Metro</option></select><span class=\"favicon-preview\"></span></fieldset><fieldset><legend>Thread Updater <span class=\"warning\" data-feature=\"Thread Updater\">is disabled.</span></legend><div>Interval: <input type=\"number\" name=\"Interval\" class=\"field\" min=\"1\"> seconds</div></fieldset><fieldset><legend>Custom Cooldown Time</legend><div>Seconds: <input type=\"number\" name=\"customCooldown\" class=\"field\" min=\"0\"></div></fieldset><fieldset><legend><label><input type=\"checkbox\" name=\"Custom CSS\"> Custom CSS</label></legend><div>For more information about customizing 4chan X&#039;s CSS, see the <a href=\"https://github.com/ccd0/4chan-x/wiki/Styling-Guide\" target=\"_blank\">styling guide</a>.</div><button id=\"apply-css\">Apply CSS</button><textarea hidden name=\"usercss\" class=\"field\" spellcheck=\"false\"></textarea></fieldset><fieldset><legend>Javascript Whitelist</legend><div>Sources from which Javascript is allowed to be loaded by <a href=\"http://content-security-policy.com/#source_list\" target=\"_blank\">Content Security Policy</a>.<br>Lines starting with a <code>#</code> will be ignored. Remove or comment out all lines to allow everything.</div><textarea hidden name=\"jsWhitelist\" class=\"field\" spellcheck=\"false\"></textarea></fieldset><fieldset><legend>Known Banners</legend><div>List of known banners, used for click-to-change feature.</div><textarea hidden name=\"knownBanners\" class=\"field\" spellcheck=\"false\"></textarea></fieldset>"});
@@ -13869,7 +17993,7 @@ Settings = (function() {
     },
     keybinds: function(section) {
       var arr, input, inputs, items, key, ref, tbody, tr;
-      $.extend(section, {innerHTML: "<div class=\"warning\"><code>Keybinds</code> are disabled.</div><div>Allowed keys: <kbd>a-z</kbd>, <kbd>0-9</kbd>, <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>Meta</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Right</kbd>, <kbd>Left</kbd>.</div><div>Press <kbd>Backspace</kbd> to disable a keybind.</div><table><tbody><tr><th>Actions</th><th>Keybinds</th></tr></tbody></table>"});
+      $.extend(section, {innerHTML: "<div class=\"warning\"><code>Keybinds</code> are disabled.</div><div>Allowed keys: <kbd>a-z</kbd>, <kbd>0-9</kbd>, <kbd>Ctrl</kbd>, <kbd>Shift</kbd>, <kbd>Alt</kbd>, <kbd>Meta</kbd>, <kbd>Enter</kbd>, <kbd>Esc</kbd>, <kbd>Up</kbd>, <kbd>Down</kbd>, <kbd>Right</kbd>, <kbd>Left</kbd>.</div><div>Press <kbd>Backspace</kbd> to disable a keybind.</div><div>With <code>Vim Gallery Keys</code> enabled in Images or the gallery menu, <kbd>h</kbd>/<kbd>k</kbd> go back, <kbd>j</kbd>/<kbd>l</kbd> go forward, and <kbd>q</kbd> closes the gallery. Custom bindings below take priority.</div><table><tbody><tr><th>Actions</th><th>Keybinds</th></tr></tbody></table>"});
       $('.warning', section).hidden = Conf['Keybinds'];
       tbody = $('tbody', section);
       items = $.dict();
@@ -13915,6 +18039,843 @@ Settings = (function() {
 
 Test = (function() {
   return Test;
+
+}).call(this);
+
+Theme = (function() {
+  var Theme,
+    indexOf = [].indexOf || function(item) { for (var i = 0, l = this.length; i < l; i++) { if (i in this && this[i] === item) return i; } return -1; },
+    slice = [].slice;
+
+  Theme = {
+    variants: ['gruvpine', 'gruvpine-light', 'rose-pine', 'rose-pine-dawn', 'retro-yotsuba', 'retro-yotsuba-b'],
+    families: {
+      'gruvpine': {
+        name: 'Gruvpine',
+        dark: 'gruvpine',
+        light: 'gruvpine-light',
+        darkName: 'Gruvpine Dark',
+        lightName: 'Gruvpine Light'
+      },
+      'rose-pine': {
+        name: 'Rosé Pine',
+        dark: 'rose-pine',
+        light: 'rose-pine-dawn',
+        darkName: 'Rosé Pine',
+        lightName: 'Rosé Pine Dawn'
+      },
+      'yotsuba': {
+        name: 'Yotsuba',
+        dark: 'retro-yotsuba-b',
+        light: 'retro-yotsuba',
+        darkName: 'Yotsuba B',
+        lightName: 'Yotsuba',
+        darkShort: 'Yotsuba B',
+        lightShort: 'Yotsuba'
+      }
+    },
+    styles: ['dossier', 'classic', 'retro'],
+    fonts: ['dm-mono', 'system', 'board'],
+    accents: ['iris', 'foam', 'rose', 'pine', 'gold', 'love', 'olive'],
+    nativeStyles: ['yotsuba', 'yotsuba-b', 'futaba', 'burichan', 'photon', 'tomorrow', 'spooky'],
+    densities: ['compact', 'normal', 'roomy'],
+    widths: ['full', 'wide', 'narrow'],
+    speeds: ['fast', 'normal', 'slow'],
+    dossierOnly: ['Stamps', 'Paper Grain', 'Dossier Header'],
+    init: function() {
+      if (!doc) {
+        return;
+      }
+      Theme.apply();
+      Theme.watch();
+      $.on(d, 'ThreadUpdate', Theme.onThreadUpdate);
+      Theme.addShortcut();
+      return Theme.reveal.init();
+    },
+    watch: function() {
+      var fn, key, mql, onSchemeChange;
+      if (Theme.watching) {
+        return;
+      }
+      Theme.watching = true;
+      if ((mql = Theme.media())) {
+        onSchemeChange = function() {
+          if (Conf['Auto Theme']) {
+            return Theme.apply();
+          }
+        };
+        if (mql.addEventListener) {
+          mql.addEventListener('change', onSchemeChange);
+        } else if (mql.addListener) {
+          mql.addListener(onSchemeChange);
+        }
+      }
+      fn = function(key) {
+        return $.sync(key, function(val) {
+          Conf[key] = val != null ? val : Config.themes[key];
+          return Theme.apply();
+        });
+      };
+      for (key in Config.themes) {
+        fn(key);
+      }
+    },
+    media: function() {
+      if (!('mql' in Theme)) {
+        Theme.mql = (typeof window.matchMedia === "function" ? window.matchMedia('(prefers-color-scheme: dark)') : void 0) || null;
+      }
+      return Theme.mql;
+    },
+    prefersDark: function() {
+      var ref;
+      return !!((ref = Theme.media()) != null ? ref.matches : void 0);
+    },
+    familyOf: function(variant) {
+      var family, key, ref;
+      ref = Theme.families;
+      for (key in ref) {
+        family = ref[key];
+        if (variant === family.dark || variant === family.light) {
+          return family;
+        }
+      }
+      return null;
+    },
+    isDark: function(variant) {
+      var ref;
+      return ((ref = Theme.familyOf(variant)) != null ? ref.dark : void 0) === variant;
+    },
+    current: function() {
+      var family, theme;
+      theme = Conf['Theme'];
+      if (indexOf.call(Theme.variants, theme) < 0) {
+        return 'none';
+      }
+      if (Conf['Auto Theme'] && (family = Theme.familyOf(theme))) {
+        return (Theme.prefersDark() ? family.dark : family.light);
+      }
+      return theme;
+    },
+    enabled: function() {
+      return Theme.current() !== 'none';
+    },
+    style: function() {
+      var style;
+      style = Conf['Theme Style'];
+      if (indexOf.call(Theme.styles, style) >= 0) {
+        return style;
+      } else {
+        return 'dossier';
+      }
+    },
+    font: function() {
+      var font;
+      font = Conf['Theme Font'];
+      if (indexOf.call(Theme.fonts, font) >= 0) {
+        return font;
+      } else {
+        return 'dm-mono';
+      }
+    },
+    setClass: function(className, enabled) {
+      return (enabled ? $.addClass : $.rmClass)(doc, className);
+    },
+    apply: function() {
+      var theme;
+      theme = Theme.applyClasses();
+      if (!Theme.home.active) {
+        Theme.scrollToTop.refresh();
+        Theme.progress.refresh();
+        Theme.dossier.refresh();
+        Theme.redact.refresh();
+      }
+      Theme.home.refresh();
+      if ((Theme.applied != null) && Theme.applied !== theme) {
+        Theme.sweep();
+      }
+      Theme.applied = theme;
+      return typeof Main.updateNativeStyle === "function" ? Main.updateNativeStyle() : void 0;
+    },
+    applyClasses: function() {
+      var theme;
+      theme = Theme.current();
+      $.rmClass.apply($, [doc, 'rp-theme'].concat(slice.call(Theme.variants)));
+      if (theme !== 'none') {
+        $.addClass(doc, 'rp-theme', theme);
+        $.rmClass.apply($, [doc].concat(slice.call(Theme.nativeStyles)));
+      }
+      Theme.applyModifiers(theme !== 'none');
+      Theme.applyMotion();
+      Theme.updateShortcut();
+      return theme;
+    },
+    applyModifiers: function(enabled) {
+      var accent, density, font, style, width;
+      $.rmClass.apply($, [doc].concat(slice.call((function() {
+        var j, len, ref, results;
+        ref = Theme.styles;
+        results = [];
+        for (j = 0, len = ref.length; j < len; j++) {
+          style = ref[j];
+          results.push("rp-" + style);
+        }
+        return results;
+      })())));
+      $.rmClass.apply($, [doc].concat(slice.call((function() {
+        var j, len, ref, results;
+        ref = Theme.fonts;
+        results = [];
+        for (j = 0, len = ref.length; j < len; j++) {
+          font = ref[j];
+          results.push("rp-font-" + font);
+        }
+        return results;
+      })())));
+      $.rmClass.apply($, [doc].concat(slice.call((function() {
+        var j, len, ref, results;
+        ref = Theme.accents;
+        results = [];
+        for (j = 0, len = ref.length; j < len; j++) {
+          accent = ref[j];
+          results.push("rp-accent-" + accent);
+        }
+        return results;
+      })())));
+      $.rmClass.apply($, [doc].concat(slice.call((function() {
+        var j, len, ref, results;
+        ref = Theme.widths;
+        results = [];
+        for (j = 0, len = ref.length; j < len; j++) {
+          width = ref[j];
+          results.push("rp-width-" + width);
+        }
+        return results;
+      })())));
+      $.rmClass(doc, 'rp-compact', 'rp-roomy', 'rp-square', 'rp-card-op', 'rp-blur', 'rp-grain', 'rp-stamps', 'rp-spotlight');
+      if (!enabled) {
+        return;
+      }
+      $.addClass(doc, "rp-" + (Theme.style()));
+      $.addClass(doc, "rp-font-" + (Theme.font()));
+      accent = Conf['Theme Accent'];
+      if (indexOf.call(Theme.accents, accent) >= 0) {
+        $.addClass(doc, "rp-accent-" + accent);
+      }
+      density = Conf['Theme Density'];
+      if (density === 'compact' || density === 'roomy') {
+        $.addClass(doc, "rp-" + density);
+      }
+      width = Conf['Theme Width'];
+      if (width === 'wide' || width === 'narrow') {
+        $.addClass(doc, "rp-width-" + width);
+      }
+      Theme.setClass('rp-square', Conf['Square Corners']);
+      Theme.setClass('rp-card-op', Conf['Card OP']);
+      Theme.setClass('rp-blur', Conf['Blur Effects']);
+      Theme.setClass('rp-grain', Conf['Paper Grain']);
+      Theme.setClass('rp-stamps', Conf['Stamps']);
+      return Theme.setClass('rp-spotlight', Conf['Spotlight']);
+    },
+    applyMotion: function() {
+      var animations, speed;
+      animations = !!Conf['Animations'];
+      Theme.setClass('fourchanx-animations', animations);
+      $.rmClass(doc, 'fx-speed-fast', 'fx-speed-slow');
+      speed = Conf['Animation Speed'];
+      if (speed === 'fast' || speed === 'slow') {
+        $.addClass(doc, "fx-speed-" + speed);
+      }
+      Theme.setClass('fx-hover-lift', animations && Conf['Hover Effects']);
+      Theme.setClass('fx-force-motion', Conf['Force Motion']);
+      return Theme.setClass('fx-smooth-scroll', Conf['Smooth Scrolling']);
+    },
+    motionEnabled: function() {
+      return $.hasClass(doc, 'fourchanx-animations');
+    },
+    onThreadUpdate: function(e) {
+      var fullID, j, len, newPosts, ref, root;
+      if (!Conf['Animations']) {
+        return;
+      }
+      newPosts = e.detail.newPosts;
+      if (!newPosts) {
+        return;
+      }
+      for (j = 0, len = newPosts.length; j < len; j++) {
+        fullID = newPosts[j];
+        root = (ref = g.posts.get(fullID)) != null ? ref.nodes.root : void 0;
+        if (root) {
+          Theme.markNew(root);
+        }
+      }
+    },
+    markNew: function(root) {
+      $.addClass(root, 'fx-new-post');
+      return $.one(root, 'animationend', function() {
+        return $.rmClass(root, 'fx-new-post');
+      });
+    },
+    sweep: function() {
+      var done, el;
+      if (!(d.body && Theme.motionEnabled())) {
+        return;
+      }
+      if (Theme.scanEl) {
+        $.rm(Theme.scanEl);
+      }
+      Theme.scanEl = el = $.el('div', {
+        id: 'rp-scan'
+      });
+      done = function() {
+        $.rm(el);
+        if (Theme.scanEl === el) {
+          return delete Theme.scanEl;
+        }
+      };
+      $.one(el, 'animationend', done);
+      setTimeout(done, 2000);
+      return $.add(d.body, el);
+    },
+    addShortcut: function() {
+      if (!(typeof Header !== "undefined" && Header !== null ? Header.addShortcut : void 0)) {
+        return;
+      }
+      Theme.shortcut = $.el('a', {
+        className: 'theme-toggle-link fa',
+        href: 'javascript:;'
+      });
+      $.on(Theme.shortcut, 'click', Theme.toggleVariant);
+      Theme.updateShortcut();
+      return Header.addShortcut('theme-toggle', Theme.shortcut, 810);
+    },
+    updateShortcut: function() {
+      var dark, family, theme;
+      if (!Theme.shortcut) {
+        return;
+      }
+      theme = Theme.current();
+      Theme.shortcut.hidden = theme === 'none';
+      if (theme === 'none') {
+        return;
+      }
+      family = Theme.familyOf(theme);
+      dark = Theme.isDark(theme);
+      Theme.shortcut.textContent = dark ? family.lightShort || 'Light' : family.darkShort || 'Dark';
+      Theme.shortcut.title = "Switch to " + (dark ? family.lightName : family.darkName);
+      $.rmClass(Theme.shortcut, 'fa-sun-o', 'fa-moon-o');
+      return $.addClass(Theme.shortcut, (dark ? 'fa-sun-o' : 'fa-moon-o'));
+    },
+    counterpart: function(variant) {
+      var family;
+      if (!(family = Theme.familyOf(variant))) {
+        return null;
+      }
+      if (variant === family.dark) {
+        return family.light;
+      } else {
+        return family.dark;
+      }
+    },
+    toggleVariant: function() {
+      var theme;
+      if (!Theme.enabled()) {
+        return;
+      }
+      theme = Theme.counterpart(Theme.current());
+      if (Conf['Auto Theme']) {
+        Conf['Auto Theme'] = false;
+        $.set('Auto Theme', false);
+      }
+      Conf['Theme'] = theme;
+      $.set('Theme', theme);
+      Theme.apply();
+      return $.event('ThemeChanged', {
+        theme: theme
+      });
+    },
+    presets: (function() {
+      var classic, dossier, retro;
+      dossier = function(theme, accent) {
+        return {
+          'Theme': theme,
+          'Auto Theme': false,
+          'Theme Style': 'dossier',
+          'Theme Font': 'dm-mono',
+          'Theme Accent': accent,
+          'Card OP': true,
+          'Paper Grain': true,
+          'Stamps': true
+        };
+      };
+      classic = function(theme, accent) {
+        return {
+          'Theme': theme,
+          'Auto Theme': false,
+          'Theme Style': 'classic',
+          'Theme Font': 'system',
+          'Theme Accent': accent
+        };
+      };
+      retro = function(theme, accent) {
+        return {
+          'Theme': theme,
+          'Auto Theme': false,
+          'Theme Style': 'retro',
+          'Theme Font': 'dm-mono',
+          'Theme Accent': accent,
+          'Theme Density': 'compact',
+          'Theme Width': 'full',
+          'Square Corners': true,
+          'Card OP': false,
+          'Blur Effects': false,
+          'Paper Grain': false,
+          'Stamps': false,
+          'Dossier Header': false,
+          'Animations': false,
+          'Hover Effects': false,
+          'Reveal on Load': false,
+          'Smooth Scrolling': false
+        };
+      };
+      return {
+        'gruv-dossier-dark': dossier('gruvpine', 'gold'),
+        'gruv-dossier-light': dossier('gruvpine-light', 'gold'),
+        'gruv-classic-dark': classic('gruvpine', 'gold'),
+        'gruv-classic-light': classic('gruvpine-light', 'gold'),
+        'gruv-retro-dark': retro('gruvpine', 'gold'),
+        'gruv-retro-light': retro('gruvpine-light', 'gold'),
+        'dossier-dark': dossier('rose-pine', 'iris'),
+        'dossier-dawn': dossier('rose-pine-dawn', 'iris'),
+        'classic-dark': classic('rose-pine', 'iris'),
+        'classic-dawn': classic('rose-pine-dawn', 'iris'),
+        'retro-dark': retro('rose-pine', 'iris'),
+        'retro-dawn': retro('rose-pine-dawn', 'iris'),
+        'yotsuba': retro('retro-yotsuba', 'iris'),
+        'yotsuba-b': retro('retro-yotsuba-b', 'iris'),
+        'off': {
+          'Theme': 'none'
+        }
+      };
+    })(),
+    applyPreset: function(name) {
+      var key, preset, val;
+      if (!(preset = $.getOwn(Theme.presets, name))) {
+        return;
+      }
+      for (key in preset) {
+        val = preset[key];
+        Conf[key] = val;
+        $.set(key, val);
+      }
+      Theme.apply();
+      $.event('ThemeChanged', {
+        theme: Theme.current()
+      });
+      return preset;
+    },
+    activePreset: function() {
+      var key, match, name, preset, ref, val;
+      ref = Theme.presets;
+      for (name in ref) {
+        preset = ref[name];
+        match = true;
+        for (key in preset) {
+          val = preset[key];
+          if (!(Conf[key] !== val)) {
+            continue;
+          }
+          match = false;
+          break;
+        }
+        if (match) {
+          return name;
+        }
+      }
+      return null;
+    }
+  };
+
+  Theme.scrollToTop = {
+    init: function() {
+      return Main.ready(function() {
+        return Theme.scrollToTop.refresh();
+      });
+    },
+    refresh: function() {
+      var el;
+      if (!d.body) {
+        return;
+      }
+      if (Conf['Scroll to Top']) {
+        if (Theme.scrollToTop.el) {
+          return;
+        }
+        Theme.scrollToTop.el = el = $.el('button', {
+          id: 'scroll-to-top',
+          className: 'fa fa-chevron-up',
+          title: 'Back to top',
+          type: 'button'
+        });
+        $.on(el, 'click', Theme.scrollToTop.jump);
+        $.add(d.body, el);
+        $.on(window, 'scroll resize', Theme.scrollToTop.onScroll);
+        return Theme.scrollToTop.onScroll();
+      } else if (Theme.scrollToTop.el) {
+        $.off(window, 'scroll resize', Theme.scrollToTop.onScroll);
+        $.rm(Theme.scrollToTop.el);
+        return delete Theme.scrollToTop.el;
+      }
+    },
+    onScroll: function() {
+      if (Theme.scrollToTop.ticking) {
+        return;
+      }
+      Theme.scrollToTop.ticking = true;
+      return $.queueTask(function() {
+        var el, show;
+        Theme.scrollToTop.ticking = false;
+        if (!(el = Theme.scrollToTop.el)) {
+          return;
+        }
+        show = (window.pageYOffset || doc.scrollTop) > 400;
+        return (show ? $.addClass : $.rmClass)(el, 'visible');
+      });
+    },
+    jump: function() {
+      return window.scrollTo(0, 0);
+    }
+  };
+
+  Theme.progress = {
+    init: function() {
+      return Main.ready(function() {
+        return Theme.progress.refresh();
+      });
+    },
+    refresh: function() {
+      if (!d.body) {
+        return;
+      }
+      if (Conf['Reading Progress']) {
+        if (Theme.progress.el) {
+          return;
+        }
+        Theme.progress.fill = $.el('div', {
+          className: 'progress-fill'
+        });
+        Theme.progress.el = $.el('div', {
+          id: 'reading-progress'
+        });
+        $.add(Theme.progress.el, Theme.progress.fill);
+        $.add(d.body, Theme.progress.el);
+        $.on(window, 'scroll resize', Theme.progress.onScroll);
+        return Theme.progress.onScroll();
+      } else if (Theme.progress.el) {
+        $.off(window, 'scroll resize', Theme.progress.onScroll);
+        $.rm(Theme.progress.el);
+        delete Theme.progress.el;
+        return delete Theme.progress.fill;
+      }
+    },
+    onScroll: function() {
+      if (Theme.progress.ticking) {
+        return;
+      }
+      Theme.progress.ticking = true;
+      return $.queueTask(function() {
+        var fill, fraction, max, top;
+        Theme.progress.ticking = false;
+        if (!(fill = Theme.progress.fill)) {
+          return;
+        }
+        max = d.body.scrollHeight - window.innerHeight;
+        top = window.pageYOffset || doc.scrollTop;
+        fraction = max > 0 ? Math.min(1, Math.max(0, top / max)) : 0;
+        return fill.style.width = ((fraction * 100).toFixed(2)) + "%";
+      });
+    }
+  };
+
+  Theme.reveal = {
+    limit: 16,
+    init: function() {
+      $.one(d, '4chanXInitFinished', Theme.reveal.run);
+      return $.on(d, 'IndexRefresh', Theme.reveal.run);
+    },
+    run: function() {
+      var i, j, len, node, nodes;
+      if (!(Conf['Animations'] && Conf['Reveal on Load'] && Theme.motionEnabled())) {
+        return;
+      }
+      nodes = $$(".thread > " + g.SITE.selectors.postContainer + ", .catalog-thread");
+      for (i = j = 0, len = nodes.length; j < len; i = ++j) {
+        node = nodes[i];
+        if (!(i < Theme.reveal.limit)) {
+          continue;
+        }
+        node.style.setProperty('--fx-i', i);
+        $.addClass(node, 'fx-reveal');
+        $.one(node, 'animationend', Theme.reveal.done);
+      }
+    },
+    done: function() {
+      $.rmClass(this, 'fx-reveal');
+      return this.style.removeProperty('--fx-i');
+    }
+  };
+
+  Theme.dossier = {
+    init: function() {
+      if (g.VIEW !== 'thread') {
+        return;
+      }
+      $.one(d, '4chanXInitFinished', Theme.dossier.refresh);
+      $.on(d, 'ThreadUpdate', Theme.dossier.update);
+      return $.on(d, 'PostsInserted', Theme.dossier.update);
+    },
+    thread: function() {
+      if (!(g.VIEW === 'thread' && g.threads)) {
+        return null;
+      }
+      return g.threads.get(g.BOARD.ID + "." + g.THREADID);
+    },
+    refresh: function() {
+      var ref, thread;
+      thread = Theme.dossier.thread();
+      if (!((thread != null ? (ref = thread.OP) != null ? ref.nodes.root : void 0 : void 0) && thread.nodes.root && Theme.enabled() && Theme.style() === 'dossier' && Conf['Dossier Header'])) {
+        Theme.dossier.remove();
+        return;
+      }
+      if (!Theme.dossier.el) {
+        Theme.dossier.build();
+        $.before(thread.nodes.root, Theme.dossier.el);
+      }
+      return Theme.dossier.update();
+    },
+    remove: function() {
+      if (!Theme.dossier.el) {
+        return;
+      }
+      $.rm(Theme.dossier.el);
+      delete Theme.dossier.el;
+      return delete Theme.dossier.nodes;
+    },
+    build: function() {
+      var el;
+      Theme.dossier.el = el = $.el('div', {
+        id: 'rp-dossier'
+      }, {innerHTML: "<div class=\"rp-dossier-head\"><span class=\"rp-tag\">Case file</span><span class=\"rp-dossier-no\"></span><span class=\"rp-dossier-board\"></span><span class=\"rp-status\"></span></div><dl><div><dt>Opened</dt><dd class=\"rp-opened\"></dd></div><div><dt>Entries</dt><dd class=\"rp-entries\"></dd></div><div><dt>Files</dt><dd class=\"rp-files\"></dd></div><div><dt>Posters</dt><dd class=\"rp-posters\"></dd></div><div><dt>Last entry</dt><dd class=\"rp-last\"></dd></div></dl><span class=\"rp-stamp\" aria-hidden=\"true\">Declassified</span>"});
+      return Theme.dossier.nodes = {
+        no: $('.rp-dossier-no', el),
+        board: $('.rp-dossier-board', el),
+        status: $('.rp-status', el),
+        opened: $('.rp-opened', el),
+        entries: $('.rp-entries', el),
+        files: $('.rp-files', el),
+        posters: $('.rp-posters', el),
+        last: $('.rp-last', el)
+      };
+    },
+    update: function() {
+      var ID, boardTitle, files, j, last, len, nodes, post, ref, ref1, ref2, status, thread;
+      if (!((nodes = Theme.dossier.nodes) && (thread = Theme.dossier.thread()))) {
+        return;
+      }
+      files = 0;
+      last = null;
+      ref = thread.posts.keys;
+      for (j = 0, len = ref.length; j < len; j++) {
+        ID = ref[j];
+        post = thread.posts.get(ID);
+        if (!post) {
+          continue;
+        }
+        files += post.files.length;
+        last = post;
+      }
+      boardTitle = ((ref1 = $('.boardTitle')) != null ? ref1.textContent.replace(/^\/\w+\/\s*-\s*/, '') : void 0) || '';
+      nodes.no.textContent = "No. " + thread.ID;
+      nodes.board.textContent = "/" + g.BOARD.ID + "/" + (boardTitle ? ' · ' + boardTitle : '');
+      nodes.opened.textContent = Theme.dossier.formatDate(thread.OP.info.date);
+      nodes.entries.textContent = thread.posts.keys.length;
+      nodes.files.textContent = files;
+      nodes.posters.textContent = (ref2 = thread.ipCount) != null ? ref2 : '—';
+      nodes.last.textContent = (last != null ? last.info.date : void 0) ? Theme.dossier.relative(last.info.date) : '—';
+      status = (function() {
+        switch (false) {
+          case !thread.isArchived:
+            return 'archived';
+          case !thread.isDead:
+            return 'expired';
+          case !thread.isClosed:
+            return 'closed';
+          case !thread.isSticky:
+            return 'pinned';
+          default:
+            return 'open';
+        }
+      })();
+      nodes.status.dataset.status = status;
+      return nodes.status.textContent = status;
+    },
+    formatDate: function(date) {
+      var pad;
+      if (!(date instanceof Date && !isNaN(date))) {
+        return '—';
+      }
+      pad = function(n) {
+        return ('0' + n).slice(-2);
+      };
+      return (date.getFullYear()) + "-" + (pad(date.getMonth() + 1)) + "-" + (pad(date.getDate())) + " " + (pad(date.getHours())) + ":" + (pad(date.getMinutes()));
+    },
+    relative: function(date) {
+      var days, diff, hours, minutes;
+      if (!(date instanceof Date && !isNaN(date))) {
+        return '—';
+      }
+      diff = Math.max(0, Date.now() - date.getTime());
+      if (diff < 60 * 1000) {
+        return 'just now';
+      }
+      minutes = Math.floor(diff / (60 * 1000));
+      if (minutes < 60) {
+        return minutes + " min ago";
+      }
+      hours = Math.floor(minutes / 60);
+      if (hours < 48) {
+        return hours + " h ago";
+      }
+      days = Math.floor(hours / 24);
+      return days + " d ago";
+    }
+  };
+
+  Theme.redact = {
+    init: function() {
+      if (!(typeof Header !== "undefined" && Header !== null ? Header.addShortcut : void 0)) {
+        return;
+      }
+      Theme.redact.shortcut = $.el('a', {
+        className: 'redact-link fa fa-eye-slash',
+        href: 'javascript:;'
+      });
+      $.on(Theme.redact.shortcut, 'click', Theme.redact.toggle);
+      return Theme.redact.refresh();
+    },
+    active: function() {
+      return $.hasClass(doc, 'rp-redacted');
+    },
+    toggle: function() {
+      return Theme.redact.set(!Theme.redact.active());
+    },
+    set: function(active) {
+      Theme.setClass('rp-redacted', active);
+      return Theme.redact.refresh();
+    },
+    refresh: function() {
+      var active, link;
+      if (!(link = Theme.redact.shortcut)) {
+        return;
+      }
+      active = Theme.redact.active();
+      link.textContent = active ? 'Reveal' : 'Redact';
+      link.title = (active ? 'Reveal the page' : 'Redact every post on the page') + " (" + (Conf['Toggle redaction'] || 'no keybind') + ")";
+      $.rmClass(link, 'fa-eye', 'fa-eye-slash');
+      $.addClass(link, (active ? 'fa-eye' : 'fa-eye-slash'));
+      if (Conf['Redaction Shortcut']) {
+        if (!link.parentNode) {
+          return Header.addShortcut('redact', link, 805);
+        }
+      } else if (link.parentNode) {
+        return Header.rmShortcut(link);
+      }
+    }
+  };
+
+  Theme.home = {
+    active: false,
+    init: function() {
+      if (!doc) {
+        return;
+      }
+      Theme.home.active = true;
+      Theme.apply();
+      Theme.watch();
+      return $.onExists(doc, 'body', function() {
+        $.addStyle(CSS.fonts, 'fourchanx-fonts-css');
+        $.addStyle(CSS.home, 'fourchanx-home-css');
+        return Theme.home.build();
+      });
+    },
+    build: function() {
+      var button, el, hd, header, j, len, ref;
+      if (Theme.home.el) {
+        return;
+      }
+      Theme.home.el = el = $.el('div', {
+        id: 'rp-switch'
+      }, {innerHTML: "<span class=\"rp-switch-label\">Theme</span><span class=\"rp-switch-group\" role=\"group\" aria-label=\"Theme\"><button type=\"button\" data-theme=\"gruvpine\">Gruvpine Dark</button><button type=\"button\" data-theme=\"gruvpine-light\">Gruvpine Light</button><button type=\"button\" data-theme=\"rose-pine\">Rosé Pine</button><button type=\"button\" data-theme=\"rose-pine-dawn\">Rosé Pine Dawn</button><button type=\"button\" data-theme=\"retro-yotsuba\">Yotsuba</button><button type=\"button\" data-theme=\"retro-yotsuba-b\">Yotsuba B</button><button type=\"button\" data-theme=\"none\">Off</button></span><button type=\"button\" class=\"rp-switch-auto\" title=\"Follow the OS light/dark setting\">Auto</button>"});
+      ref = $$('button[data-theme]', el);
+      for (j = 0, len = ref.length; j < len; j++) {
+        button = ref[j];
+        $.on(button, 'click', Theme.home.pick);
+      }
+      $.on($('.rp-switch-auto', el), 'click', Theme.home.toggleAuto);
+      Theme.home.refresh();
+      if ((hd = $.id('hd'))) {
+        return $.add(hd, el);
+      } else if ((header = $('body > header'))) {
+        return $.add(header, el);
+      } else {
+        return $.prepend(d.body, el);
+      }
+    },
+    pick: function() {
+      var theme;
+      theme = this.dataset.theme;
+      if (!(theme === 'none' || indexOf.call(Theme.variants, theme) >= 0)) {
+        return;
+      }
+      if (Conf['Auto Theme']) {
+        Conf['Auto Theme'] = false;
+        $.set('Auto Theme', false);
+      }
+      Conf['Theme'] = theme;
+      $.set('Theme', theme);
+      Theme.apply();
+      return $.event('ThemeChanged', {
+        theme: Theme.current()
+      });
+    },
+    toggleAuto: function() {
+      if (!Theme.enabled()) {
+        return;
+      }
+      Conf['Auto Theme'] = !Conf['Auto Theme'];
+      $.set('Auto Theme', Conf['Auto Theme']);
+      return Theme.apply();
+    },
+    refresh: function() {
+      var auto, button, el, j, len, on_, ref, theme;
+      if (!(el = Theme.home.el)) {
+        return;
+      }
+      theme = Theme.current();
+      ref = $$('button[data-theme]', el);
+      for (j = 0, len = ref.length; j < len; j++) {
+        button = ref[j];
+        on_ = button.dataset.theme === theme;
+        (on_ ? $.addClass : $.rmClass)(button, 'rp-on');
+        button.setAttribute('aria-pressed', on_);
+      }
+      auto = $('.rp-switch-auto', el);
+      auto.disabled = theme === 'none';
+      auto.setAttribute('aria-pressed', !!Conf['Auto Theme']);
+      (Conf['Auto Theme'] ? $.addClass : $.rmClass)(auto, 'rp-on');
+    }
+  };
+
+  return Theme;
 
 }).call(this);
 
@@ -14405,6 +19366,52 @@ UI = (function() {
 
 }).call(this);
 
+BlurThumbs = (function() {
+  var BlurThumbs;
+
+  BlurThumbs = {
+    init: function() {
+      var entry, ref;
+      if ((ref = g.VIEW) !== 'index' && ref !== 'thread' && ref !== 'catalog') {
+        return;
+      }
+      BlurThumbs.set(Conf['Blur Thumbnails']);
+      $.sync('Blur Thumbnails', function(val) {
+        Conf['Blur Thumbnails'] = !!val;
+        return BlurThumbs.set(Conf['Blur Thumbnails']);
+      });
+      if (!(typeof Header !== "undefined" && Header !== null ? Header.menu : void 0)) {
+        return;
+      }
+      entry = $.el('a', {
+        href: 'javascript:;'
+      });
+      $.on(entry, 'click', BlurThumbs.toggle);
+      return Header.menu.addEntry({
+        el: entry,
+        order: 96,
+        open: function() {
+          entry.textContent = Conf['Blur Thumbnails'] ? 'Unblur thumbnails' : 'Blur thumbnails';
+          return true;
+        }
+      });
+    },
+    set: function(on_) {
+      return (on_ ? $.addClass : $.rmClass)(doc, 'blur-thumbs');
+    },
+    toggle: function() {
+      var val;
+      val = !Conf['Blur Thumbnails'];
+      Conf['Blur Thumbnails'] = val;
+      $.set('Blur Thumbnails', val);
+      return BlurThumbs.set(val);
+    }
+  };
+
+  return BlurThumbs;
+
+}).call(this);
+
 FappeTyme = (function() {
   var FappeTyme;
 
@@ -14558,7 +19565,7 @@ Gallery = (function() {
       nodes.el = dialog = $.el('div', {
         id: 'a-gallery'
       });
-      $.extend(dialog, {innerHTML: "<div class=\"gal-viewport\"><span class=\"gal-buttons\"><a href=\"javascript:;\" class=\"gal-start\" title=\"Start slideshow\"><i></i></a><a href=\"javascript:;\" class=\"gal-stop\" title=\"Stop slideshow\"><i></i></a><a href=\"javascript:;\" class=\"menu-button\"><i></i></a><a href=\"javascript:;\" class=\"gal-close\">×</a></span><div class=\"gal-labels\"><span class=\"gal-count\"><span class=\"count\"></span> / <span class=\"total\"></span></span><a class=\"gal-name\" target=\"_blank\"></a><span class=\"gal-sauce\"></span></div><div class=\"gal-prev\"></div><div class=\"gal-image\"><a href=\"javascript:;\"><img></a></div><div class=\"gal-next\"></div></div><div class=\"gal-thumbnails\"></div>"});
+      $.extend(dialog, {innerHTML: "<div class=\"gal-viewport\"><span class=\"gal-buttons\"><a href=\"javascript:;\" class=\"gal-start\" title=\"Start slideshow\"><i></i></a><a href=\"javascript:;\" class=\"gal-stop\" title=\"Stop slideshow\"><i></i></a><a href=\"javascript:;\" class=\"menu-button\"><i></i></a><a href=\"javascript:;\" class=\"gal-close\">×</a></span><div class=\"gal-labels\"><span class=\"gal-count\"><span class=\"count\"></span> / <span class=\"total\"></span></span><a class=\"gal-name\" target=\"_blank\"></a><span class=\"gal-sauce\"></span><span class=\"gal-vim-keys\" title=\"Vim gallery keys (custom keybinds take priority)\">h/k previous &middot; j/l next &middot; q close</span></div><div class=\"gal-prev\"></div><div class=\"gal-image\"><a href=\"javascript:;\"><img></a></div><div class=\"gal-next\"></div></div><div class=\"gal-thumbnails\"></div>"});
       ref = {
         buttons: '.gal-buttons',
         frame: '.gal-image',
@@ -14568,12 +19575,14 @@ Gallery = (function() {
         sauce: '.gal-sauce',
         thumbs: '.gal-thumbnails',
         next: '.gal-image a',
-        current: '.gal-image img'
+        current: '.gal-image img',
+        vimKeys: '.gal-vim-keys'
       };
       for (key in ref) {
         value = ref[key];
         nodes[key] = $(value, dialog);
       }
+      nodes.vimKeys.hidden = !Conf['Vim Gallery Keys'];
       menuButton = $('.menu-button', dialog);
       nodes.menu = new UI.Menu('gallery');
       $.on(nodes.frame, 'click', cb.blank);
@@ -14802,7 +19811,16 @@ Gallery = (function() {
     },
     cb: {
       keybinds: function(e) {
-        var cb, key;
+        var cb, key, ref, ref1;
+        if (!Gallery.nodes) {
+          return;
+        }
+        if (e.defaultPrevented || e.isComposing) {
+          return;
+        }
+        if (((ref = e.target) != null ? ref.isContentEditable : void 0) || ((ref1 = e.target) != null ? typeof ref1.closest === "function" ? ref1.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]') : void 0 : void 0)) {
+          return;
+        }
         if (!(key = Keybinds.keyCode(e))) {
           return;
         }
@@ -14829,6 +19847,20 @@ Gallery = (function() {
               return Gallery.cb.download;
           }
         })();
+        if (!cb && Conf['Vim Gallery Keys']) {
+          cb = (function() {
+            switch (key) {
+              case 'h':
+              case 'k':
+                return Gallery.cb.prev;
+              case 'j':
+              case 'l':
+                return Gallery.cb.next;
+              case 'q':
+                return Gallery.cb.close;
+            }
+          })();
+        }
         if (!cb) {
           return;
         }
@@ -14980,6 +20012,11 @@ Gallery = (function() {
           return style.maxWidth = style.maxHeight = style.margin = '';
         }
       }),
+      setVimKeys: function() {
+        if (Gallery.nodes) {
+          return Gallery.nodes.vimKeys.hidden = !this.checked;
+        }
+      },
       setDelay: function() {
         return Gallery.delay = +this.value;
       }
@@ -15008,6 +20045,9 @@ Gallery = (function() {
           $.on(input, 'change', Gallery.cb.setFitness);
         }
         $.event('change', null, input);
+        if (name === 'Vim Gallery Keys') {
+          $.on(input, 'change', Gallery.cb.setVimKeys);
+        }
         $.on(input, 'change', $.cb.checked);
         if (name === 'Hide Thumbnails' || name === 'Fit Width' || name === 'Fit Height' || name === 'Stretch to Fit') {
           $.on(input, 'change', Gallery.cb.setHeight);
@@ -15020,7 +20060,7 @@ Gallery = (function() {
         var delayInput, delayLabel, item, subEntries;
         subEntries = (function() {
           var i, len, ref, results;
-          ref = ['Hide Thumbnails', 'Fit Width', 'Fit Height', 'Stretch to Fit', 'Scroll to Post'];
+          ref = ['Hide Thumbnails', 'Fit Width', 'Fit Height', 'Stretch to Fit', 'Scroll to Post', 'Vim Gallery Keys'];
           results = [];
           for (i = 0, len = ref.length; i < len; i++) {
             item = ref[i];
@@ -17848,6 +22888,253 @@ DownloadLink = (function() {
 
 }).call(this);
 
+ExportLink = (function() {
+  var ExportLink;
+
+  ExportLink = {
+    init: function() {
+      var entry, format, i, label, len, ref, ref1;
+      if (!(g.VIEW === 'thread' && Conf['Menu'] && Conf['Thread Export'])) {
+        return;
+      }
+      entry = {
+        el: $.el('div', {
+          textContent: 'Export thread'
+        }),
+        order: 65,
+        open: function(post) {
+          return !post.isReply;
+        },
+        subEntries: []
+      };
+      ref = [['Markdown', 'md'], ['JSON', 'json'], ['HTML page', 'html']];
+      for (i = 0, len = ref.length; i < len; i++) {
+        ref1 = ref[i], label = ref1[0], format = ref1[1];
+        entry.subEntries.push(ExportLink.sub(label, format));
+      }
+      return Menu.menu.addEntry(entry);
+    },
+    sub: function(label, format) {
+      var el;
+      el = $.el('a', {
+        href: 'javascript:;',
+        textContent: label
+      });
+      $.on(el, 'click', function() {
+        return ExportLink.save(format);
+      });
+      return {
+        el: el,
+        open: function() {
+          return true;
+        }
+      };
+    },
+    thread: function() {
+      return g.threads.get(g.BOARD.ID + "." + g.THREADID);
+    },
+    records: function(thread) {
+      var out;
+      out = [];
+      thread.posts.forEach(function(post) {
+        var f, key, q, rec;
+        if (post.isFetchedQuote) {
+          return;
+        }
+        rec = {
+          no: post.ID,
+          time: post.info.date ? post.info.date.toISOString() : null,
+          name: post.info.name || 'Anonymous',
+          tripcode: post.info.tripcode,
+          subject: post.info.subject,
+          capcode: post.info.capcode,
+          id: post.info.uniqueID,
+          flag: post.info.flag,
+          you: !!(typeof QuoteYou !== "undefined" && QuoteYou !== null ? typeof QuoteYou.isYou === "function" ? QuoteYou.isYou(post) : void 0 : void 0),
+          quotes: (function() {
+            var i, len, ref, results;
+            ref = post.quotes;
+            results = [];
+            for (i = 0, len = ref.length; i < len; i++) {
+              q = ref[i];
+              results.push(+q.split('.')[1]);
+            }
+            return results;
+          })(),
+          comment: post.info.comment || '',
+          files: (function() {
+            var i, len, ref, results;
+            ref = post.files;
+            results = [];
+            for (i = 0, len = ref.length; i < len; i++) {
+              f = ref[i];
+              results.push({
+                name: f.name,
+                url: f.url,
+                size: f.size,
+                dimensions: f.dimensions,
+                md5: f.MD5
+              });
+            }
+            return results;
+          })()
+        };
+        for (key in rec) {
+          if (rec[key] === void 0) {
+            delete rec[key];
+          }
+        }
+        return out.push(rec);
+      });
+      return out;
+    },
+    meta: function(thread) {
+      return {
+        board: g.BOARD.ID,
+        thread: thread.ID,
+        title: thread.OP.info.subject || Get.threadExcerpt(thread).replace(/^\/\w+\/ - /, ''),
+        url: location.origin + "/" + g.BOARD.ID + "/thread/" + thread.ID,
+        exported: new Date().toISOString()
+      };
+    },
+    build: function(format) {
+      var meta, records, thread;
+      thread = ExportLink.thread();
+      meta = ExportLink.meta(thread);
+      records = ExportLink.records(thread);
+      switch (format) {
+        case 'json':
+          return [
+            JSON.stringify({
+              meta: meta,
+              posts: records
+            }, null, 2), 'application/json'
+          ];
+        case 'md':
+          return [ExportLink.markdown(meta, records), 'text/markdown'];
+        case 'html':
+          return [ExportLink.html(meta, records, thread), 'text/html'];
+      }
+    },
+    markdown: function(meta, records) {
+      var file, head, i, j, len, len1, lines, rec, ref, tag;
+      lines = ["# /" + meta.board + "/ – " + meta.title, '', "Thread No." + meta.thread + " · " + records.length + " posts · exported " + (meta.exported.slice(0, 10)) + " · <" + meta.url + ">", ''];
+      for (i = 0, len = records.length; i < len; i++) {
+        rec = records[i];
+        head = "### >>" + rec.no + " · " + rec.name;
+        if (rec.tripcode) {
+          head += " " + rec.tripcode;
+        }
+        if (rec.capcode) {
+          head += " ## " + rec.capcode;
+        }
+        if (rec.id) {
+          head += " (ID: " + rec.id + ")";
+        }
+        if (rec.time) {
+          head += " · " + rec.time;
+        }
+        if (rec.you) {
+          head += ' · (You)';
+        }
+        lines.push(head);
+        if (rec.subject) {
+          lines.push("**" + rec.subject + "**", '');
+        }
+        ref = rec.files;
+        for (j = 0, len1 = ref.length; j < len1; j++) {
+          file = ref[j];
+          tag = /\.(?:jpe?g|png|gif|webp)$/i.test(file.url) ? '!' : '';
+          lines.push(tag + "[" + file.name + "](" + file.url + ")" + (file.size ? " · " + file.size : '') + (file.dimensions ? " · " + file.dimensions : ''));
+        }
+        if (rec.files.length) {
+          lines.push('');
+        }
+        if (rec.comment) {
+          lines.push(rec.comment.replace(/^>>(\d+)/mg, '>>$1'));
+        }
+        lines.push('');
+      }
+      return lines.join('\n') + '\n';
+    },
+    palette: function() {
+      var fallback, i, len, name, names, out, style, val;
+      names = ['base', 'surface', 'overlay', 'muted', 'subtle', 'text', 'accent', 'quote', 'heading', 'love', 'hl-med'];
+      fallback = {
+        base: '#25232b',
+        surface: '#302d37',
+        overlay: '#3a3642',
+        muted: '#958b97',
+        subtle: '#b1a4ac',
+        text: '#e4d6be',
+        accent: '#e9b86b',
+        quote: '#a7b879',
+        heading: '#e9b86b',
+        love: '#eb6f92',
+        'hl-med': '#48424f'
+      };
+      style = window.getComputedStyle(doc);
+      out = {};
+      for (i = 0, len = names.length; i < len; i++) {
+        name = names[i];
+        val = style.getPropertyValue("--rp-" + name).trim();
+        out[name] = val || fallback[name];
+      }
+      return out;
+    },
+    html: function(meta, records, thread) {
+      var comment, file, files, p, post, posts, rec, thumb;
+      p = ExportLink.palette();
+      posts = (function() {
+        var i, len, results;
+        results = [];
+        for (i = 0, len = records.length; i < len; i++) {
+          rec = records[i];
+          post = thread.posts.get(rec.no);
+          comment = (post != null ? post.nodes.comment.innerHTML : void 0) || E(rec.comment).replace(/\n/g, '<br>');
+          comment = comment.replace(/href="(?:[^"]*#)?p(\d+)"/g, 'href="#p$1"');
+          files = (function() {
+            var j, len1, ref, results1;
+            ref = rec.files;
+            results1 = [];
+            for (j = 0, len1 = ref.length; j < len1; j++) {
+              file = ref[j];
+              thumb = /\.(?:jpe?g|png|gif|webp)$/i.test(file.url) ? "<a href=\"" + (E(file.url)) + "\"><img loading=\"lazy\" src=\"" + (E(file.url)) + "\" alt=\"" + (E(file.name)) + "\"></a>" : '';
+              results1.push("<div class=\"file\">" + thumb + "<a href=\"" + (E(file.url)) + "\">" + (E(file.name)) + "</a> <small>" + (E(file.size || '')) + " " + (E(file.dimensions || '')) + "</small></div>");
+            }
+            return results1;
+          })();
+          results.push("<article class=\"post" + (rec.you ? ' you' : '') + "\" id=\"p" + rec.no + "\">\n  <header>" + (rec.subject ? "<b class=\"subject\">" + (E(rec.subject)) + "</b> " : '') + "<span class=\"name\">" + (E(rec.name)) + "</span>" + (rec.tripcode ? " <span class=\"trip\">" + (E(rec.tripcode)) + "</span>" : '') + (rec.capcode ? " <span class=\"cap\">## " + (E(rec.capcode)) + "</span>" : '') + (rec.id ? " <span class=\"uid\">ID: " + (E(rec.id)) + "</span>" : '') + " <time datetime=\"" + (E(rec.time || '')) + "\">" + (E(rec.time || '').replace('T', ' ').slice(0, 19)) + "</time> <a class=\"no\" href=\"#p" + rec.no + "\">No." + rec.no + "</a>" + (rec.you ? ' <span class="you">(You)</span>' : '') + "</header>\n  " + (files.join('')) + "\n  <blockquote>" + comment + "</blockquote>\n</article>");
+        }
+        return results;
+      })();
+      return "<!doctype html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>/" + (E(meta.board)) + "/ – " + (E(meta.title)) + "</title>\n<style>\n  :root{color-scheme:dark light}\n  body{margin:0;padding:24px 16px 64px;background:" + p.base + ";color:" + p.text + ";font:14px/1.55 ui-monospace,\"DM Mono\",Menlo,Consolas,monospace;max-width:960px;margin-inline:auto}\n  a{color:" + p.accent + ";text-decoration:none}a:hover{color:" + p.love + "}\n  h1{font-size:20px;margin:0 0 4px;color:" + p.heading + "}.meta{color:" + p.muted + ";font-size:12px;margin-bottom:24px}\n  .post{background:" + p.surface + ";border:1px solid " + p['hl-med'] + ";border-radius:6px;padding:10px 14px;margin-bottom:10px}\n  .post.you{border-left:3px solid " + p.accent + "}\n  header{color:" + p.muted + ";font-size:12px;margin-bottom:6px}.name{color:" + p.subtle + ";font-weight:600}.subject{color:" + p.heading + "}.cap{color:" + p.love + "}.you{color:" + p.accent + "}\n  blockquote{margin:0;white-space:normal;overflow-wrap:anywhere}.quote{color:" + p.quote + "}.quotelink{color:" + p.accent + "}\n  .file{font-size:12px;color:" + p.muted + ";margin:4px 0}.file img{display:block;max-width:320px;max-height:320px;border-radius:4px;margin-bottom:4px}\n  pre{background:" + p.overlay + ";padding:8px 10px;border-radius:4px;overflow:auto}\n  s{background:" + p['hl-med'] + ";color:transparent}s:hover{color:inherit}\n</style></head><body>\n<h1>/" + (E(meta.board)) + "/ – " + (E(meta.title)) + "</h1>\n<div class=\"meta\">Thread <a href=\"" + (E(meta.url)) + "\">No." + meta.thread + "</a> · " + records.length + " posts · exported " + (E(meta.exported.slice(0, 16).replace('T', ' '))) + " UTC</div>\n" + (posts.join('\n')) + "\n</body></html>";
+    },
+    save: function(format) {
+      var a, blob, body, ref, type, url;
+      ref = ExportLink.build(format), body = ref[0], type = ref[1];
+      blob = new Blob([body], {
+        type: type
+      });
+      url = URL.createObjectURL(blob);
+      a = $.el('a', {
+        href: url,
+        download: g.BOARD.ID + "-" + g.THREADID + "." + format
+      });
+      $.add(d.body, a);
+      a.click();
+      $.rm(a);
+      setTimeout((function() {
+        return URL.revokeObjectURL(url);
+      }), 10 * $.SECOND);
+      return new Notice('info', "Exported thread No." + g.THREADID + " as " + (format.toUpperCase()) + ".", 4);
+    }
+  };
+
+  return ExportLink;
+
+}).call(this);
+
 Menu = (function() {
   var Menu;
 
@@ -18346,6 +23633,118 @@ CatalogLinks = (function() {
   };
 
   return CatalogLinks;
+
+}).call(this);
+
+CodeBlocks = (function() {
+  var CodeBlocks;
+
+  CodeBlocks = {
+    init: function() {
+      var ref;
+      if (!(((ref = g.VIEW) === 'index' || ref === 'thread') && Conf['Code Block Tools'])) {
+        return;
+      }
+      return Callbacks.Post.push({
+        name: 'Code Block Tools',
+        cb: this.node
+      });
+    },
+    node: function() {
+      var i, len, pre, ref;
+      ref = $$('pre.prettyprint', this.nodes.comment);
+      for (i = 0, len = ref.length; i < len; i++) {
+        pre = ref[i];
+        if ($.hasClass(pre.parentNode, 'code-body')) {
+          CodeBlocks.bind(pre.parentNode.parentNode, pre);
+          continue;
+        }
+        CodeBlocks.wrap(pre);
+      }
+    },
+    wrap: function(pre) {
+      var block, body;
+      block = $.el('div', {
+        className: 'code-block'
+      });
+      $.extend(block, {innerHTML: "<div class=\"code-tools\"><span class=\"code-lines\"></span><a class=\"code-copy\" href=\"javascript:;\" title=\"Copy this block\">Copy</a></div><div class=\"code-body\"></div>"});
+      $.before(pre, block);
+      body = $('.code-body', block);
+      if (Conf['Code Line Numbers']) {
+        $.addClass(block, 'numbered');
+        $.add(body, $.el('div', {
+          className: 'code-gutter',
+          ariaHidden: 'true'
+        }));
+      }
+      $.add(body, pre);
+      CodeBlocks.measure(block, pre);
+      return CodeBlocks.bind(block, pre);
+    },
+    measure: function(block, pre) {
+      var gutter, lines, n, numbers, text;
+      text = pre.textContent.replace(/\n$/, '');
+      lines = text ? text.split('\n').length : 1;
+      $('.code-lines', block).textContent = lines + " line" + (lines === 1 ? '' : 's');
+      if ((gutter = $('.code-gutter', block))) {
+        numbers = [];
+        n = 0;
+        while (n < lines) {
+          numbers.push(++n);
+        }
+        return gutter.textContent = numbers.join('\n');
+      }
+    },
+    bind: function(block, pre) {
+      var button;
+      button = $('.code-copy', block);
+      if (!button) {
+        return;
+      }
+      return $.on(button, 'click', function() {
+        return CodeBlocks.copy(pre, button);
+      });
+    },
+    copy: function(pre, button) {
+      var done, ref, text;
+      text = pre.textContent;
+      done = function(ok) {
+        button.textContent = ok ? 'Copied' : 'Failed';
+        return setTimeout((function() {
+          return button.textContent = 'Copy';
+        }), 1400);
+      };
+      if ((ref = navigator.clipboard) != null ? ref.writeText : void 0) {
+        return navigator.clipboard.writeText(text).then((function() {
+          return done(true);
+        }), (function() {
+          return done(CodeBlocks.legacyCopy(text));
+        }));
+      } else {
+        return done(CodeBlocks.legacyCopy(text));
+      }
+    },
+    legacyCopy: function(text) {
+      var ok, ta;
+      ta = $.el('textarea', {
+        value: text
+      });
+      ta.style.cssText = 'position: fixed; left: -9999px;';
+      $.add(d.body, ta);
+      ta.select();
+      ok = (function() {
+        try {
+          return d.execCommand('copy');
+        } catch (error) {
+          return false;
+        }
+      })();
+      $.rm(ta);
+      return ok;
+    }
+  };
+
+  return CodeBlocks;
 
 }).call(this);
 
@@ -19164,6 +24563,30 @@ Keybinds = (function() {
           break;
         case Conf['Open settings']:
           Settings.open();
+          break;
+        case Conf['Toggle redaction']:
+          Theme.redact.toggle();
+          break;
+        case Conf['Toggle thumbnail blur']:
+          BlurThumbs.toggle();
+          break;
+        case Conf['Command palette']:
+          if (!Conf['Command Palette']) {
+            return;
+          }
+          CommandPalette.toggle();
+          break;
+        case Conf['Search thread']:
+          if (!ThreadSearch.el) {
+            return;
+          }
+          ThreadSearch.toggle();
+          break;
+        case Conf['Toggle pinned posts']:
+          if (!Pins.db) {
+            return;
+          }
+          Pins.togglePanel();
           break;
         case Conf['Close']:
           if (Settings.dialog) {
@@ -20015,6 +25438,241 @@ PassMessage = (function() {
 
 }).call(this);
 
+Pins = (function() {
+  var Pins;
+
+  Pins = {
+    init: function() {
+      var ref;
+      if (!Conf['Pinned Posts']) {
+        return;
+      }
+      Pins.db = new DataBoard('pinnedPosts', Pins.refresh, true);
+      if (typeof Header !== "undefined" && Header !== null ? Header.addShortcut : void 0) {
+        Pins.shortcut = $.el('a', {
+          className: 'pins-link fa fa-thumb-tack',
+          textContent: 'Pins',
+          title: 'Pinned posts',
+          href: 'javascript:;'
+        });
+        $.on(Pins.shortcut, 'click', Pins.toggle);
+        Header.addShortcut('pins', Pins.shortcut, 585);
+        Pins.updateShortcut();
+      }
+      if ((ref = g.VIEW) === 'index' || ref === 'thread') {
+        return Callbacks.Post.push({
+          name: 'Pinned Posts',
+          cb: Pins.node
+        });
+      }
+    },
+    node: function() {
+      if (this.isClone) {
+        return;
+      }
+      return this.nodes.root.classList.toggle('pinned-post', !!Pins.get(this));
+    },
+    get: function(post) {
+      return Pins.db.get({
+        boardID: post.board.ID,
+        threadID: post.thread.ID,
+        postID: post.ID
+      });
+    },
+    excerpt: function(post) {
+      var ref, ref1, text;
+      text = ((ref = post.info.subject) != null ? ref.trim() : void 0) || (typeof post.commentDisplay === "function" ? post.commentDisplay().replace(/\n+/g, ' // ') : void 0) || ((ref1 = post.file) != null ? ref1.name : void 0) || ("No." + post.ID);
+      if (text.length > 90) {
+        return text.slice(0, 87) + "...";
+      } else {
+        return text;
+      }
+    },
+    toggle: function(post) {
+      var key, ref;
+      if (!(post != null ? post.ID : void 0)) {
+        return Pins.togglePanel();
+      }
+      key = {
+        boardID: post.board.ID,
+        threadID: post.thread.ID,
+        postID: post.ID
+      };
+      if (Pins.get(post)) {
+        Pins.db["delete"](key, Pins.refresh);
+        post.nodes.root.classList.remove('pinned-post');
+        return new Notice('info', "Unpinned No." + post.ID + ".", 2);
+      } else {
+        key.val = {
+          excerpt: Pins.excerpt(post),
+          name: post.info.nameBlock,
+          time: ((ref = post.info.date) != null ? ref.getTime() : void 0) || Date.now(),
+          added: Date.now()
+        };
+        Pins.db.set(key, Pins.refresh);
+        post.nodes.root.classList.add('pinned-post');
+        return new Notice('info', "Pinned No." + post.ID + ".", 2);
+      }
+    },
+    all: function() {
+      var boardID, data, out, postID, posts, ref, ref1, site, siteID, threadID, threads;
+      out = [];
+      ref = Pins.db.data;
+      for (siteID in ref) {
+        site = ref[siteID];
+        if (site != null ? site.boards : void 0) {
+          ref1 = site.boards;
+          for (boardID in ref1) {
+            threads = ref1[boardID];
+            for (threadID in threads) {
+              posts = threads[threadID];
+              for (postID in posts) {
+                data = posts[postID];
+                if (data && typeof data === 'object') {
+                  out.push({
+                    siteID: siteID,
+                    boardID: boardID,
+                    threadID: +threadID,
+                    postID: +postID,
+                    data: data
+                  });
+                }
+              }
+            }
+          }
+        }
+      }
+      out.sort(function(a, b) {
+        return (b.data.added || 0) - (a.data.added || 0);
+      });
+      return out;
+    },
+    updateShortcut: function() {
+      var n;
+      if (!Pins.shortcut) {
+        return;
+      }
+      n = Pins.all().length;
+      Pins.shortcut.textContent = n ? "Pins (" + n + ")" : 'Pins';
+      return Pins.shortcut.classList.toggle('has-pins', n > 0);
+    },
+    togglePanel: function() {
+      if (Pins.panel) {
+        return Pins.closePanel();
+      } else {
+        return Pins.openPanel();
+      }
+    },
+    openPanel: function() {
+      var panel;
+      if (Pins.panel) {
+        return;
+      }
+      Pins.panel = panel = UI.dialog('pins-panel', {innerHTML: "<div class=\"move\"><i class=\"fa fa-thumb-tack\"></i> Pinned posts <a class=\"pins-close fa fa-times\" href=\"javascript:;\" title=\"Close\"></a></div><div class=\"pins-list\"></div><div class=\"pins-empty\">Nothing pinned yet. Pin a post from its menu.</div>"});
+      $.on($('.pins-close', panel), 'click', Pins.closePanel);
+      Pins.fill();
+      return $.add(d.body, panel);
+    },
+    closePanel: function() {
+      if (!Pins.panel) {
+        return;
+      }
+      $.rm(Pins.panel);
+      return delete Pins.panel;
+    },
+    refresh: function() {
+      var ref;
+      Pins.updateShortcut();
+      if (Pins.panel) {
+        Pins.fill();
+      }
+      if ((ref = g.VIEW) === 'index' || ref === 'thread') {
+        return g.posts.forEach(function(post) {
+          if (!post.isClone) {
+            return Pins.node.call(post);
+          }
+        });
+      }
+    },
+    fill: function() {
+      var i, len, list, pin, pins;
+      list = $('.pins-list', Pins.panel);
+      $.rmAll(list);
+      pins = Pins.all();
+      $('.pins-empty', Pins.panel).hidden = !!pins.length;
+      for (i = 0, len = pins.length; i < len; i++) {
+        pin = pins[i];
+        list.appendChild(Pins.makeLine(pin));
+      }
+    },
+    makeLine: function(arg) {
+      var boardID, data, line, postID, siteID, threadID, url;
+      siteID = arg.siteID, boardID = arg.boardID, threadID = arg.threadID, postID = arg.postID, data = arg.data;
+      line = $.el('div', {
+        className: 'pins-item'
+      });
+      url = location.origin + "/" + boardID + "/thread/" + threadID + "#p" + postID;
+      $.extend(line, {innerHTML: "<a class=\"pins-rm fa fa-times\" href=\"javascript:;\" title=\"Unpin\"></a><a class=\"pins-target\" href=\"" + E(url) + "\"><span class=\"pins-board\">/" + E(boardID) + "/</span> <span class=\"pins-excerpt\">" + E(data.excerpt) + "</span></a><span class=\"pins-meta\">" + E(data.name) + " &middot; No." + E(postID) + "</span>"});
+      $.on($('.pins-rm', line), 'click', function() {
+        var post;
+        Pins.db["delete"]({
+          siteID: siteID,
+          boardID: boardID,
+          threadID: threadID,
+          postID: postID
+        }, Pins.refresh);
+        $.rm(line);
+        $('.pins-empty', Pins.panel).hidden = !!Pins.all().length;
+        Pins.updateShortcut();
+        if ((post = g.posts.get(boardID + "." + postID))) {
+          return post.nodes.root.classList.remove('pinned-post');
+        }
+      });
+      if (g.VIEW === 'thread' && boardID === g.BOARD.ID && threadID === g.THREADID) {
+        $.on($('.pins-target', line), 'click', function(e) {
+          var post;
+          if (!(post = g.posts.get(boardID + "." + postID))) {
+            return;
+          }
+          e.preventDefault();
+          Header.scrollTo(post.nodes.root);
+          $.addClass(post.nodes.root, 'ts-current');
+          return setTimeout((function() {
+            return $.rmClass(post.nodes.root, 'ts-current');
+          }), 900);
+        });
+      }
+      return line;
+    },
+    menu: {
+      init: function() {
+        var el, ref;
+        if (!(((ref = g.VIEW) === 'index' || ref === 'thread') && Conf['Menu'] && Conf['Pinned Posts'])) {
+          return;
+        }
+        el = $.el('a', {
+          href: 'javascript:;'
+        });
+        $.on(el, 'click', function() {
+          return Pins.toggle(this.post);
+        });
+        return Menu.menu.addEntry({
+          el: el,
+          order: 68,
+          open: function(post) {
+            el.post = post;
+            el.textContent = Pins.get(post) ? 'Unpin post' : 'Pin post';
+            return true;
+          }
+        });
+      }
+    }
+  };
+
+  return Pins;
+
+}).call(this);
+
 PostJumper = (function() {
   var PostJumper;
 
@@ -20432,6 +26090,80 @@ Report = (function() {
 
 }).call(this);
 
+Reposts = (function() {
+  var Reposts;
+
+  Reposts = {
+    init: function() {
+      var ref;
+      if (!(((ref = g.VIEW) === 'index' || ref === 'thread') && Conf['Repost Markers'])) {
+        return;
+      }
+      Reposts.seen = $.dict();
+      return Callbacks.Post.push({
+        name: 'Repost Markers',
+        cb: this.node
+      });
+    },
+    node: function() {
+      var base, byThread, file, firstID, i, len, name, ref;
+      if (this.isClone || this.isFetchedQuote || !this.files.length) {
+        return;
+      }
+      byThread = (base = Reposts.seen)[name = this.thread.fullID] || (base[name] = $.dict());
+      ref = this.files;
+      for (i = 0, len = ref.length; i < len; i++) {
+        file = ref[i];
+        if (!file.MD5) {
+          continue;
+        }
+        firstID = byThread[file.MD5];
+        if ((firstID != null) && firstID !== this.ID) {
+          Reposts.mark(this, file, firstID);
+        } else {
+          byThread[file.MD5] = this.ID;
+        }
+      }
+    },
+    mark: function(post, file, firstID) {
+      var count, first, firstFile, i, len, mark, n, ref;
+      if (!(file.text && !$('.repost-mark', file.text))) {
+        return;
+      }
+      mark = $.el('span', {
+        className: 'repost-mark',
+        title: 'This file already appeared earlier in the thread.'
+      });
+      $.extend(mark, {innerHTML: " <i class=\"fa fa-clone\"></i> repost of <a class=\"quotelink\" href=\"#p" + E(firstID) + "\">&gt;&gt;" + E(firstID) + "</a>"});
+      $.add(file.text, mark);
+      if (!(first = g.posts.get(post.board.ID + "." + firstID))) {
+        return;
+      }
+      ref = first.files;
+      for (i = 0, len = ref.length; i < len; i++) {
+        firstFile = ref[i];
+        if (!(firstFile.MD5 === file.MD5 && firstFile.text)) {
+          continue;
+        }
+        if (!(count = $('.repost-count', firstFile.text))) {
+          count = $.el('span', {
+            className: 'repost-count',
+            title: 'Times this file was posted again later in the thread.'
+          });
+          count.dataset.n = 0;
+          $.add(firstFile.text, count);
+        }
+        n = +count.dataset.n + 1;
+        count.dataset.n = n;
+        count.textContent = " ×" + (n + 1);
+      }
+    }
+  };
+
+  return Reposts;
+
+}).call(this);
+
 ThreadLinks = (function() {
   var ThreadLinks;
 
@@ -20464,6 +26196,256 @@ ThreadLinks = (function() {
   };
 
   return ThreadLinks;
+
+}).call(this);
+
+ThreadSearch = (function() {
+  var ThreadSearch;
+
+  ThreadSearch = {
+    init: function() {
+      var el, entry, input;
+      if (!(g.VIEW === 'thread' && Conf['Thread Search'])) {
+        return;
+      }
+      el = ThreadSearch.el = $.el('div', {
+        id: 'thread-search',
+        hidden: true
+      });
+      $.extend(el, {innerHTML: "<i class=\"fa fa-search\" aria-hidden=\"true\"></i><input class=\"field\" type=\"search\" placeholder=\"Search this thread (text or /regex/)\" spellcheck=\"false\" autocomplete=\"off\"><span class=\"ts-count\"></span><a class=\"ts-prev fa fa-chevron-up\" href=\"javascript:;\" title=\"Previous match (Shift+Enter)\"></a><a class=\"ts-next fa fa-chevron-down\" href=\"javascript:;\" title=\"Next match (Enter)\"></a><a class=\"ts-close fa fa-times\" href=\"javascript:;\" title=\"Close (Esc)\"></a>"});
+      ThreadSearch.input = input = $('input', el);
+      ThreadSearch.count = $('.ts-count', el);
+      $.on(input, 'input', ThreadSearch.onInput);
+      $.on(input, 'keydown', ThreadSearch.onKey);
+      $.on($('.ts-prev', el), 'click', function() {
+        return ThreadSearch.step(-1);
+      });
+      $.on($('.ts-next', el), 'click', function() {
+        return ThreadSearch.step(+1);
+      });
+      $.on($('.ts-close', el), 'click', ThreadSearch.close);
+      $.on(d, 'PostsInserted', function() {
+        if (ThreadSearch.query) {
+          return ThreadSearch.run();
+        }
+      });
+      $.ready(function() {
+        return $.add(d.body, el);
+      });
+      Callbacks.Thread.push({
+        name: 'Thread Search',
+        cb: function() {
+          return ThreadSearch.thread = this;
+        }
+      });
+      if (typeof Header !== "undefined" && Header !== null ? Header.menu : void 0) {
+        entry = $.el('a', {
+          href: 'javascript:;',
+          textContent: 'Search thread'
+        });
+        $.on(entry, 'click', ThreadSearch.open);
+        return Header.menu.addEntry({
+          el: entry,
+          order: 61
+        });
+      }
+    },
+    open: function() {
+      var el;
+      if (!(el = ThreadSearch.el)) {
+        return;
+      }
+      el.hidden = false;
+      ThreadSearch.input.focus();
+      return ThreadSearch.input.select();
+    },
+    close: function() {
+      var el;
+      if (!(el = ThreadSearch.el)) {
+        return;
+      }
+      ThreadSearch.input.value = '';
+      ThreadSearch.clear();
+      return el.hidden = true;
+    },
+    toggle: function() {
+      var el;
+      if (!(el = ThreadSearch.el)) {
+        return;
+      }
+      if (el.hidden || d.activeElement !== ThreadSearch.input) {
+        return ThreadSearch.open();
+      } else {
+        return ThreadSearch.close();
+      }
+    },
+    onInput: function() {
+      clearTimeout(ThreadSearch.timer);
+      return ThreadSearch.timer = setTimeout(ThreadSearch.run, 120);
+    },
+    onKey: function(e) {
+      switch (e.keyCode) {
+        case 13:
+          ThreadSearch.step((e.shiftKey ? -1 : +1));
+          break;
+        case 27:
+          ThreadSearch.close();
+          break;
+        default:
+          return;
+      }
+      e.preventDefault();
+      return e.stopPropagation();
+    },
+    matcher: function(query) {
+      var m, needle, re;
+      if ((m = query.match(/^\/(.+)\/([gimsuy]*)$/))) {
+        try {
+          re = new RegExp(m[1], m[2].replace('g', ''));
+        } catch (error) {
+          return null;
+        }
+        return {
+          test: (function(s) {
+            return re.test(s);
+          }),
+          re: re
+        };
+      }
+      needle = query.toLowerCase();
+      return {
+        test: (function(s) {
+          return s.toLowerCase().indexOf(needle) !== -1;
+        }),
+        needle: needle
+      };
+    },
+    text: function(post) {
+      var file, i, len, parts, ref;
+      parts = [post.info.comment || '', post.info.subject || '', post.info.nameBlock || ''];
+      ref = post.files;
+      for (i = 0, len = ref.length; i < len; i++) {
+        file = ref[i];
+        if (file.name) {
+          parts.push(file.name);
+        }
+      }
+      return parts.join('\n');
+    },
+    run: function() {
+      var hits, matcher, query, thread, total;
+      if (!(thread = ThreadSearch.thread)) {
+        return;
+      }
+      query = ThreadSearch.input.value.trim();
+      ThreadSearch.query = query;
+      if (!query) {
+        ThreadSearch.clear();
+        return;
+      }
+      if (!(matcher = ThreadSearch.matcher(query))) {
+        ThreadSearch.count.textContent = 'bad regex';
+        return;
+      }
+      hits = [];
+      total = 0;
+      thread.posts.forEach(function(post) {
+        var hit, root;
+        if (post.isFetchedQuote) {
+          return;
+        }
+        total++;
+        hit = matcher.test(ThreadSearch.text(post));
+        root = post.nodes.root;
+        root.classList.toggle('ts-hit', hit);
+        root.classList.toggle('ts-miss', !hit && post.isReply);
+        if (hit) {
+          return hits.push(post);
+        }
+      });
+      ThreadSearch.hits = hits;
+      ThreadSearch.index = -1;
+      $.addClass(doc, 'thread-searching');
+      ThreadSearch.count.textContent = hits.length + " / " + total;
+      return ThreadSearch.paint(hits, matcher);
+    },
+    clear: function() {
+      var i, len, ref, root;
+      delete ThreadSearch.query;
+      ThreadSearch.hits = [];
+      ThreadSearch.count.textContent = '';
+      $.rmClass(doc, 'thread-searching');
+      ref = $$('.ts-hit, .ts-miss');
+      for (i = 0, len = ref.length; i < len; i++) {
+        root = ref[i];
+        $.rmClass(root, 'ts-hit', 'ts-miss');
+      }
+      return ThreadSearch.unpaint();
+    },
+    step: function(dir) {
+      var hits, n, post, ref, ref1;
+      if (!((ref = (hits = ThreadSearch.hits)) != null ? ref.length : void 0)) {
+        return;
+      }
+      n = hits.length;
+      ThreadSearch.index = (((ref1 = ThreadSearch.index) != null ? ref1 : -1) + dir + n) % n;
+      post = hits[ThreadSearch.index];
+      Header.scrollTo(post.nodes.root);
+      $.addClass(post.nodes.root, 'ts-current');
+      setTimeout((function() {
+        return $.rmClass(post.nodes.root, 'ts-current');
+      }), 900);
+      return ThreadSearch.count.textContent = (ThreadSearch.index + 1) + " of " + n;
+    },
+    paint: function(hits, matcher) {
+      var flags, i, j, len, len1, m, node, post, range, ranges, re, ref, walker;
+      if (!(window.Highlight && ((ref = window.CSS) != null ? ref.highlights : void 0))) {
+        return;
+      }
+      ThreadSearch.unpaint();
+      re = matcher.re || new RegExp(matcher.needle.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+      flags = re.flags.replace('g', '') + 'g';
+      re = new RegExp(re.source, flags);
+      ranges = [];
+      for (i = 0, len = hits.length; i < len; i++) {
+        post = hits[i];
+        walker = d.createTreeWalker(post.nodes.comment, NodeFilter.SHOW_TEXT);
+        while ((node = walker.nextNode())) {
+          re.lastIndex = 0;
+          while ((m = re.exec(node.data))) {
+            if (!m[0].length) {
+              break;
+            }
+            range = d.createRange();
+            range.setStart(node, m.index);
+            range.setEnd(node, m.index + m[0].length);
+            ranges.push(range);
+            if (ranges.length > 2000) {
+              break;
+            }
+          }
+        }
+      }
+      ThreadSearch.highlight = new window.Highlight();
+      for (j = 0, len1 = ranges.length; j < len1; j++) {
+        range = ranges[j];
+        ThreadSearch.highlight.add(range);
+      }
+      return window.CSS.highlights.set('thread-search', ThreadSearch.highlight);
+    },
+    unpaint: function() {
+      var ref;
+      if (!ThreadSearch.highlight) {
+        return;
+      }
+      if ((ref = window.CSS.highlights) != null) {
+        ref["delete"]('thread-search');
+      }
+      return delete ThreadSearch.highlight;
+    }
+  };
+
+  return ThreadSearch;
 
 }).call(this);
 
@@ -20937,6 +26919,95 @@ ReplyPruning = (function() {
   };
 
   return ReplyPruning;
+
+}).call(this);
+
+ThreadPulse = (function() {
+  var ThreadPulse;
+
+  ThreadPulse = {
+    window: 15 * $.MINUTE,
+    init: function() {
+      if (!(g.VIEW === 'thread' && Conf['Thread Stats'] && Conf['Thread Pulse'])) {
+        return;
+      }
+      if (!ThreadStats.dialog) {
+        return;
+      }
+      ThreadPulse.el = $.el('span', {
+        id: 'thread-pulse'
+      });
+      $.add($('.move', ThreadStats.dialog) || ThreadStats.dialog, ThreadPulse.el);
+      return Callbacks.Thread.push({
+        name: 'Thread Pulse',
+        cb: this.node
+      });
+    },
+    node: function() {
+      ThreadPulse.thread = this;
+      ThreadPulse.update();
+      $.on(d, 'PostsInserted', function() {
+        return $.queueTask(ThreadPulse.update);
+      });
+      $.on(d, 'ThreadUpdate', ThreadPulse.update);
+      return ThreadPulse.timer = setInterval(ThreadPulse.update, $.MINUTE);
+    },
+    update: function() {
+      var el, left, limit, now, parts, rate, recent, ref, status, text, thread, total;
+      if (!((thread = ThreadPulse.thread) && (el = ThreadPulse.el))) {
+        return;
+      }
+      now = Date.now();
+      recent = 0;
+      total = 0;
+      thread.posts.forEach(function(post) {
+        if (post.isFetchedQuote) {
+          return;
+        }
+        total++;
+        if (post.info.date && now - post.info.date.getTime() <= ThreadPulse.window) {
+          return recent++;
+        }
+      });
+      rate = recent / (ThreadPulse.window / $.MINUTE);
+      parts = [];
+      text = recent ? (rate >= 10 ? rate.toFixed(0) : rate.toFixed(1)) + "/min" : 'idle';
+      parts.push(recent + " post" + (recent === 1 ? '' : 's') + " in the last 15 min");
+      limit = (ref = g.BOARD.config) != null ? ref.bump_limit : void 0;
+      left = null;
+      if (thread.isDead) {
+        status = 'dead';
+      } else if (thread.postLimit && !thread.isSticky) {
+        status = 'bump limit reached';
+      } else if (limit && !thread.isSticky) {
+        left = Math.max(0, limit - (total - 1));
+        status = left + " to the bump limit";
+        if (rate > 0 && left) {
+          status += " (~" + (ThreadPulse.eta(left / rate)) + ")";
+        }
+      }
+      if (status) {
+        parts.push(status);
+      }
+      el.textContent = " · " + text;
+      el.title = parts.join(' · ');
+      el.classList.toggle('warning', (left != null) && left <= 25);
+      return el.classList.toggle('idle', !recent);
+    },
+    eta: function(minutes) {
+      var hours;
+      if (minutes < 90) {
+        return (Math.max(1, Math.round(minutes))) + " min";
+      }
+      hours = minutes / 60;
+      if (hours < 48) {
+        return (hours.toFixed(hours < 10 ? 1 : 0)) + " h";
+      }
+      return (Math.round(hours / 24)) + " d";
+    }
+  };
+
+  return ThreadPulse;
 
 }).call(this);
 
@@ -27444,7 +33515,7 @@ Main = (function() {
       return $.set(changes, function() {
         var el, ref;
         if ((ref = items['Show Updated Notifications']) != null ? ref : true) {
-          el = $.el('span', {innerHTML: "4chan X has been updated to <a href=\"https://github.com/ccd0/4chan-x/blob/master/CHANGELOG.md\" target=\"_blank\">version " + E(g.VERSION) + "</a>."});
+          el = $.el('span', {innerHTML: "4chan X has been updated to <a href=\"https://gitlab.com/DAEMON-404/rose-chan/-/blob/master/CHANGELOG.md\" target=\"_blank\">version " + E(g.VERSION) + "</a>."});
           return new Notice('info', el, 15);
         }
       });
@@ -27577,6 +33648,7 @@ Main = (function() {
           return $.toggleClass(doc, 'autohiding-scrollbar');
         }
       });
+      $.addStyle(CSS.fonts, 'fourchanx-fonts-css');
       $.addStyle(CSS.sub(CSS.boards), 'fourchanx-css');
       Main.bgColorStyle = $.el('style', {
         id: 'fourchanx-bgcolor-css'
@@ -27598,7 +33670,7 @@ Main = (function() {
     setClass: function() {
       var j, knownStyles, len, mainStyleSheet, ref, ref1, setStyle, style, styleSheet, styleSheets;
       knownStyles = ['yotsuba', 'yotsuba-b', 'futaba', 'burichan', 'photon', 'tomorrow', 'spooky'];
-      if (g.SITE.software === 'yotsuba' && g.VIEW === 'catalog') {
+      if (g.SITE.software === 'yotsuba' && g.VIEW === 'catalog' && !Theme.enabled()) {
         if ((mainStyleSheet = $.id('base-css'))) {
           style = (ref = mainStyleSheet.href.match(/catalog_(\w+)/)) != null ? ref[1].replace('_new', '').replace(/_+/g, '-') : void 0;
           if (indexOf.call(knownStyles, style) >= 0) {
@@ -27609,12 +33681,21 @@ Main = (function() {
       }
       style = mainStyleSheet = styleSheets = null;
       setStyle = function() {
-        var bgColor, css, div, j, len, rgb, s, styleSheet;
+        var bgColor, css, div, j, len, ref1, rgb, s, styleSheet;
+        if (Theme.enabled()) {
+          if (style) {
+            $.rmClass(doc, style);
+          }
+          style = null;
+          $.rm(Main.bgColorStyle);
+          return;
+        }
         if (g.SITE.software === 'yotsuba') {
           $.rmClass(doc, style);
           style = null;
-          for (j = 0, len = styleSheets.length; j < len; j++) {
-            styleSheet = styleSheets[j];
+          ref1 = styleSheets || [];
+          for (j = 0, len = ref1.length; j < len; j++) {
+            styleSheet = ref1[j];
             if (styleSheet.href === (mainStyleSheet != null ? mainStyleSheet.href : void 0)) {
               style = styleSheet.title.toLowerCase().replace('new', '').trim().replace(/\s+/g, '-');
               if (style === '_special') {
@@ -27650,6 +33731,7 @@ Main = (function() {
         Main.bgColorStyle.textContent = css;
         return $.after($.id('fourchanx-css'), Main.bgColorStyle);
       };
+      Main.updateNativeStyle = setStyle;
       $.onExists(d.head, g.SITE.selectors.styleSheet, function(el) {
         mainStyleSheet = el;
         if (g.SITE.software === 'yotsuba') {
@@ -28017,7 +34099,7 @@ Main = (function() {
       });
       lines = ((ref = data.error.stack) != null ? (ref1 = ref.match(/\d+(?=:\d+\)?$)/mg)) != null ? ref1.join().replace(/^/, ' at ') : void 0 : void 0) || '';
       context = $.el('div', {
-        textContent: "(4chan X ccd0 v" + g.VERSION + " " + $.platform + " on " + $.engine + lines + ")"
+        textContent: "(4chan X rose-chan v" + g.VERSION + " " + $.platform + " on " + $.engine + lines + ")"
       });
       return [message, error, context];
     },
@@ -28030,11 +34112,11 @@ Main = (function() {
       }
       details = '';
       addDetails = function(text) {
-        if (!(encodeURIComponent(title + details + text + '\n').length > 8143)) {
+        if (!(encodeURIComponent(title + details + text + '\n').length > 8095)) {
           return details += text + '\n';
         }
       };
-      addDetails("[Please describe the steps needed to reproduce this error.]\n\nScript: 4chan X ccd0 v" + g.VERSION + " " + $.platform + "\nURL: " + location.href + "\nUser agent: " + navigator.userAgent);
+      addDetails("[Please describe the steps needed to reproduce this error.]\n\nScript: 4chan X rose-chan v" + g.VERSION + " " + $.platform + "\nURL: " + location.href + "\nUser agent: " + navigator.userAgent);
       if ($.platform === 'userscript' && (info = typeof GM !== "undefined" && GM !== null ? GM.info : (typeof GM_info !== "undefined" && GM_info !== null ? GM_info : void 0))) {
         addDetails("Userscript manager: " + info.scriptHandler + " " + info.version);
       }
@@ -28046,12 +34128,13 @@ Main = (function() {
         addDetails('\n`' + data.html + '`');
       }
       details = details.replace(/file:\/{3}.+\//g, '');
-      url = 'https://github.com/ccd0/4chan-x/issues'.replace('%title', encodeURIComponent(title)).replace('%details', encodeURIComponent(details));
+      url = 'https://gitlab.com/DAEMON-404/rose-chan/-/issues/new?issue[title]=%title&issue[description]=%details'.replace('%title', encodeURIComponent(title)).replace('%details', encodeURIComponent(details));
       return {innerHTML: "<span class=\"report-error\"> [<a href=\"" + E(url) + "\" target=\"_blank\">report</a>]</span>"};
     },
     isThisPageLegit: function() {
+      var ref;
       if (!('thisPageIsLegit' in Main)) {
-        Main.thisPageIsLegit = g.SITE.isThisPageLegit ? g.SITE.isThisPageLegit() : !/^[45]\d\d\b/.test(document.title) && !/\.(?:json|rss)$/.test(location.pathname);
+        Main.thisPageIsLegit = ((ref = g.SITE) != null ? ref.isThisPageLegit : void 0) ? g.SITE.isThisPageLegit() : !/^[45]\d\d\b/.test(document.title) && !/\.(?:json|rss)$/.test(location.pathname);
       }
       return Main.thisPageIsLegit;
     },
@@ -28070,7 +34153,7 @@ Main = (function() {
       }
     },
     mountedCBs: [],
-    features: [['Polyfill', Polyfill], ['Board Configuration', BoardConfig], ['Normalize URL', NormalizeURL], ['Delay Redirect on Post', PostRedirect], ['Captcha Configuration', Captcha.replace], ['Image Host Rewriting', ImageHost], ['Redirect', Redirect], ['Header', Header], ['Catalog Links', CatalogLinks], ['Settings', Settings], ['Index Generator', Index], ['Disable Autoplay', AntiAutoplay], ['Announcement Hiding', PSAHiding], ['Fourchan thingies', Fourchan], ['Tinyboard Glue', Tinyboard], ['Color User IDs', IDColor], ['Highlight by User ID', IDHighlight], ['Count Posts by ID', IDPostCount], ['Custom CSS', CustomCSS], ['Thread Links', ThreadLinks], ['Linkify', Linkify], ['Reveal Spoilers', RemoveSpoilers], ['Resurrect Quotes', Quotify], ['Filter', Filter], ['Thread Hiding Buttons', ThreadHiding], ['Reply Hiding Buttons', PostHiding], ['Recursive', Recursive], ['Strike-through Quotes', QuoteStrikeThrough], ['Quick Reply Personas', QR.persona], ['Quick Reply', QR], ['Cooldown', QR.cooldown], ['Post Jumper', PostJumper], ['Pass Link', PassLink], ['Menu', Menu], ['Index Generator (Menu)', Index.menu], ['Report Link', ReportLink], ['Copy Text Link', CopyTextLink], ['Thread Hiding (Menu)', ThreadHiding.menu], ['Reply Hiding (Menu)', PostHiding.menu], ['Delete Link', DeleteLink], ['Filter (Menu)', Filter.menu], ['Edit Link', QR.oekaki.menu], ['Download Link', DownloadLink], ['Archive Link', ArchiveLink], ['Quote Inlining', QuoteInline], ['Quote Previewing', QuotePreview], ['Quote Backlinks', QuoteBacklink], ['Mark Quotes of You', QuoteYou], ['Mark OP Quotes', QuoteOP], ['Mark Cross-thread Quotes', QuoteCT], ['Anonymize', Anonymize], ['Time Formatting', Time], ['Relative Post Dates', RelativeDates], ['File Info Formatting', FileInfo], ['Fappe Tyme', FappeTyme], ['Gallery', Gallery], ['Gallery (menu)', Gallery.menu], ['Sauce', Sauce], ['Image Expansion', ImageExpand], ['Image Expansion (Menu)', ImageExpand.menu], ['Reveal Spoiler Thumbnails', RevealSpoilers], ['Image Loading', ImageLoader], ['Image Hover', ImageHover], ['Volume Control', Volume], ['WEBM Metadata', Metadata], ['Comment Expansion', ExpandComment], ['Thread Expansion', ExpandThread], ['Favicon', Favicon], ['Unread', Unread], ['Unread Line in Index', UnreadIndex], ['Quote Threading', QuoteThreading], ['Thread Stats', ThreadStats], ['Thread Updater', ThreadUpdater], ['Thread Watcher', ThreadWatcher], ['Thread Watcher (Menu)', ThreadWatcher.menu], ['Mark New IPs', MarkNewIPs], ['Index Navigation', Nav], ['Keybinds', Keybinds], ['Banner', Banner], ['Announcements', PSA], ['Flash Features', Flash], ['Reply Pruning', ReplyPruning], ['Mod Contact Links', ModContact]]
+    features: [['Polyfill', Polyfill], ['Board Configuration', BoardConfig], ['Normalize URL', NormalizeURL], ['Delay Redirect on Post', PostRedirect], ['Captcha Configuration', Captcha.replace], ['Image Host Rewriting', ImageHost], ['Redirect', Redirect], ['Header', Header], ['Theme', Theme], ['Scroll to Top', Theme.scrollToTop], ['Reading Progress', Theme.progress], ['Dossier Header', Theme.dossier], ['Redaction', Theme.redact], ['Blur Thumbnails', BlurThumbs], ['Catalog Links', CatalogLinks], ['Settings', Settings], ['Index Generator', Index], ['Disable Autoplay', AntiAutoplay], ['Announcement Hiding', PSAHiding], ['Fourchan thingies', Fourchan], ['Tinyboard Glue', Tinyboard], ['Color User IDs', IDColor], ['Highlight by User ID', IDHighlight], ['Count Posts by ID', IDPostCount], ['Custom CSS', CustomCSS], ['Thread Links', ThreadLinks], ['Linkify', Linkify], ['Reveal Spoilers', RemoveSpoilers], ['Code Block Tools', CodeBlocks], ['Repost Markers', Reposts], ['Resurrect Quotes', Quotify], ['Filter', Filter], ['Thread Hiding Buttons', ThreadHiding], ['Reply Hiding Buttons', PostHiding], ['Recursive', Recursive], ['Strike-through Quotes', QuoteStrikeThrough], ['Quick Reply Personas', QR.persona], ['Quick Reply', QR], ['Cooldown', QR.cooldown], ['Post Jumper', PostJumper], ['Pass Link', PassLink], ['Menu', Menu], ['Index Generator (Menu)', Index.menu], ['Report Link', ReportLink], ['Copy Text Link', CopyTextLink], ['Thread Hiding (Menu)', ThreadHiding.menu], ['Reply Hiding (Menu)', PostHiding.menu], ['Delete Link', DeleteLink], ['Filter (Menu)', Filter.menu], ['Edit Link', QR.oekaki.menu], ['Download Link', DownloadLink], ['Archive Link', ArchiveLink], ['Thread Export', ExportLink], ['Pinned Posts', Pins], ['Pinned Posts (Menu)', Pins.menu], ['Quote Inlining', QuoteInline], ['Quote Previewing', QuotePreview], ['Quote Backlinks', QuoteBacklink], ['Mark Quotes of You', QuoteYou], ['Mark OP Quotes', QuoteOP], ['Mark Cross-thread Quotes', QuoteCT], ['Anonymize', Anonymize], ['Time Formatting', Time], ['Relative Post Dates', RelativeDates], ['File Info Formatting', FileInfo], ['Fappe Tyme', FappeTyme], ['Gallery', Gallery], ['Gallery (menu)', Gallery.menu], ['Sauce', Sauce], ['Image Expansion', ImageExpand], ['Image Expansion (Menu)', ImageExpand.menu], ['Reveal Spoiler Thumbnails', RevealSpoilers], ['Image Loading', ImageLoader], ['Image Hover', ImageHover], ['Volume Control', Volume], ['WEBM Metadata', Metadata], ['Comment Expansion', ExpandComment], ['Thread Expansion', ExpandThread], ['Favicon', Favicon], ['Unread', Unread], ['Unread Line in Index', UnreadIndex], ['Quote Threading', QuoteThreading], ['Thread Stats', ThreadStats], ['Thread Pulse', ThreadPulse], ['Thread Search', ThreadSearch], ['Thread Updater', ThreadUpdater], ['Thread Watcher', ThreadWatcher], ['Thread Watcher (Menu)', ThreadWatcher.menu], ['Mark New IPs', MarkNewIPs], ['Index Navigation', Nav], ['Keybinds', Keybinds], ['Command Palette', CommandPalette], ['Banner', Banner], ['Announcements', PSA], ['Flash Features', Flash], ['Reply Pruning', ReplyPruning], ['Mod Contact Links', ModContact]]
   };
 
   return Main;

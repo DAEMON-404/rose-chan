@@ -1,0 +1,596 @@
+/*
+ * The 4chan.org site pages, themed: the front page, FAQ, rules, news, pass,
+ * press, legal, contact, feedback and the Japanese page. Loaded together with
+ * palette.css by Theme.home, so every --rp-* colour below comes from there.
+ * The site's own stylesheets (yui, global, and one per page) stay loaded; the
+ * rules here win on specificity (:root.rp-theme is always in front) and never
+ * use !important unless the site does.
+ *
+ * Rules that must look right while the theme is off (the switcher) are the
+ * only ones not scoped to rp-theme.
+ */
+
+/* ---- Switcher (always on, so the theme can be turned on from here) ---- */
+#rp-switch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 6px auto 14px;
+  font: 11px/1 arial, helvetica, sans-serif;
+  line-height: 1;
+}
+#rp-switch .rp-switch-label {
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  opacity: .75;
+}
+#rp-switch .rp-switch-group {
+  display: inline-flex;
+}
+#rp-switch button {
+  margin: 0;
+  padding: 5px 10px;
+  border: 1px solid #fca;
+  background: transparent;
+  color: #800;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#rp-switch .rp-switch-group button + button {
+  border-left: none;
+}
+#rp-switch .rp-switch-group button:first-child {
+  border-radius: 999px 0 0 999px;
+  padding-left: 13px;
+}
+#rp-switch .rp-switch-group button:last-child {
+  border-radius: 0 999px 999px 0;
+  padding-right: 13px;
+}
+#rp-switch .rp-switch-auto {
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+#rp-switch button:hover {
+  background: #fed;
+}
+#rp-switch button.rp-on {
+  background: #fca;
+  font-weight: bold;
+}
+#rp-switch button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+#rp-switch button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+/* ---- Geometry, fonts and a few derived colours ---- */
+:root.rp-theme {
+  --rp-radius:    10px;
+  --rp-radius-sm: 6px;
+  --rp-font-ui:   -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --rp-mono:      "DM Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --rp-font:      var(--rp-font-ui);
+  --rp-link:      var(--rp-accent);
+  background: var(--rp-base);
+  color-scheme: light dark;
+}
+:root.rp-theme.rp-font-dm-mono {
+  --rp-font: var(--rp-mono);
+}
+:root.rp-theme.rp-square {
+  --rp-radius:    0;
+  --rp-radius-sm: 0;
+}
+:root.rp-theme body {
+  background: var(--rp-base);
+  color: var(--rp-text);
+  font-size: 13px;
+  line-height: 1.5;
+}
+:root.rp-theme:not(.rp-font-board) body,
+:root.rp-theme:not(.rp-font-board) input,
+:root.rp-theme:not(.rp-font-board) textarea,
+:root.rp-theme:not(.rp-font-board) select,
+:root.rp-theme:not(.rp-font-board) button,
+:root.rp-theme:not(.rp-font-board) h1 {
+  font-family: var(--rp-font);
+}
+:root.rp-theme pre,
+:root.rp-theme code,
+:root.rp-theme .code {
+  font-family: var(--rp-mono);
+}
+:root.rp-theme ::selection {
+  background: var(--rp-hl-high);
+  color: var(--rp-text);
+}
+:root.rp-theme a,
+:root.rp-theme a:visited,
+:root.rp-theme .boxcontent a,
+:root.rp-theme .boxcontent h3 a {
+  color: var(--rp-link);
+  text-decoration: none;
+}
+:root.rp-theme a:hover {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+:root.rp-theme hr,
+:root.rp-theme .right-box hr,
+:root.rp-theme .left-box hr,
+:root.rp-theme .bluehr {
+  border: 0;
+  height: 1px;
+  background: var(--rp-hl-med);
+  color: var(--rp-hl-med);
+}
+:root.rp-theme strong,
+:root.rp-theme b {
+  color: var(--rp-heading);
+  font-weight: 500;
+}
+:root.rp-theme .warning,
+:root.rp-theme .redb,
+:root.rp-theme .error {
+  color: var(--rp-love);
+}
+:root.rp-theme .success {
+  color: var(--rp-quote);
+}
+:root.rp-theme img {
+  border-color: var(--rp-hl-high);
+}
+
+/* The switcher takes the theme's colours once one is on. */
+:root.rp-theme #rp-switch {
+  color: var(--rp-subtle);
+}
+:root.rp-theme #rp-switch button {
+  border-color: var(--rp-hl-med);
+  color: var(--rp-subtle);
+}
+:root.rp-theme #rp-switch button:hover {
+  background: var(--rp-hl-low);
+  color: var(--rp-text);
+}
+:root.rp-theme #rp-switch button.rp-on {
+  background: var(--rp-accent);
+  border-color: var(--rp-accent);
+  color: var(--rp-base);
+  font-weight: 500;
+}
+:root.rp-theme #rp-switch button:disabled {
+  background: transparent;
+  color: var(--rp-muted);
+}
+
+/* ---- Page frame ---- */
+:root.rp-theme #doc {
+  width: 66em;
+  max-width: calc(100vw - 32px);
+  min-width: 0;
+  padding-bottom: 12px;
+}
+:root.rp-theme #hd {
+  padding-top: 18px;
+}
+/* The logo is maroon on transparent, drawn for a cream page. On the dark
+   variants it is inverted and spun back round, which keeps the clover green
+   and lifts the wordmark to a readable rose. */
+:root.rose-pine #logo-fp img,
+:root.gruvpine #logo-fp img {
+  filter: invert(1) hue-rotate(180deg) saturate(.85) brightness(1.05);
+}
+:root.rp-theme #logo-fp {
+  margin-bottom: 4px;
+}
+
+/* ---- Boxes ---- */
+:root.rp-theme .box-outer,
+:root.rp-theme .top-box,
+:root.rp-theme .left-box,
+:root.rp-theme .right-box,
+:root.rp-theme #announce {
+  background: var(--rp-surface);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 1px 2px var(--rp-shadow);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  overflow: hidden;
+}
+:root.rp-theme .boxbar,
+:root.rp-theme .left-box .boxbar,
+:root.rp-theme .right-box .boxbar,
+:root.rp-theme #announce .boxbar {
+  background: var(--rp-overlay);
+  color: var(--rp-heading);
+  padding: 2px 12px;
+  line-height: 2.2em;
+  border-bottom: 1px solid var(--rp-hl-med);
+}
+:root.rp-theme #announce .boxbar {
+  background: var(--rp-accent);
+  color: var(--rp-base);
+}
+:root.rp-theme #announce .boxbar h2 {
+  color: inherit;
+}
+:root.rp-theme .boxbar h2,
+:root.rp-theme .boxbar h2 a {
+  color: var(--rp-heading);
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+:root.rp-theme .boxcontent,
+:root.rp-theme .boxcontent > ul,
+:root.rp-theme .content {
+  color: var(--rp-text);
+  padding: 10px 12px 4px;
+}
+:root.rp-theme h1,
+:root.rp-theme h2,
+:root.rp-theme h3,
+:root.rp-theme h4,
+:root.rp-theme dt,
+:root.rp-theme dt.first,
+:root.rp-theme h1 a {
+  color: var(--rp-heading);
+  font-weight: 500;
+}
+:root.rp-theme .boxcontent dd {
+  border-bottom-color: var(--rp-hl-low);
+}
+
+/* Close button: the site draws it from a red sprite. */
+:root.rp-theme .closebutton,
+:root.rp-theme #disclaimer-dialog .container-close {
+  background: var(--rp-love) none;
+  border-radius: 4px;
+  width: 16px;
+  height: 16px;
+  margin-top: 4px;
+  margin-right: 6px;
+  color: var(--rp-base);
+  font: 500 13px/16px var(--rp-mono);
+  text-align: center;
+}
+:root.rp-theme .closebutton::before,
+:root.rp-theme #disclaimer-dialog .container-close::before {
+  content: "\00d7";
+}
+:root.rp-theme .closebutton:hover {
+  background: var(--rp-rose);
+}
+
+/* ---- Front page: boards, popular threads, stats ---- */
+:root.rp-theme #boards .boxcontent {
+  padding-top: 12px;
+}
+:root.rp-theme #boards .column {
+  width: 20%;
+  padding-right: 8px;
+  box-sizing: border-box;
+}
+:root.rp-theme #boards h3 {
+  color: var(--rp-heading);
+  text-decoration-color: var(--rp-hl-high);
+  text-underline-offset: 3px;
+}
+:root.rp-theme #boards ul {
+  margin: 2px 0 12px;
+}
+:root.rp-theme #boards a {
+  color: var(--rp-text);
+  text-decoration: none;
+}
+:root.rp-theme #boards a:hover {
+  color: var(--rp-accent);
+  text-decoration: underline;
+}
+:root.rp-theme #boards a.boardlink:empty {
+  display: none;
+}
+:root.rp-theme #filter-btn,
+:root.rp-theme #opts-btn {
+  color: var(--rp-subtle);
+  padding-right: 12px;
+  font-size: 11px;
+}
+:root.rp-theme #filter-btn:hover,
+:root.rp-theme #opts-btn:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme .c-thread {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  margin: 6px 4px 8px;
+  padding: 8px 0 6px;
+  box-sizing: border-box;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+:root.rp-theme.fx-hover-lift .c-thread:hover {
+  transform: translateY(-2px);
+  border-color: var(--rp-accent);
+  box-shadow: 0 6px 18px var(--rp-shadow);
+}
+:root.rp-theme .c-board {
+  color: var(--rp-heading);
+  font-weight: 500;
+}
+:root.rp-theme .c-thread img {
+  border: 1px solid var(--rp-hl-high);
+  border-radius: 4px;
+}
+:root.rp-theme .c-teaser {
+  color: var(--rp-subtle);
+  font-size: 12px;
+}
+:root.rp-theme .c-teaser b {
+  color: var(--rp-text);
+}
+:root.rp-theme .stat-cell {
+  color: var(--rp-subtle);
+}
+:root.rp-theme .stat-cell b {
+  color: var(--rp-heading);
+}
+
+/* Filter / options popup menu on the front page. */
+:root.rp-theme #fp-menu {
+  background: var(--rp-surface);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  box-shadow: 0 8px 24px var(--rp-shadow-strong);
+}
+:root.rp-theme #fp-menu li:hover {
+  background: var(--rp-hl-med);
+}
+:root.rp-theme #fp-menu .fp-menu-sel {
+  color: var(--rp-accent);
+}
+:root.rp-theme #fp-menu .fp-menu-sep {
+  border-bottom-color: var(--rp-hl-med);
+}
+
+/* Disclaimer dialog (NSFW boards) and its backdrop. */
+:root.rp-theme #disclaimer-dialog {
+  background: var(--rp-surface);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 16px 40px var(--rp-shadow-strong);
+  overflow: hidden;
+}
+:root.rp-theme #disclaimer-dialog .hd {
+  background: var(--rp-overlay);
+  color: var(--rp-heading);
+  border-bottom: 1px solid var(--rp-hl-med);
+  padding-left: 12px;
+}
+:root.rp-theme #disclaimer-dialog .bd {
+  padding: 12px;
+}
+:root.rp-theme #backdrop,
+:root.rp-theme #modal-bg {
+  background-color: var(--rp-scrim);
+}
+:root.rp-theme .disclaimer-footer button,
+:root.rp-theme .button-group button,
+:root.rp-theme button.submit-button,
+:root.rp-theme #form-submit {
+  background: var(--rp-accent);
+  color: var(--rp-base);
+  border: 1px solid var(--rp-accent);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font: 500 12px/1.2 var(--rp-font);
+  cursor: pointer;
+}
+:root.rp-theme .disclaimer-footer button:hover,
+:root.rp-theme button.submit-button:hover,
+:root.rp-theme #form-submit:hover {
+  filter: brightness(1.08);
+}
+
+/* ---- Forms (pass, feedback) ---- */
+:root.rp-theme input[type=text],
+:root.rp-theme input[type=password],
+:root.rp-theme input[type=email],
+:root.rp-theme input:not([type]),
+:root.rp-theme textarea,
+:root.rp-theme select {
+  background: var(--rp-base);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-hl-high);
+  border-radius: var(--rp-radius-sm);
+  padding: 4px 8px;
+  font-family: var(--rp-font);
+  font-size: 13px;
+}
+:root.rp-theme input[type=text]:focus,
+:root.rp-theme input[type=password]:focus,
+:root.rp-theme input[type=email]:focus,
+:root.rp-theme input:not([type]):focus,
+:root.rp-theme textarea:focus,
+:root.rp-theme select:focus {
+  outline: none;
+  border-color: var(--rp-accent) !important;
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--rp-accent) 30%, transparent);
+}
+:root.rp-theme label {
+  color: var(--rp-subtle);
+}
+:root.rp-theme legend {
+  color: var(--rp-heading);
+}
+
+/* ---- News ---- */
+:root.rp-theme .content h3 {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-heading);
+  padding: 8px 12px;
+}
+:root.rp-theme .content h3 .newssub {
+  color: var(--rp-subtle);
+  font-weight: normal;
+}
+:root.rp-theme .permalink a {
+  color: var(--rp-subtle);
+}
+:root.rp-theme .content img,
+:root.rp-theme .content a img {
+  border: 1px solid var(--rp-hl-high);
+  border-radius: 4px;
+}
+:root.rp-theme blockquote {
+  color: var(--rp-subtle);
+}
+
+/* ---- Press, legal, contact, Japanese ---- */
+:root.rp-theme .postblock {
+  background: var(--rp-overlay);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius-sm);
+  color: var(--rp-heading);
+}
+:root.rp-theme .morelink {
+  color: var(--rp-subtle);
+}
+:root.rp-theme span.trip {
+  color: var(--rp-quote);
+}
+
+/* ---- Feedback page (its own layout: header / #form / footer) ---- */
+:root.rp-theme #title {
+  color: var(--rp-heading);
+  letter-spacing: 0;
+}
+:root.rp-theme #form {
+  background: var(--rp-surface);
+  color: var(--rp-text);
+  border: 1px solid var(--rp-hl-med);
+  border-radius: var(--rp-radius);
+  box-shadow: 0 1px 2px var(--rp-shadow);
+  overflow: hidden;
+}
+:root.rp-theme #form h2 {
+  background: var(--rp-overlay);
+  border-bottom: 1px solid var(--rp-hl-med);
+  color: var(--rp-heading);
+}
+:root.rp-theme #form input[type=text],
+:root.rp-theme #form textarea {
+  box-sizing: border-box;
+}
+:root.rp-theme input,
+:root.rp-theme select {
+  height: auto;
+}
+:root.rp-theme header #rp-switch {
+  margin-top: 14px;
+}
+
+/* ---- Footer tabs and copyright (both layouts) ---- */
+:root.rp-theme #ft ul,
+:root.rp-theme footer {
+  border-top: 1px solid var(--rp-hl-med);
+}
+:root.rp-theme #ft li,
+:root.rp-theme footer li {
+  background: var(--rp-overlay);
+  border-color: var(--rp-hl-med);
+  color: var(--rp-text);
+}
+:root.rp-theme #ft li.first,
+:root.rp-theme footer li:first-child {
+  border-radius: 0 0 0 var(--rp-radius-sm);
+}
+:root.rp-theme #ft li:last-child,
+:root.rp-theme footer li:last-child {
+  border-radius: 0 0 var(--rp-radius-sm) 0;
+}
+:root.rp-theme #ft li a,
+:root.rp-theme footer li a {
+  color: var(--rp-text);
+}
+:root.rp-theme #ft li a:hover,
+:root.rp-theme footer li a:hover {
+  color: var(--rp-accent);
+}
+:root.rp-theme #ft li.current,
+:root.rp-theme #ft li.fill,
+:root.rp-theme .current-page {
+  background: var(--rp-base);
+  color: var(--rp-text);
+  border-top-color: var(--rp-base);
+}
+:root.rp-theme #copyright {
+  color: var(--rp-muted);
+}
+:root.rp-theme #copyright a {
+  color: var(--rp-subtle);
+}
+
+/* ---- Scanline when the variant flips (see Theme.sweep) ---- */
+#rp-scan {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 200;
+  pointer-events: none;
+  background: var(--rp-accent, #c4a7e7);
+  box-shadow: 0 0 18px 3px color-mix(in srgb, var(--rp-accent, #c4a7e7) 55%, transparent);
+}
+#rp-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  height: 90px;
+  background: linear-gradient(to top, color-mix(in srgb, var(--rp-accent, #c4a7e7) 22%, transparent), transparent);
+}
+@keyframes fx-scan {
+  from { transform: translateY(-6px); opacity: 1; }
+  85%  { opacity: 1; }
+  to   { transform: translateY(100vh); opacity: 0; }
+}
+:root.fourchanx-animations #rp-scan {
+  animation: fx-scan 720ms cubic-bezier(.4, 0, .2, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root.fourchanx-animations:not(.fx-force-motion) #rp-scan {
+    animation: none;
+  }
+}
+
+/* ---- Narrow screens ---- */
+@media all and (max-width: 760px) {
+  :root.rp-theme #doc {
+    width: auto;
+    max-width: none;
+    padding: 0 10px 12px;
+  }
+  :root.rp-theme #boards .column {
+    width: 50%;
+  }
+  :root.rp-theme #ft li,
+  :root.rp-theme footer li {
+    border-radius: 0;
+  }
+}

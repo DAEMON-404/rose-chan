@@ -39,6 +39,19 @@ Keybinds =
         Keybinds.qr threadRoot
       when Conf['Open settings']
         Settings.open()
+      when Conf['Toggle redaction']
+        Theme.redact.toggle()
+      when Conf['Toggle thumbnail blur']
+        BlurThumbs.toggle()
+      when Conf['Command palette']
+        return unless Conf['Command Palette']
+        CommandPalette.toggle()
+      when Conf['Search thread']
+        return unless ThreadSearch.el
+        ThreadSearch.toggle()
+      when Conf['Toggle pinned posts']
+        return unless Pins.db
+        Pins.togglePanel()
       when Conf['Close']
         if Settings.dialog
           Settings.close()

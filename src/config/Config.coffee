@@ -59,6 +59,10 @@ Config =
         true
         'Bind actions to keyboard shortcuts.'
       ]
+      'Command Palette': [
+        true
+        'A command palette for boards, watched threads, settings, themes and actions, opened with a keybind or from the header.'
+      ]
       'Time Formatting': [
         true
         'Localize and format timestamps.'
@@ -124,6 +128,15 @@ Config =
       'Reveal Spoilers': [
         false
         'Indicate spoilers if Remove Spoilers is enabled, or make the text appear hovered if Remove Spoiler is disabled.'
+      ]
+      'Code Block Tools': [
+        true
+        'Add a copy button and a line count to [code] blocks.'
+      ]
+      'Code Line Numbers': [
+        true
+        'Number the lines of [code] blocks.'
+        1
       ]
       'Normalize URL': [
         true
@@ -231,9 +244,22 @@ Config =
         true
         'Show full image / video on mouseover in <%= meta.name %> catalog.'
       ]
+      'Blur Thumbnails': [
+        false
+        'Blur every thumbnail until the cursor rests on it. Expanded images, the gallery and the quick reply are exempt. Toggle it from the header menu or with a keybind.'
+      ]
+      'Repost Markers': [
+        true
+        'Tag a file that already appeared earlier in the thread with "repost of >>No." and count reposts on the first copy.'
+      ]
       'Gallery': [
         true
         'Adds a simple and cute image gallery. Has more options in the gallery menu.'
+      ]
+      'Vim Gallery Keys': [
+        true
+        'Use h/k for previous, j/l for next, and q to close the gallery. Custom keybinds take priority.'
+        1
       ]
       'Fullscreen Gallery': [
         false
@@ -354,6 +380,16 @@ Config =
         'Add an archive link to the menu.'
         1
       ]
+      'Thread Export': [
+        true
+        'Add "Export thread" (Markdown, JSON, HTML page) to the menu of opening posts.'
+        1
+      ]
+      'Pinned Posts': [
+        true
+        'Pin posts from their menu and find them again from the Pins panel in the header, across boards and tabs.'
+        1
+      ]
       'Edit Link': [
         true
         'Add a link to edit the image in Tegaki, /i/\'s painting program. Requires Quick Reply.'
@@ -423,6 +459,15 @@ Config =
         true
         'Display the page count in the thread stats.'
         1
+      ]
+      'Thread Pulse': [
+        true
+        'Posts per minute over the last fifteen minutes and how far the thread is from the bump limit, in the thread stats.'
+        1
+      ]
+      'Thread Search': [
+        true
+        'Search inside the open thread: a bar that folds away every post not matching the text or /regex/ you type.'
       ]
       'Updater and Stats in Header': [
         true,
@@ -826,6 +871,41 @@ Config =
     'Shortcut Icons':             true
     'Custom Board Navigation':    true
 
+  themes:
+    # 'none' leaves the site's own styling alone; the other values are the
+    # variants shipped in src/css/palette.css: 'gruvpine', 'gruvpine-light',
+    # 'rose-pine', 'rose-pine-dawn', 'retro-yotsuba', 'retro-yotsuba-b'.
+    'Theme':               'none'
+    'Auto Theme':          false
+    # 'dossier' is the Dossier Declassified look: file cards, stamps, redaction
+    # bars and DM Mono. 'classic' is the plain card layout from earlier builds.
+    # 'retro' is the flat imageboard layout: compact square replies, no cards.
+    'Theme Style':         'dossier'
+    # 'dm-mono' is bundled with the script; 'system' is the OS UI font; 'board'
+    # leaves the site's own font alone.
+    'Theme Font':          'dm-mono'
+    'Theme Accent':        'iris'
+    'Theme Density':       'normal'
+    # 'full' runs edge to edge like the site does; 'wide' and 'narrow' centre
+    # the page in a column with margins either side.
+    'Theme Width':         'wide'
+    'Square Corners':      false
+    'Card OP':             true
+    'Blur Effects':        true
+    'Paper Grain':         true
+    'Stamps':              true
+    'Dossier Header':      true
+    'Spotlight':           false
+    'Animations':          true
+    'Animation Speed':     'normal'
+    'Hover Effects':       true
+    'Reveal on Load':      true
+    'Force Motion':        false
+    'Smooth Scrolling':    true
+    'Scroll to Top':       true
+    'Reading Progress':    false
+    'Redaction Shortcut':  true
+
   archives:
     archiveLists:      'https://4chenz.github.io/archives.json/archives.json'
     lastarchivecheck:  0
@@ -888,6 +968,26 @@ Config =
     'Open settings': [
       'Alt+o'
       'Open Settings.'
+    ]
+    'Toggle redaction': [
+      'Alt+d'
+      'Redact every post on the page until pressed again.'
+    ]
+    'Toggle thumbnail blur': [
+      'Alt+b'
+      'Blur or unblur every thumbnail on the page.'
+    ]
+    'Command palette': [
+      'Alt+k'
+      'Open the command palette.'
+    ]
+    'Search thread': [
+      'Alt+f'
+      'Search inside the current thread.'
+    ]
+    'Toggle pinned posts': [
+      'Alt+p'
+      'Show or hide the pinned posts panel.'
     ]
     'Close': [
       'Esc'
@@ -1145,6 +1245,7 @@ Config =
   'Autohiding Scrollbar': false
 
   position:
+    'pins-panel.position': 'right: 10px; top: 60px;'
     'embedding.position':      'top: 50px; right: 0px;'
     'thread-stats.position':   'bottom: 0px; right: 0px;'
     'updater.position':        'bottom: 0px; left: 0px;'

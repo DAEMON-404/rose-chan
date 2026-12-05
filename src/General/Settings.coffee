@@ -15,6 +15,7 @@ Settings =
     add 'Main',     @main
     add 'Filter',   @filter
     add 'Sauce',    @sauce
+    add 'Theme',    @theme
     add 'Advanced', @advanced
     add 'Keybinds', @keybinds
 
@@ -49,7 +50,7 @@ Settings =
     $.on $('.export', dialog), 'click',  Settings.export
     $.on $('.import', dialog), 'click',  Settings.import
     $.on $('.reset',  dialog), 'click',  Settings.reset
-    $.on $('input',   dialog), 'change', Settings.onImport
+    $.on $('input[type=file]', dialog), 'change', Settings.onImport
 
     links = []
     for section in Settings.sections
@@ -58,11 +59,12 @@ Settings =
         textContent: section.title
         href: 'javascript:;'
       $.on link, 'click', Settings.openSection.bind section
-      links.push link, $.tn ' | '
+      links.push link
       sectionToOpen = link if section.title is openSection
-    links.pop()
     $.add $('.sections-list', dialog), links
     (if sectionToOpen then sectionToOpen else links[0]).click() unless openSection is 'none'
+
+    Settings.search.init dialog
 
     $.on $('.close', dialog), 'click', Settings.close
     $.on window, 'beforeunload', Settings.close
@@ -89,6 +91,7 @@ Settings =
     Settings.sections.push {title, hyphenatedTitle, open}
 
   openSection: ->
+    Settings.search.clear()
     if selected = $ '.tab-selected', Settings.dialog
       $.rmClass selected, 'tab-selected'
     $.addClass $(".tab-#{@hyphenatedTitle}", Settings.dialog), 'tab-selected'
@@ -98,6 +101,76 @@ Settings =
     @open section, g
     section.scrollTop = 0
     $.event 'OpenSettings', null, section
+
+  # Search box in the settings nav. A query renders every tab into a results
+  # view and hides the rows that don't mention it; clearing the box returns to
+  # the tab that was open. The results are rendered fresh for each search so
+  # values typed in the normal view are never stale here.
+  search:
+    init: (dialog) ->
+      input = $ '.settings-search', dialog
+      return unless input
+      Settings.search.input = input
+      $.on input, 'input', Settings.search.onInput
+      $.on input, 'keydown', (e) ->
+        return unless e.keyCode is 27 and @value
+        @value = ''
+        Settings.search.onInput()
+        e.stopPropagation()
+
+    rows: 'fieldset > div, .suboption-list > div, tbody > tr, fieldset > ul > li, fieldset > p'
+    visibleRows: 'fieldset > div:not([hidden]), .suboption-list > div:not([hidden]), tbody > tr:not([hidden]), fieldset > ul > li:not([hidden]), fieldset > p:not([hidden])'
+
+    onInput: ->
+      query = Settings.search.input.value.trim().toLowerCase()
+      unless query
+        Settings.search.clear true
+        return
+      dialog = Settings.dialog
+      unless (results = Settings.search.results)
+        results = Settings.search.results = $.el 'div', className: 'section-container settings-search-results'
+        # Attach first: some tabs look their own controls up by id while rendering.
+        $.addClass dialog.firstElementChild, 'searching'
+        $.after $('.section-container', dialog), results
+        for section in Settings.sections
+          el = $.el 'section', className: "section-#{section.hyphenatedTitle} search-section"
+          $.add el, $.el 'h3', className: 'search-section-title', textContent: section.title
+          try
+            section.open.call section, el, g
+          catch err
+            c.error err
+          $.add results, el
+      total = 0
+      for section in $$ '.search-section', results
+        rows = $$ Settings.search.rows, section
+        if rows.length
+          shown = 0
+          for row in rows
+            hit = row.textContent.toLowerCase().indexOf(query) isnt -1
+            row.hidden = !hit
+            shown++ if hit
+          for fs in $$ 'fieldset, table', section
+            fs.hidden = !$ Settings.search.visibleRows, fs
+          section.hidden = !shown
+          total += shown
+        else
+          hit = section.textContent.toLowerCase().indexOf(query) isnt -1
+          section.hidden = !hit
+          total++ if hit
+      unless (count = $ '.settings-search-count', dialog)
+        count = $.el 'p', className: 'settings-search-count'
+        $.after Settings.search.input, count
+      count.textContent = if total then "#{total} match#{if total is 1 then '' else 'es'}" else 'No matches'
+
+    clear: (keepFocus) ->
+      return unless (dialog = Settings.dialog)
+      if (results = Settings.search.results)
+        $.rm results
+        delete Settings.search.results
+      $.rm count if (count = $ '.settings-search-count', dialog)
+      $.rmClass dialog.firstElementChild, 'searching'
+      if Settings.search.input and !keepFocus
+        Settings.search.input.value = ''
 
   warnings:
     localStorage: (cb) ->
@@ -605,6 +678,55 @@ Settings =
       ta.value = item['sauces']
       (ta.hidden = false) # XXX prevent Firefox from adding initialization to undo queue
     $.on ta, 'change', $.cb.value
+
+  theme: (section) ->
+    $.extend section, `<%= readHTML('Theme.html') %>`
+
+    inputs = $.dict()
+    for input in $$ '[name]', section
+      inputs[input.name] = input
+
+    presets = $$ '[data-preset]', section
+
+    # "Auto Theme" overrides the variant picker, the motion options are
+    # meaningless with animations off, and a couple of options only exist in
+    # the dossier look; grey them out rather than lie about them.
+    updateDisabled = ->
+      inputs['Theme'].disabled = !!Conf['Auto Theme']
+      for name in ['Animation Speed', 'Hover Effects', 'Reveal on Load', 'Force Motion']
+        inputs[name].disabled = !Conf['Animations']
+      for name in Theme.dossierOnly
+        inputs[name].disabled = Theme.style() isnt 'dossier'
+      active = Theme.activePreset()
+      for button in presets
+        $[if button.dataset.preset is active then 'addClass' else 'rmClass'] button, 'rp-preset-on'
+      $('.rp-redact-key', section).textContent = Conf['Toggle redaction'] or 'unbound'
+      return
+
+    fill = ->
+      for name, input of inputs
+        input[if input.type is 'checkbox' then 'checked' else 'value'] = Conf[name]
+      updateDisabled()
+      return
+
+    items = $.dict()
+    for name, input of inputs
+      items[name] = Conf[name]
+      $.on input, 'change', $.cb[if input.type is 'checkbox' then 'checked' else 'value']
+      $.on input, 'change', ->
+        updateDisabled()
+        Theme.apply()
+
+    for button in presets
+      $.on button, 'click', ->
+        Theme.applyPreset @dataset.preset
+        fill()
+
+    $.get items, (items) ->
+      for key, val of items
+        Conf[key] = val
+      fill()
+      return
 
   advanced: (section) ->
     $.extend section, `<%= readHTML('Advanced.html') %>`

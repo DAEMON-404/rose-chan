@@ -1,4 +1,66 @@
-**Note**: Installing the script from one of the links below will disable automatic updates. If you want automatic updates, install the script from the links on the [main page](https://www.4chan-x.net/).
+# Changelog
+
+## Rose-chan
+
+Rose-chan does not check for updates. To move to a new build, reinstall from
+[the site](https://rose-chan-ff0462.gitlab.io/) — see the
+[README](https://gitlab.com/DAEMON-404/rose-chan#install).
+
+### 2026-10-16
+- **The 4chan.org site pages are themed**: front page, FAQ, rules, news, pass, press, legal, contact,
+  feedback and the Japanese page follow the theme picked on the boards, with a switcher under the logo
+  (all six variants, Off, and Auto). The script now runs on `4chan.org` itself, so **existing installs
+  must reinstall once**; settings carry over.
+- **Yotsuba and Yotsuba B** join as a third palette family, and a **retro look** (flat, compact, square
+  replies with an unboxed OP) joins Dossier and Classic, each with one-click presets.
+- **Vim gallery keys**: `h`/`k` back, `j`/`l` forward, `q` close, with a hint in the gallery bar.
+- The site: Gruvpine Dark and Light as page themes alongside Rosé Pine, new screenshots, and every
+  link now points at GitLab.
+
+### 2026-10-15
+- **Gruvpine**, a second theme family: Gruvpine Dark (the kitty/Zen palette: warm charcoal, cream,
+  olive and gold with rose, foam and iris accents) and Gruvpine Light (the datasheet page palette).
+  The header Light/Dark toggle, "Follow system" and the presets stay inside whichever family is chosen.
+  New `Olive` accent for every variant; Gruvpine presets default to gold.
+- **Settings redesign**: the dialog is a sidebar now, with a search box that filters every option
+  across all tabs at once.
+- **Command palette** (`Alt+k`, or the `>_` header shortcut): boards (`/g`), watched threads, settings
+  tabs, theme presets, actions, and `>>No.` to jump to a post. Fuzzy matched, keyboard driven.
+- **Thread search** (`Alt+f`): a bar under the header folds away every post not matching the text or
+  `/regex/` typed; Enter and Shift+Enter walk the hits, which are painted with the CSS Custom Highlight
+  API where the browser has it.
+- **Export thread** from the opening post's menu: Markdown, JSON, or a self-contained HTML page in the
+  current palette.
+- **Pinned posts**: pin any post from its menu; a `Pins` panel in the header (`Alt+p`) lists them across
+  boards and tabs, with jump links.
+- **Repost markers**: a file already posted earlier in the thread gets a "repost of >>No." tag and the
+  first copy a counter.
+- **Code block tools**: copy button, line count, numbered gutter and palette-matched syntax colours on
+  `[code]` blocks.
+- **Thread pulse**: posts per minute over the last fifteen minutes and the distance to the bump limit,
+  beside the thread stats.
+- **Blur thumbnails** (`Alt+b`, header menu): every thumbnail blurred until hovered; expanded images,
+  the gallery and the quick reply are exempt.
+- Fixes: the build no longer trips over `.DS_Store` in `src/`; Esc no longer throws on a notice without
+  a close button; site detection is guarded in frames.
+
+### 2026-08-28
+- Rose-chan becomes its own project: renamed repository, its own site published with GitLab Pages, and
+  in-script links (homepage, issues, changelog, licence) repointed away from upstream.
+- The in-script version string now reads `4chan X rose-chan`, so bug reports identify this build.
+- The in-app bug reporter now pre-fills the issue title and body, which upstream's URL silently discarded.
+
+### Earlier
+- Rosé Pine Dawn and Dark themes applied to the board itself, with a Theme tab in Settings, an animation
+  layer, appearance options, and navigation extras. See the
+  [README](https://gitlab.com/DAEMON-404/rose-chan#what-it-adds).
+
+---
+
+## 4chan X (upstream)
+
+Everything below is [4chan X](https://github.com/ccd0/4chan-x)'s own history, written by ccd0 and
+carried over unchanged. Rose-chan inherits these changes whenever it is rebuilt.
 
 -Sometimes the changelog has notes (not comprehensive) acknowledging people's work. This does not mean the changes are their fault, only that their code was used. All changes to the script are chosen by and the fault of the maintainer (ccd0).
 
